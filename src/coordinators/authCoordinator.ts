@@ -53,7 +53,7 @@ export async function runLogoutFlow() {
 /**
  * Runs post-login side effects after a successful auth response.
  *
- * @param {object} json Current user payload from auth API.
+ * @param json Current user payload from auth API.
  */
 export function runLoginSuccessFlow(json: Json<CurrentUser>) {
     const updateLoopStore = useUpdateLoopStore();

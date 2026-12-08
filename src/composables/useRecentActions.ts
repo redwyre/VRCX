@@ -20,8 +20,8 @@ const TRACKED_ACTIONS = new Set([
 ]);
 
 /**
- * @param {string} userId
- * @param {string} actionType
+ * @param userId
+ * @param actionType
  */
 export function recordRecentAction(userId: string, actionType: string) {
     if (!TRACKED_ACTIONS.has(actionType)) {
@@ -31,11 +31,10 @@ export function recordRecentAction(userId: string, actionType: string) {
 }
 
 /**
- * @param {string} userId
- * @param {string} actionType
- * @returns {boolean}
- */
-export function isActionRecent(userId: string, actionType: string) {
+ * @param userId
+ * @param actionType
+ * @returns  */
+export function isActionRecent(userId: string, actionType: string): boolean {
     const generalSettings = useGeneralSettingsStore();
     if (!generalSettings.recentActionCooldownEnabled) {
         return false;

@@ -18,9 +18,9 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
      * Sync a friend context into the search index.
      * Extracts only the fields needed for searching.
      *
-     * @param {object} ctx - Friend context from friendStore.friends
+     * @param ctx - Friend context from friendStore.friends
      */
-    function syncFriend(ctx: object) {
+    function syncFriend(ctx: any) {
         if (!ctx || !(ctx as any).id) return;
         const entry = {
     id: (ctx as any).id,
@@ -44,7 +44,7 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
     function removeFriend(id: string) {
         if (friends.delete(id)) {
@@ -60,9 +60,9 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {object} ref - Avatar data object
+     * @param ref - Avatar data object
      */
-    function upsertAvatar(ref: object) {
+    function upsertAvatar(ref: any) {
         if (!ref || !(ref as any).id) return;
         const entry = {
     id: (ref as any).id,
@@ -84,7 +84,7 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
     function removeAvatar(id: string) {
         if (avatars.delete(id)) {
@@ -100,9 +100,9 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {object} ref - World data object
+     * @param ref - World data object
      */
-    function upsertWorld(ref: object) {
+    function upsertWorld(ref: any) {
         if (!ref || !(ref as any).id) return;
         const entry = {
     id: (ref as any).id,
@@ -124,7 +124,7 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
     function removeWorld(id: string) {
         if (worlds.delete(id)) {
@@ -140,9 +140,9 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {object} ref - Group data object
+     * @param ref - Group data object
      */
-    function upsertGroup(ref: object) {
+    function upsertGroup(ref: any) {
         if (!ref || !(ref as any).id) return;
         const entry = {
     id: (ref as any).id,
@@ -164,7 +164,7 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
     function removeGroup(id: string) {
         if (groups.delete(id)) {
@@ -275,9 +275,9 @@ export const useSearchIndexStore = defineStore('SearchIndex', () => {
      * Build a snapshot from the internal index maps.
      * Used by quickSearch to send data to the Worker.
      *
-     * @returns {object} Plain object arrays ready for postMessage.
+     * @returns Plain object arrays ready for postMessage.
      */
-    function getSnapshot() {
+    function getSnapshot(): any {
         return {
             friends: Array.from(friends.values()),
             avatars: Array.from(avatars.values()),

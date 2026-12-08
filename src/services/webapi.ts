@@ -15,11 +15,10 @@ class WebApiService {
     }
 
     /**
-     * @param {WebApiOptions} options
-     * @returns {Promise<{ status: number; data?: string }>}
-     */
+     * @param options
+     * @returns      */
 
-    async execute(options: WebApiOptions) {
+    async execute(options: WebApiOptions): Promise<{ status: number; data?: string }> {
         if (!options) {
             throw new Error('options is required');
         }

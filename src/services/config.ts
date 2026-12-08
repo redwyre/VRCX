@@ -23,12 +23,11 @@ class ConfigRepository {
     }
 
     /**
-     * @param {string} key
-     * @param {string} defaultValue
-     * @returns {Promise<string | null>}
-     */
+     * @param key
+     * @param defaultValue
+     * @returns      */
 
-    async getString(key: string, defaultValue: string = null) {
+    async getString(key: string, defaultValue: string = null): Promise<string | null> {
         const _key = transformKey(key);
         let value = undefined;
         await sqliteService.execute(
@@ -49,11 +48,10 @@ class ConfigRepository {
     }
 
     /**
-     * @param {string} key
-     * @param {string} value
-     * @returns {Promise<void>}
-     */
-    async setString(key: string, value: string) {
+     * @param key
+     * @param value
+     * @returns      */
+    async setString(key: string, value: string): Promise<void> {
         const _key = transformKey(key);
         const _value = String(value);
 
@@ -64,12 +62,11 @@ class ConfigRepository {
     }
 
     /**
-     * @param {string} key
-     * @param {boolean} defaultValue
-     * @returns {Promise<boolean | null>}
-     */
+     * @param key
+     * @param defaultValue
+     * @returns      */
 
-    async getBool(key: string, defaultValue: boolean = null) {
+    async getBool(key: string, defaultValue: boolean = null): Promise<boolean | null> {
         const value = await this.getString(key, null);
         if (value === null || value === undefined) {
             return defaultValue;
@@ -78,21 +75,19 @@ class ConfigRepository {
     }
 
     /**
-     * @param {string} key
-     * @param {boolean} value
-     * @returns {Promise<void>}
-     */
-    async setBool(key: string, value: boolean) {
+     * @param key
+     * @param value
+     * @returns      */
+    async setBool(key: string, value: boolean): Promise<void> {
         await this.setString(key, value ? 'true' : 'false');
     }
 
     /**
-     * @param {string} key
-     * @param {number} defaultValue
-     * @returns {Promise<number | null>}
-     */
+     * @param key
+     * @param defaultValue
+     * @returns      */
 
-    async getInt(key: string, defaultValue: number = null) {
+    async getInt(key: string, defaultValue: number = null): Promise<number | null> {
         const value = await this.getString(key, null);
         if (value === null || value === undefined) {
             return defaultValue;
@@ -145,12 +140,11 @@ class ConfigRepository {
     }
 
     /**
-     * @param {string} key
-     * @param {Array} defaultValue
-     * @returns {Promise<Array | null>}
-     */
+     * @param key
+     * @param defaultValue
+     * @returns      */
 
-    async getArray(key: string, defaultValue: Array<any> = null) {
+    async getArray(key: string, defaultValue: Array<any> = null): Promise<any[] | null> {
         const value = await this.getObject(key, null);
         if (Array.isArray(value) === false) {
             return defaultValue;

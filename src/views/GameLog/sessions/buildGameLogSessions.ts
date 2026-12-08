@@ -119,22 +119,21 @@ function deduplicateVideoPlay(events: any) {
 }
 
 /**
- * @param {{ id: any; created_at: any; location: any; worldId: any; worldName: any; groupName: any; time: any }[]} locationSegments
- * @param {{ type: any; created_at: any; userId: any; location: any; videoUrl: any }[]} flatEvents
- * @returns {{
- *     segments: {
- *         id: any;
- *         created_at: any;
- *         location: any;
- *         worldId: any;
- *         worldName: any;
- *         groupName: any;
- *         duration?: any;
- *         events: any[];
- *     }[];
- * }}
- */
-export function buildGameLogSessions(locationSegments: { id: any; created_at: any; location: any; worldId: any; worldName: any; groupName: any; time: any; }[], flatEvents: { type: any; created_at: any; userId: any; location: any; videoUrl: any; }[]) {
+ * @param locationSegments
+ * @param flatEvents
+ * @returns  */
+export function buildGameLogSessions(locationSegments: { id: any; created_at: any; location: any; worldId: any; worldName: any; groupName: any; time: any; }[], flatEvents: { type: any; created_at: any; userId: any; location: any; videoUrl: any; }[]): {
+    segments: {
+        id: any;
+        created_at: any;
+        location: any;
+        worldId: any;
+        worldName: any;
+        groupName: any;
+        duration?: any;
+        events: any[];
+    }[];
+} {
     if (!locationSegments || locationSegments.length === 0) {
         return { segments: [] };
     }
@@ -175,7 +174,7 @@ export function buildGameLogSessions(locationSegments: { id: any; created_at: an
         for (const event of dedupedEvents) {
             const eventEpoch = toEpoch(event.created_at);
             const candidates = event.location ? locationMap.get(event.location) : null;
-            let idx;
+            let idx: number;
 
             if (candidates && candidates.length > 0) {
                 idx = candidates[0];

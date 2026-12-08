@@ -33,15 +33,14 @@ export const useLaunchStore = defineStore('Launch', () => {
     }
 
     /**
-     * @param {string} tag
-     * @param {string} shortName
-     * @returns {Promise<void>}
-     */
+     * @param tag
+     * @param shortName
+     * @returns      */
 
 
 
 
-    async function showLaunchDialog(tag: string, shortName: string = null) {
+    async function showLaunchDialog(tag: string, shortName: string = null): Promise<void> {
         launchDialogData.value = {
             visible: true,
             // flag, use for trigger adjustDialogZ
@@ -53,11 +52,11 @@ export const useLaunchStore = defineStore('Launch', () => {
     }
 
     /**
-     * @param {string} location
-     * @param {string} shortName
-     * @returns {Promise<string>} LaunchUrl
+     * @param location
+     * @param shortName
+     * @returns LaunchUrl
      */
-    async function getLaunchUrl(location: string, shortName: string) {
+    async function getLaunchUrl(location: string, shortName: string): Promise<string> {
         const L = parseLocation(location);
         if (shortName && (L as any).instanceType !== 'public' && L.groupAccessType !== 'public') {
             return `vrchat://launch?ref=vrcx.app&id=${location}&shortName=${shortName}`;
@@ -85,11 +84,10 @@ export const useLaunchStore = defineStore('Launch', () => {
     /**
      * Launch.exe &attach=1
      *
-     * @param {string} location
-     * @param {string} shortName
-     * @returns {Promise<void>}
-     */
-    async function tryOpenInstanceInVrc(location: string, shortName: string) {
+     * @param location
+     * @param shortName
+     * @returns      */
+    async function tryOpenInstanceInVrc(location: string, shortName: string): Promise<void> {
         if (isOpeningInstance.value) {
             return;
         }
@@ -124,12 +122,11 @@ export const useLaunchStore = defineStore('Launch', () => {
     }
 
     /**
-     * @param {string} location
-     * @param {string} shortName
-     * @param {boolean} desktopMode
-     * @returns {Promise<void>}
-     */
-    async function launchGame(location: string, shortName: string, desktopMode: boolean) {
+     * @param location
+     * @param shortName
+     * @param desktopMode
+     * @returns      */
+    async function launchGame(location: string, shortName: string, desktopMode: boolean): Promise<void> {
         const launchUrl = await getLaunchUrl(location, shortName);
         const args = [launchUrl];
         const launchArguments = await configRepository.getString('launchArguments');

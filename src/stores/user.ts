@@ -26,7 +26,7 @@ import { useModalStore } from './modal';
 import { syncFriendSearchIndex } from '../coordinators/searchIndexCoordinator';
 import { useUiStore } from './ui';
 import { watchState } from '../services/watchState';
-import type { VrcxCurrentUser, VrcxLocation, VrcxUser, VrcxWorld } from '../types/vrcx';
+import type { VrcxCurrentUser, VrcxLocation, VrcxUser } from '../types/vrcx';
 
 import * as workerTimers from 'worker-timers';
 
@@ -39,145 +39,143 @@ export const useUserStore = defineStore('User', () => {
     const uiStore = useUiStore();
     const { t } = useI18n();
 
-    const currentUser = ref<VrcxCurrentUser>(
-        /** @type {VrcxCurrentUser} */ {
-            acceptedPrivacyVersion: 0,
-            acceptedTOSVersion: 0,
-            accountDeletionDate: null,
-            accountDeletionLog: null,
-            accountStanding: '',
-            activeFriends: [],
-            ageVerificationStatus: '',
-            ageVerified: false,
-            allowAvatarCopying: false,
-            appleDetails: {},
-            appleId: '',
-            badges: [],
-            bannerColor: '',
-            bannerType: 'color',
-            bannerUrl: '',
-            bio: '',
-            bioLinks: [],
-            completedTutorials: [],
-            currentAvatar: '',
-            currentAvatarImageUrl: '',
-            currentAvatarTags: [],
-            currentAvatarThumbnailImageUrl: '',
-            date_joined: '',
-            developerType: '',
-            discordDetails: {
-                global_name: '',
-                id: ''
-            },
-            discordId: '',
+    const currentUser = ref<VrcxCurrentUser>({
+        acceptedPrivacyVersion: 0,
+        acceptedTOSVersion: 0,
+        accountDeletionDate: null,
+        accountDeletionLog: null,
+        accountStanding: '',
+        activeFriends: [],
+        ageVerificationStatus: '',
+        ageVerified: false,
+        allowAvatarCopying: false,
+        appleDetails: {},
+        appleId: '',
+        badges: [],
+        bannerColor: '',
+        bannerType: 'color',
+        bannerUrl: '',
+        bio: '',
+        bioLinks: [],
+        completedTutorials: [],
+        currentAvatar: '',
+        currentAvatarImageUrl: '',
+        currentAvatarTags: [],
+        currentAvatarThumbnailImageUrl: '',
+        date_joined: '',
+        developerType: '',
+        discordDetails: {
+            global_name: '',
+            id: ''
+        },
+        discordId: '',
+        displayName: '',
+        emailVerified: false,
+        fallbackAvatar: '',
+        friendGroupNames: [],
+        friendKey: '',
+        friends: [],
+        googleDetails: {},
+        googleId: '',
+        hasAcceptedDiscordSocialSDKPerms: false,
+        hasBirthday: false,
+        hasDiscordFriendsOptOut: false,
+        hasEmail: false,
+        hasLoggedInFromClient: false,
+        hasPendingEmail: false,
+        hasSharedConnectionsOptOut: false,
+        hideContentFilterSettings: false,
+        homeLocation: '',
+        id: '',
+        isAdult: true,
+        isBoopingEnabled: false,
+        isEconomyCreator: false,
+        isFriend: false,
+        isTemporary: false,
+        iconFrame: '',
+        iconUrl: '',
+        last_activity: '',
+        last_login: '',
+        last_mobile: null,
+        last_platform: '',
+        nameplateEffect: '',
+        obfuscatedEmail: '',
+        obfuscatedPendingEmail: '',
+        oculusId: '',
+        offlineFriends: [],
+        onlineFriends: [],
+        pastDisplayNames: [],
+        picoId: '',
+        platform_history: [],
+        presence: {
+            avatarThumbnail: '',
+            currentAvatarTags: '',
+            debugflag: '',
             displayName: '',
-            emailVerified: false,
-            fallbackAvatar: '',
-            friendGroupNames: [],
-            friendKey: '',
-            friends: [],
-            googleDetails: {},
-            googleId: '',
-            hasAcceptedDiscordSocialSDKPerms: false,
-            hasBirthday: false,
-            hasDiscordFriendsOptOut: false,
-            hasEmail: false,
-            hasLoggedInFromClient: false,
-            hasPendingEmail: false,
-            hasSharedConnectionsOptOut: false,
-            hideContentFilterSettings: false,
-            homeLocation: '',
+            groups: [],
             id: '',
-            isAdult: true,
-            isBoopingEnabled: false,
-            isEconomyCreator: false,
-            isFriend: false,
-            isTemporary: false,
-            iconFrame: '',
-            iconUrl: '',
-            last_activity: '',
-            last_login: '',
-            last_mobile: null,
-            last_platform: '',
-            nameplateEffect: '',
-            obfuscatedEmail: '',
-            obfuscatedPendingEmail: '',
-            oculusId: '',
-            offlineFriends: [],
-            onlineFriends: [],
-            pastDisplayNames: [],
-            picoId: '',
-            platform_history: [],
-            presence: {
-                avatarThumbnail: '',
-                currentAvatarTags: '',
-                debugflag: '',
-                displayName: '',
-                groups: [],
-                id: '',
-                instance: '',
-                instanceType: '',
-                platform: '',
-                profilePicOverride: '',
-                status: '',
-                travelingToInstance: '',
-                travelingToWorld: '',
-                userIcon: '',
-                world: ''
-            },
-            profileEffect: '',
+            instance: '',
+            instanceType: '',
+            platform: '',
             profilePicOverride: '',
-            profilePicOverrideThumbnail: '',
-            pronouns: '',
-            pronounsHistory: [],
-            queuedInstance: '',
-            receiveMobileInvitations: false,
-            state: '',
             status: '',
-            statusDescription: '',
-            statusFirstTime: false,
-            statusHistory: [],
-            steamDetails: {},
-            steamId: '',
-            tags: [],
-            temporaryExpiryDate: null,
-            twitchDetails: {
-                display_name: '',
-                id: '',
-                login: '',
-                profile_image_url: ''
-            },
-            twitchId: '',
-            twoFactorAuthEnabled: false,
-            twoFactorAuthEnabledDate: null,
-            unsubscribe: false,
-            updated_at: '',
+            travelingToInstance: '',
+            travelingToWorld: '',
             userIcon: '',
-            userLanguage: '',
-            userLanguageCode: '',
-            username: '',
-            usesGeneratedPassword: false,
-            viveId: '',
-            // VRCX
-            $online_for: Date.now(),
-            $offline_for: null,
-            $location_at: Date.now(),
-            $travelingToTime: Date.now(),
-            $previousAvatarSwapTime: null,
-            $homeLocation: parseLocation(''),
-            $isVRCPlus: false,
-            $isModerator: false,
-            $isTroll: false,
-            $isProbableTroll: false,
-            $trustLevel: 'Visitor',
-            $trustClass: 'x-tag-untrusted',
-            $userColour: '',
-            $trustSortNum: 1,
-            $languages: [],
-            $locationTag: '',
-            $travelingToLocation: ''
-        }
-    );
+            world: ''
+        },
+        profileEffect: '',
+        profilePicOverride: '',
+        profilePicOverrideThumbnail: '',
+        pronouns: '',
+        pronounsHistory: [],
+        queuedInstance: '',
+        receiveMobileInvitations: false,
+        state: '',
+        status: '',
+        statusDescription: '',
+        statusFirstTime: false,
+        statusHistory: [],
+        steamDetails: {},
+        steamId: '',
+        tags: [],
+        temporaryExpiryDate: null,
+        twitchDetails: {
+            display_name: '',
+            id: '',
+            login: '',
+            profile_image_url: ''
+        },
+        twitchId: '',
+        twoFactorAuthEnabled: false,
+        twoFactorAuthEnabledDate: null,
+        unsubscribe: false,
+        updated_at: '',
+        userIcon: '',
+        userLanguage: '',
+        userLanguageCode: '',
+        username: '',
+        usesGeneratedPassword: false,
+        viveId: '',
+        // VRCX
+        $online_for: Date.now(),
+        $offline_for: null,
+        $location_at: Date.now(),
+        $travelingToTime: Date.now(),
+        $previousAvatarSwapTime: null,
+        $homeLocation: parseLocation(''),
+        $isVRCPlus: false,
+        $isModerator: false,
+        $isTroll: false,
+        $isProbableTroll: false,
+        $trustLevel: 'Visitor',
+        $trustClass: 'x-tag-untrusted',
+        $userColour: '',
+        $trustSortNum: 1,
+        $languages: [],
+        $locationTag: '',
+        $travelingToLocation: ''
+    });
 
     const currentUserCredits = ref(null);
 
@@ -493,9 +491,9 @@ export const useUserStore = defineStore('User', () => {
     );
 
     /**
-     * @param {object} ref
+     * @param ref
      */
-    function applyUserLanguage(ref: object) {
+    function applyUserLanguage(ref: any) {
         if (!ref || !(ref as any).tags || !subsetOfLanguages.value) {
             return;
         }
@@ -517,9 +515,9 @@ export const useUserStore = defineStore('User', () => {
     }
 
     /**
-     * @param {object} ref
+     * @param ref
      */
-    function applyPresenceLocation(ref: object) {
+    function applyPresenceLocation(ref: any) {
         const presence = (ref as any).presence;
         if (isRealInstance(presence.world)) {
             (ref as any).$locationTag = `${presence.world}:${presence.instance}`;
@@ -535,10 +533,10 @@ export const useUserStore = defineStore('User', () => {
     }
 
     /**
-     * @param {boolean} updateInstanceOccupants
+     * @param updateInstanceOccupants
      */
     function applyUserDialogLocation(updateInstanceOccupants: boolean = false) {
-        let addUser;
+        let addUser: boolean;
         let friend: { userId: any; ref: { location: string; $location: { tag: string } }; state: string; name: any };
         let ref;
         const D = userDialog.value;
@@ -783,37 +781,37 @@ export const useUserStore = defineStore('User', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setUserDialogMemo(value: string) {
         userDialog.value.memo = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setUserDialogVisible(value: boolean) {
         userDialog.value.visible = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setUserDialogIsFavorite(value: boolean) {
         userDialog.value.isFavorite = value;
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setCurrentUserColour(value: string) {
         currentUser.value.$userColour = value;
     }
 
     /**
-     * @param {string} location
-     * @param {string} travelingToLocation
-     * @param {number} timestamp
+     * @param location
+     * @param travelingToLocation
+     * @param timestamp
      */
     function setCurrentUserLocationState(
         location: string,
@@ -827,28 +825,28 @@ export const useUserStore = defineStore('User', () => {
     }
 
     /**
-     * @param {number} value
+     * @param value
      */
     function setCurrentUserTravelingToTime(value: number) {
         currentUser.value.$travelingToTime = value;
     }
 
     /**
-     * @param {object} value
+     * @param value
      */
     function setCurrentUser(value: VrcxCurrentUser) {
         currentUser.value = value;
     }
 
     /**
-     * @param {number | null} value
+     * @param value
      */
     function setCurrentUserCredits(value: number | null) {
         currentUserCredits.value = value;
     }
 
     /**
-     * @param {object} value
+     * @param value
      */
     function setSubsetOfLanguages(value: Record<string, string>) {
         subsetOfLanguages.value = value;
@@ -948,7 +946,7 @@ export const useUserStore = defineStore('User', () => {
     }
 
     /**
-     * @param {string} command
+     * @param command
      */
     async function confirmCurrentUserToggle(command: string, isEnableAction: boolean) {
         const action = isEnableAction ? t('confirm.enable_action') : t('confirm.disable_action');

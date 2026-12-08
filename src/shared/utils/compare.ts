@@ -1,11 +1,11 @@
 import { sortStatus } from './friend';
 
 /**
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByName(a: object, b: object) {
+function compareByName(a: any, b: any) {
     if (typeof (a as any).name !== 'string' || typeof (b as any).name !== 'string') {
         return 0;
     }
@@ -15,11 +15,11 @@ function compareByName(a: object, b: object) {
 /**
  * Descending
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByCreatedAt(a: object, b: object) {
+function compareByCreatedAt(a: any, b: any) {
     if (typeof (a as any).created_at !== 'string' || typeof (b as any).created_at !== 'string') {
         return 0;
     }
@@ -37,11 +37,11 @@ function compareByCreatedAt(a: object, b: object) {
 /**
  * Ascending
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByCreatedAtAscending(a: object, b: object) {
+function compareByCreatedAtAscending(a: any, b: any) {
     const A = (a as any).created_at;
     const B = (b as any).created_at;
     if (A < B) {
@@ -56,11 +56,11 @@ function compareByCreatedAtAscending(a: object, b: object) {
 /**
  * Descending
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByUpdatedAt(a: object, b: object) {
+function compareByUpdatedAt(a: any, b: any) {
     if (typeof (a as any).updated_at !== 'string' || typeof (b as any).updated_at !== 'string') {
         return 0;
     }
@@ -78,11 +78,11 @@ function compareByUpdatedAt(a: object, b: object) {
 /**
  * Ascending
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByDisplayName(a: object, b: object) {
+function compareByDisplayName(a: any, b: any) {
     if (typeof (a as any).displayName !== 'string' || typeof (b as any).displayName !== 'string') {
         return 0;
     }
@@ -92,11 +92,11 @@ function compareByDisplayName(a: object, b: object) {
 /**
  * Ascending
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareById(a: object, b: object) {
+function compareById(a: any, b: any) {
     if (typeof (a as any).id !== 'string' || typeof (b as any).id !== 'string') {
         return 0;
     }
@@ -104,11 +104,11 @@ function compareById(a: object, b: object) {
 }
 
 /**
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByMemberCount(a: object, b: object) {
+function compareByMemberCount(a: any, b: any) {
     if (typeof (a as any).memberCount !== 'number' || typeof (b as any).memberCount !== 'number') {
         return 0;
     }
@@ -118,11 +118,11 @@ function compareByMemberCount(a: object, b: object) {
 /**
  * Private
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByPrivate(a: object, b: object) {
+function compareByPrivate(a: any, b: any) {
     if (typeof (a as any).ref === 'undefined' || typeof (b as any).ref === 'undefined') {
         return 0;
     }
@@ -137,11 +137,11 @@ function compareByPrivate(a: object, b: object) {
 }
 
 /**
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByStatus(a: object, b: object) {
+function compareByStatus(a: any, b: any) {
     if (typeof (a as any).ref === 'undefined' || typeof (b as any).ref === 'undefined') {
         return 0;
     }
@@ -157,11 +157,11 @@ function compareByStatus(a: object, b: object) {
 /**
  * Last active
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByLastActive(a: object, b: object) {
+function compareByLastActive(a: any, b: any) {
     if ((a as any).state === 'online' && (b as any).state === 'online') {
         if ((a as any).ref?.$online_for && (b as any).ref?.$online_for && (a as any).ref.$online_for === (b as any).ref.$online_for) {
             return compareByActivityField(a, b, 'last_login');
@@ -185,21 +185,21 @@ function compareByLastActiveRef(a: { state: any; $online_for?: any; last_login?:
 /**
  * Last seen
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByLastSeen(a: object, b: object) {
+function compareByLastSeen(a: any, b: any) {
     return compareByActivityField(a, b, '$lastSeen');
 }
 
 /**
- * @param {object} a
- * @param {object} b
- * @param {string} field
+ * @param a
+ * @param b
+ * @param field
  * @returns
  */
-function compareByActivityField(a: object, b: object, field: string) {
+function compareByActivityField(a: any, b: any, field: string) {
     if (typeof (a as any).ref === 'undefined' || typeof (b as any).ref === 'undefined') {
         return 0;
     }
@@ -234,11 +234,11 @@ function compareByTimeInInstance(a: { ref: { $location_at: number; }; pendingOff
 /**
  * Location at
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByLocationAt(a: object, b: object) {
+function compareByLocationAt(a: any, b: any) {
     if ((a as any).location === 'traveling' && (b as any).location === 'traveling') {
         return 0;
     }
@@ -260,11 +260,11 @@ function compareByLocationAt(a: object, b: object) {
 /**
  * Location at but for the sidebar
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByLocation(a: object, b: object) {
+function compareByLocation(a: any, b: any) {
     if (typeof (a as any).ref === 'undefined' || typeof (b as any).ref === 'undefined') {
         return 0;
     }
@@ -278,11 +278,11 @@ function compareByLocation(a: object, b: object) {
 /**
  * $friendNumber friend order
  *
- * @param {object} a
- * @param {object} b
+ * @param a
+ * @param b
  * @returns
  */
-function compareByFriendOrder(a: object, b: object) {
+function compareByFriendOrder(a: any, b: any) {
     if (typeof a === 'undefined' || typeof b === 'undefined') {
         return 0;
     }

@@ -89,7 +89,7 @@ vi.mock('vue-sonner', () => ({
 
 vi.mock('noty', () => ({
     default: vi.fn().mockImplementation(function NotyMock(this: any) {
-        this.show = (...args: any[]) => mocks.notyShow(...args);
+        this.show = () => mocks.notyShow();
     })
 }));
 
@@ -100,7 +100,7 @@ vi.mock('vue-i18n', () => ({
 }));
 
 vi.mock('../../services/request', () => ({
-    request: (...args: any[]) => mocks.request(...args)
+    request: (endpoint: string, options?: any) => mocks.request(endpoint, options)
 }));
 
 vi.mock('../../api', () => ({
@@ -108,16 +108,16 @@ vi.mock('../../api', () => ({
 }));
 
 vi.mock('../../coordinators/authCoordinator', () => ({
-    runLoginSuccessFlow: (...args: any[]) => mocks.runLoginSuccessFlow(...args),
-    runLogoutFlow: (...args: any[]) => mocks.runLogoutFlow(...args)
+    runLoginSuccessFlow: (json: any) => mocks.runLoginSuccessFlow(json),
+    runLogoutFlow: () => mocks.runLogoutFlow()
 }));
 
 vi.mock('../../coordinators/authAutoLoginCoordinator', () => ({
-    runHandleAutoLoginFlow: (...args: any[]) => mocks.runHandleAutoLoginFlow(...args)
+    runHandleAutoLoginFlow: (options?: { isOnline?: any }) => mocks.runHandleAutoLoginFlow(options)
 }));
 
 vi.mock('../../coordinators/userCoordinator', () => ({
-    getCurrentUser: (...args: any[]) => mocks.getCurrentUser(...args)
+    getCurrentUser: () => mocks.getCurrentUser()
 }));
 
 vi.mock('../../services/appConfig', () => ({
@@ -159,7 +159,7 @@ vi.mock('../../services/config', () => ({
 }));
 
 vi.mock('../../services/websocket', () => ({
-    initWebsocket: (...args: any[]) => mocks.initWebsocket(...args),
+    initWebsocket: () => mocks.initWebsocket(),
     closeWebSocket: vi.fn()
 }));
 

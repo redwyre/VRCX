@@ -347,21 +347,21 @@ export function computeOverlapView({
 }
 
 /**
- * @param {{ start: number; end: number }[]} sessions - Sorted sessions
- * @param {number} rangeStartMs - Start of the range
- * @param {number} rangeEndMs - End of the range
- * @returns {{ date: string; totalMs: number }[]} Sorted by date ascending
+ * @param sessions - Sorted sessions
+ * @param rangeStartMs - Start of the range
+ * @param rangeEndMs - End of the range
+ * @returns Sorted by date ascending
  */
-export function buildDailySummary(sessions: { start: number; end: number; }[], rangeStartMs: number, rangeEndMs: number = Date.now()) {
+export function buildDailySummary(sessions: { start: number; end: number; }[], rangeStartMs: number, rangeEndMs: number = Date.now()): { date: string; totalMs: number }[] {
     const dayMap = new Map();
     const clipped = clipSessionsToRange(sessions, rangeStartMs, rangeEndMs);
-    let lastDayStart;
+    let lastDayStart: number;
     let lastDayKey = '';
 
     for (const session of clipped) {
         let cursor = session.start;
         while (cursor < session.end) {
-            let dayKey;
+            let dayKey: string;
 
 
 

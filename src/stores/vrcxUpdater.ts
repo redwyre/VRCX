@@ -104,7 +104,7 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
     const currentVersion = computed(() => appVersion.value.replace(' (Linux)', ''));
 
     /**
-     * @param {string} value
+     * @param value
      */
     async function setAutoUpdateVRCX(value: string) {
         if (value === 'Off') {
@@ -114,13 +114,13 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
         await configRepository.setString('VRCX_autoUpdateVRCX', value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setLatestAppVersion(value: string) {
         latestAppVersion.value = value;
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setBranch(value: string) {
         branch.value = value;
@@ -169,9 +169,8 @@ export const useVRCXUpdaterStore = defineStore('VRCXUpdater', () => {
     }
 
     /**
-     * @returns {Promise<boolean>}
-     */
-    async function showWhatsNewDialog() {
+     * @returns      */
+    async function showWhatsNewDialog(): Promise<boolean> {
         const release = getWhatsNewRelease(currentVersion.value);
 
         if (!release) {

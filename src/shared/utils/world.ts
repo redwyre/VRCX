@@ -3,10 +3,9 @@ import { queryRequest } from '../../api';
 import { rpcWorlds } from '../constants';
 
 /**
- * @param {string} location
- * @returns {Promise<string>}
- */
-async function getWorldName(location: string) {
+ * @param location
+ * @returns  */
+async function getWorldName(location: string): Promise<string> {
     let worldName = '';
 
     const L = parseLocation(location);
@@ -25,7 +24,7 @@ async function getWorldName(location: string) {
 }
 
 /**
- * @param {string} location
+ * @param location
  * @returns
  */
 function isRpcWorld(location: string) {

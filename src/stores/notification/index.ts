@@ -57,7 +57,18 @@ import { useWristOverlaySettingsStore } from '../settings/wristOverlay';
 import { watchState } from '../../services/watchState';
 
 import configRepository from '../../services/config';
-import type { TableFilter } from '@/types/vrcx';
+import type { TableFilter, VrcxNotification } from '@/types/vrcx';
+import {
+    UserId,
+    FileId,
+    GroupId,
+    GroupRoleId,
+    ProductId,
+    ProductType,
+    ProductListingType,
+    ProductListingVariantId,
+    StoreShelfId
+} from 'node_modules/vrchat/dist';
 
 export const useNotificationStore = defineStore('Notification', () => {
     const { t } = useI18n();
@@ -429,14 +440,14 @@ export const useNotificationStore = defineStore('Notification', () => {
     }
 
     /**
-     * @param {object} entry
+     * @param entry
      */
-    function appendNotificationTableEntry(entry: object) {
+    function appendNotificationTableEntry(entry: any) {
         notificationTable.value.data.push(entry);
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setNotificationInitStatus(value: boolean) {
         notificationInitStatus.value = value;
@@ -468,7 +479,7 @@ export const useNotificationStore = defineStore('Notification', () => {
     async function processSeeQueue() {
         if (seeProcessing) return;
         seeProcessing = true;
-        let item;
+        let item: { id: any; version: any };
         while ((item = seeQueue.shift())) {
             const { id, version } = item;
             try {
@@ -508,8 +519,8 @@ export const useNotificationStore = defineStore('Notification', () => {
     /**
      * Queue a notification to be marked as seen.
      *
-     * @param {string} notificationId
-     * @param {number} [version]
+     * @param notificationId
+     * @param [version]
      */
     function queueMarkAsSeen(notificationId: string, version: number = 1) {
         if (seenIds.has(notificationId)) return;
@@ -579,15 +590,15 @@ export const useNotificationStore = defineStore('Notification', () => {
     }
 
     /**
-     * @param {object} data
-     * @returns {object}
+     * @param data
+     * @returns
      */
-    function applyNotification(data: object) {
+    function applyNotification(data: any): any {
         const json = sanitizeNotificationJson({ ...data });
-        let ref;
+        let ref: VrcxNotification;
         const array = notificationTable.value.data;
         for (let i = array.length - 1; i >= 0; i--) {
-            if ((array[i] as any).id === (json as any).id) {
+            if (array[i].id === json.id) {
                 ref = array[i];
                 break;
             }
@@ -596,7 +607,7 @@ export const useNotificationStore = defineStore('Notification', () => {
             ref = createDefaultNotificationRef(json);
         } else {
             Object.assign(ref, json);
-            (ref as any).$isExpired = false;
+            ref.$isExpired = false;
         }
         ref.details = parseNotificationDetails(ref.details);
         return ref;
@@ -697,7 +708,7 @@ export const useNotificationStore = defineStore('Notification', () => {
     }
 
     /**
-     * @param {string} notificationId
+     * @param notificationId
      */
     function expireNotification(notificationId: string) {
         let ref;
@@ -722,12 +733,12 @@ export const useNotificationStore = defineStore('Notification', () => {
     }
 
     /**
-     * @returns {Promise<void>}
+     * @returns
      */
-    async function refreshNotifications() {
+    async function refreshNotifications(): Promise<void> {
         isNotificationsLoading.value = true;
-        let count;
-        let params;
+        let count: number;
+        let params: { offset: any; n?: number; type?: string; sent?: boolean; hidden?: boolean; after?: string };
         try {
             expireFriendRequestNotifications();
             params = {
@@ -799,9 +810,9 @@ export const useNotificationStore = defineStore('Notification', () => {
     }
 
     /**
-     * @param {object} noty
+     * @param noty
      */
-    function queueNotificationNoty(noty: object) {
+    function queueNotificationNoty(noty: any) {
         (noty as any).isFriend = friendStore.friends.has((noty as any).senderUserId);
         (noty as any).isFavorite = friendStore.localFavoriteFriends.has((noty as any).senderUserId);
         const notyFilter = notificationsSettingsStore.sharedFeedFilters.noty;
@@ -936,11 +947,11 @@ export const useNotificationStore = defineStore('Notification', () => {
     }
 
     /**
-     * @param {object} noty
-     * @param {string} displayName
-     * @param {string} message
+     * @param noty
+     * @param displayName
+     * @param message
      */
-    async function playNotyTTS(noty: object, displayName: string, message: string) {
+    async function playNotyTTS(noty: any, displayName: string, message: string) {
         if (notificationsSettingsStore.notificationTTSNickName) {
             const userId = getUserIdFromNoty(noty);
             const memo = await getUserMemo(userId);
@@ -973,10 +984,10 @@ export const useNotificationStore = defineStore('Notification', () => {
     // are in ./overlayDispatch.js — destructured above via createOverlayDispatch().
 
     /**
-     * @param {object} noty
+     * @param noty
      * @returns
      */
-    function getUserIdFromNoty(noty: object) {
+    function getUserIdFromNoty(noty: any) {
         const id = getUserIdFromNotyBase(noty);
         if (id) return id;
         if ((noty as any).displayName) {
@@ -996,7 +1007,7 @@ export const useNotificationStore = defineStore('Notification', () => {
      */
     function queueGameLogNoty(gamelog: any) {
         const noty = structuredClone(gamelog);
-        let bias;
+        let bias: number;
         // remove join/leave notifications when switching worlds
         if (
             noty.type === 'OnPlayerJoined'
@@ -1157,7 +1168,8 @@ export const useNotificationStore = defineStore('Notification', () => {
             return;
         }
         const newBundles = bundles.filter(
-            (item) => !shownBundleIds.has(item.id) && !ignoredBundleTemplateIds.has(item.templateId)
+            (item: { id: unknown; templateId: string }) =>
+                !shownBundleIds.has(item.id) && !ignoredBundleTemplateIds.has(item.templateId)
         );
         if (newBundles.length === 0) {
             return;
@@ -1211,7 +1223,182 @@ export const useNotificationStore = defineStore('Notification', () => {
         if (!notificationsSettingsStore.freeStoreItemNotifications) {
             return;
         }
-        let shelves;
+        let shelves: {
+            highlightListing?: {
+                active: boolean;
+                archived?: boolean;
+                attribution?: {
+                    collaborationId?: string;
+                    creator?: { customName?: string; userId?: UserId };
+                    publisher?: { customName?: string; userId?: UserId };
+                };
+                buyerRefundable: boolean;
+                collabUserDisplayName?: string | null;
+                collabUserId?: UserId;
+                created?: string;
+                description: string;
+                displayName: string;
+                duration?: number | null;
+                durationType?: string | null;
+                groupIcon?: FileId | null;
+                groupId?: GroupId;
+                groupName?: string | null;
+                hasAvatar?: boolean;
+                hasCompanion?: boolean;
+                hasInventory?: boolean;
+                hasUdon?: boolean;
+                hydratedProducts?: {
+                    archived?: boolean;
+                    created?: string;
+                    description: string;
+                    displayName: string;
+                    groupAccess?: boolean;
+                    groupAccessRemove?: boolean;
+                    groupId?: GroupId;
+                    groupRoleId?: GroupRoleId;
+                    id: ProductId;
+                    imageId: FileId | null;
+                    imageUrl?: string | null;
+                    parentListings: string[];
+                    productType: ProductType;
+                    productTypeLabel?: string;
+                    purchaseCount?: number;
+                    purchaseCountQuantity?: number;
+                    sellerDisplayName: string;
+                    sellerId: string;
+                    tags: string[];
+                    updated?: string;
+                    useForSubscriberList?: boolean;
+                }[];
+                id: ProductId;
+                imageId?: FileId | null;
+                imageUrl?: string | null;
+                listingType: ProductListingType;
+                listingVariants?: {
+                    effectiveFrom?: string;
+                    listingVariantId: ProductListingVariantId | null;
+                    nonRefundable: boolean;
+                    quantity: number;
+                    sellerVariant: boolean;
+                    unitPriceTokens: number;
+                }[];
+                permanent?: boolean;
+                priceTokens: number;
+                productIds: string[];
+                productType: ProductType;
+                productTypes?: string[];
+                products?: string[];
+                purchaseCount?: number;
+                purchaseCountQuantity?: number;
+                quantifiable?: boolean;
+                recurrable?: boolean;
+                refundable?: boolean;
+                sellerDisplayName: string;
+                sellerId: string;
+                soldByVrc?: boolean;
+                stackable?: boolean;
+                storeIds?: string[];
+                subtitle?: string;
+                tags?: string[];
+                updated?: string;
+                vrcPlusDiscountPrice?: number;
+                whenToExpire?: string;
+            };
+            highlightListingId?: ProductId;
+            id: StoreShelfId;
+            listingIds: string[];
+            listings?: {
+                active: boolean;
+                archived?: boolean;
+                attribution?: {
+                    collaborationId?: string;
+                    creator?: { customName?: string; userId?: UserId };
+                    publisher?: { customName?: string; userId?: UserId };
+                };
+                buyerRefundable: boolean;
+                collabUserDisplayName?: string | null;
+                collabUserId?: UserId;
+                created?: string;
+                description: string;
+                displayName: string;
+                duration?: number | null;
+                durationType?: string | null;
+                groupIcon?: FileId | null;
+                groupId?: GroupId;
+                groupName?: string | null;
+                hasAvatar?: boolean;
+                hasCompanion?: boolean;
+                hasInventory?: boolean;
+                hasUdon?: boolean;
+                hydratedProducts?: {
+                    archived?: boolean;
+                    created?: string;
+                    description: string;
+                    displayName: string;
+                    groupAccess?: boolean;
+                    groupAccessRemove?: boolean;
+                    groupId?: GroupId;
+                    groupRoleId?: GroupRoleId;
+                    id: ProductId;
+                    imageId: FileId | null;
+                    imageUrl?: string | null;
+                    parentListings: string[];
+                    productType: ProductType;
+                    productTypeLabel?: string;
+                    purchaseCount?: number;
+                    purchaseCountQuantity?: number;
+                    sellerDisplayName: string;
+                    sellerId: string;
+                    tags: string[];
+                    updated?: string;
+                    useForSubscriberList?: boolean;
+                }[];
+                id: ProductId;
+                imageId?: FileId | null;
+                imageUrl?: string | null;
+                listingType: ProductListingType;
+                listingVariants?: {
+                    effectiveFrom?: string;
+                    listingVariantId: ProductListingVariantId | null;
+                    nonRefundable: boolean;
+                    quantity: number;
+                    sellerVariant: boolean;
+                    unitPriceTokens: number;
+                }[];
+                permanent?: boolean;
+                priceTokens: number;
+                productIds: string[];
+                productType: ProductType;
+                productTypes?: string[];
+                products?: string[];
+                purchaseCount?: number;
+                purchaseCountQuantity?: number;
+                quantifiable?: boolean;
+                recurrable?: boolean;
+                refundable?: boolean;
+                sellerDisplayName: string;
+                sellerId: string;
+                soldByVrc?: boolean;
+                stackable?: boolean;
+                storeIds?: string[];
+                subtitle?: string;
+                tags?: string[];
+                updated?: string;
+                vrcPlusDiscountPrice?: number;
+                whenToExpire?: string;
+            }[];
+            shelfBackgroundImageId?: FileId;
+            shelfClientBannerImageId?: FileId;
+            shelfDescription: string;
+            shelfIconImageId?: FileId;
+            shelfLayout: string;
+            shelfMobileHeroBannerImageId?: FileId;
+            shelfMobileLogoImageId?: FileId;
+            shelfMobileSecondaryBannerImageId?: FileId;
+            shelfTabBackgroundImageId?: FileId;
+            shelfTitle: string;
+            updatedAt: string;
+        }[];
         try {
             const [results] = await Promise.all([
                 Promise.all(

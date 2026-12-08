@@ -2,20 +2,19 @@
  * Generic resolver for user/world/group references.
  * Normalises the input, optionally fetches the display name if missing.
  *
- * @param {string | object | null | undefined} input
- * @param {object} opts
- * @param {object} opts.emptyDefault - Value to return when input is falsy
- * @param {string} opts.idAlias - Alternative id key on input (e.g. 'userId')
- * @param {string} opts.nameKey - Name property key (e.g. 'displayName' or 'name')
- * @param {(id: string) => Promise<{ ref: object }>} opts.fetchFn - Fetch function
- * @returns {Promise<object>}
- */
+ * @param input
+ * @param opts
+ * @param opts.emptyDefault - Value to return when input is falsy
+ * @param opts.idAlias - Alternative id key on input (e.g. 'userId')
+ * @param opts.nameKey - Name property key (e.g. 'displayName' or 'name')
+ * @param opts.fetchFn - Fetch function
+ * @returns  */
 async function resolveRef(input: string | object | null | undefined, { emptyDefault, idAlias, nameKey, fetchFn }: {
-    emptyDefault: object;
+    emptyDefault: any;
     idAlias: string;
     nameKey: string;
-    fetchFn: (id: string) => Promise<{ ref: object; }>;
-}) {
+    fetchFn: (id: string) => Promise<{ ref: any; }>;
+}): Promise<object> {
     if (!input) {
         return emptyDefault;
     }

@@ -6,8 +6,8 @@ import { useAuthStore, useSearchStore, useWorldStore } from '../../../stores';
 import { worldRequest } from '../../../api';
 import type { SearchWorlds } from 'vrchat';
 
-/** @returns {SearchWorlds['query']} */
-function createDefaultSearchWorldParams() {
+/** @returns */
+function createDefaultSearchWorldParams(): SearchWorlds['query'] {
     return {
         n: 60,
         offset: 0

@@ -334,7 +334,7 @@ export const useAppearanceSettingsStore = defineStore(
         );
 
         /**
-         * @param {string} language
+         * @param language
          */
         async function changeAppLanguage(language: string) {
             await setAppLanguage(language);
@@ -342,7 +342,7 @@ export const useAppearanceSettingsStore = defineStore(
         }
 
         /**
-         * @param {string} language
+         * @param language
          */
         async function setAppLanguage(language: string) {
             console.log('Language changed:', language);
@@ -357,12 +357,11 @@ export const useAppearanceSettingsStore = defineStore(
         }
 
         /**
-         * @param {string} field
-         * @param {string} color
-         * @param {boolean} setRandomColor
-         * @returns {Promise<void>}
-         */
-        async function updateTrustColor(field: string, color: string, setRandomColor: boolean = false) {
+         * @param field
+         * @param color
+         * @param setRandomColor
+         * @returns          */
+        async function updateTrustColor(field: string, color: string, setRandomColor: boolean = false): Promise<void> {
             if (setRandomColor) {
                 setRandomUserColours();
             }
@@ -414,9 +413,9 @@ export const useAppearanceSettingsStore = defineStore(
         }
 
         /**
-         * @param {object} ref
+         * @param ref
          */
-        function applyUserTrustLevel(ref: object) {
+        function applyUserTrustLevel(ref: any) {
             const trust = computeTrustLevel((ref as any).tags, (ref as any).developerType);
             (ref as any).$isModerator = trust.isModerator;
             (ref as any).$isTroll = trust.isTroll;
@@ -451,7 +450,7 @@ export const useAppearanceSettingsStore = defineStore(
         }
 
         /**
-         * @param {string} mode
+         * @param mode
          */
         function setThemeMode(mode: string) {
             themeMode.value = mode;
@@ -589,7 +588,7 @@ export const useAppearanceSettingsStore = defineStore(
         }
 
         /**
-         * @param {(number | string)[]} sizes
+         * @param sizes
          */
         function setTablePageSizes(sizes: (number | string)[]) {
             tablePageSizes.value = normalizeTablePageSizes(sizes);
@@ -608,7 +607,7 @@ export const useAppearanceSettingsStore = defineStore(
             configRepository.setBool('VRCX_dtIsoFormat', dtIsoFormat.value);
         }
         /**
-         * @param {number} value - 0 (Sunday), 1 (Monday), or 6 (Saturday)
+         * @param value - 0 (Sunday), 1 (Monday), or 6 (Saturday)
          */
         function setWeekStartsOn(value: number) {
             const v = ([0, 1, 6].includes(value) ? value : 1) as 0 | 1 | 6;
@@ -616,28 +615,28 @@ export const useAppearanceSettingsStore = defineStore(
             configRepository.setInt('VRCX_weekStartsOn', v);
         }
         /**
-         * @param {string} method
+         * @param method
          */
         function setSidebarSortMethod1(method: string) {
             sidebarSortMethod1.value = method;
             handleSaveSidebarSortOrder();
         }
         /**
-         * @param {string} method
+         * @param method
          */
         function setSidebarSortMethod2(method: string) {
             sidebarSortMethod2.value = method;
             handleSaveSidebarSortOrder();
         }
         /**
-         * @param {string} method
+         * @param method
          */
         function setSidebarSortMethod3(method: string) {
             sidebarSortMethod3.value = method;
             handleSaveSidebarSortOrder();
         }
         /**
-         * @param {string[]} methods
+         * @param methods
          */
         function setSidebarSortMethods(methods: string[]) {
             sidebarSortMethods.value = methods;
@@ -687,14 +686,14 @@ export const useAppearanceSettingsStore = defineStore(
             configRepository.setBool('VRCX_sidebarDivideByFriendGroup', isSidebarDivideByFriendGroup.value);
         }
         /**
-         * @param {string[]} value
+         * @param value
          */
         function setSidebarFavoriteGroups(value: string[]) {
             sidebarFavoriteGroups.value = value;
             configRepository.setString('VRCX_sidebarFavoriteGroups', JSON.stringify(value));
         }
         /**
-         * @param {string[]} value
+         * @param value
          */
         function setSidebarFavoriteGroupOrder(value: string[]) {
             sidebarFavoriteGroupOrder.value = value;
@@ -766,7 +765,7 @@ export const useAppearanceSettingsStore = defineStore(
         }
 
         /**
-         * @param {object} color
+         * @param color
          */
         function setTrustColor(color: { [K in keyof typeof TRUST_COLOR_DEFAULTS]: string }) {
             trustColor.value = color;

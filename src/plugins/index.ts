@@ -4,9 +4,8 @@ import { initNoty } from './noty';
 import { initUi, initUiForVrOverlay } from './ui';
 
 /**
- * @param {boolean} isVrOverlay
- * @returns {Promise<void>}
- */
+ * @param isVrOverlay
+ * @returns  */
 export async function initPlugins(isVrOverlay: boolean = false): Promise<void> {
     await initInteropApi(isVrOverlay);
     if (!isVrOverlay) {

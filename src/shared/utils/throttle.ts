@@ -14,7 +14,7 @@ export function createRateLimiter({ limitPerInterval, intervalMs }: any) {
     }
 
     return {
-        async schedule(fn: { (): number; (): Promise<unknown>; (): number; (): string; (): string; (): any; }) {
+        async schedule<T>(fn: { (): Promise<T> }) {
             await throttle();
             return fn();
         },

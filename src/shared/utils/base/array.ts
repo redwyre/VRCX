@@ -1,9 +1,8 @@
 /**
- * @param {Array} array
- * @param {any} item
- * @returns {boolean}
- */
-function removeFromArray(array: Array<any>, item: any) {
+ * @param array
+ * @param item
+ * @returns  */
+function removeFromArray(array: Array<any>, item: any): boolean {
     const { length } = array;
     for (let i = 0; i < length; ++i) {
         if (array[i] === item) {
@@ -15,11 +14,10 @@ function removeFromArray(array: Array<any>, item: any) {
 }
 
 /**
- * @param {Array} a
- * @param {Array} b
- * @returns {boolean}
- */
-function arraysMatch(a: Array<any>, b: Array<any>) {
+ * @param a
+ * @param b
+ * @returns  */
+function arraysMatch(a: Array<any>, b: Array<any>): boolean {
     if (!Array.isArray(a) || !Array.isArray(b)) {
         return false;
     }
@@ -27,12 +25,11 @@ function arraysMatch(a: Array<any>, b: Array<any>) {
 }
 
 /**
- * @param {Array} array
- * @param {number} fromIndex
- * @param {number} toIndex
- * @returns {void}
- */
-function moveArrayItem(array: Array<any>, fromIndex: number, toIndex: number) {
+ * @param array
+ * @param fromIndex
+ * @param toIndex
+ * @returns  */
+function moveArrayItem(array: Array<any>, fromIndex: number, toIndex: number): void {
     if (!Array.isArray(array) || fromIndex === toIndex) {
         return;
     }

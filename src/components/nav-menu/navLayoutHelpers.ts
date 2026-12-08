@@ -3,11 +3,10 @@ import { isNavEntryActionable } from './navActionUtils';
 const DEFAULT_FOLDER_ICON = 'ri-folder-line';
 
 /**
- * @param {Array} layout
- * @returns {Set<string>}
- */
-export function collectLayoutKeys(layout: Array<any>) {
-    const keys = new Set();
+ * @param layout
+ * @returns  */
+export function collectLayoutKeys(layout: Array<any>): Set<string> {
+    const keys = new Set<string>();
     if (!Array.isArray(layout)) {
         return keys;
     }
@@ -19,7 +18,7 @@ export function collectLayoutKeys(layout: Array<any>) {
         }
 
         if (entry?.type === 'folder' && Array.isArray(entry.items)) {
-            entry.items.forEach((key: unknown) => {
+            entry.items.forEach((key: string) => {
                 if (key) {
                     keys.add(key);
                 }
@@ -31,12 +30,11 @@ export function collectLayoutKeys(layout: Array<any>) {
 }
 
 /**
- * @param {Array} layout
- * @param {Map<string, any>} navDefinitionMap
- * @param {Function} t
- * @returns {Array}
- */
-export function buildMenuItems(layout: Array<any>, navDefinitionMap: Map<string, any>, t: Function) {
+ * @param layout
+ * @param navDefinitionMap
+ * @param t
+ * @returns  */
+export function buildMenuItems(layout: Array<any>, navDefinitionMap: Map<string, any>, t: Function): any[] {
     const items: { index: any; icon: any; title: any; titleIsCustom: boolean; children?: any; action?: string }[] = [];
 
     layout.forEach((entry) => {
@@ -97,11 +95,10 @@ export function buildMenuItems(layout: Array<any>, navDefinitionMap: Map<string,
 }
 
 /**
- * @param {Array} layout
- * @param {Map<string, any>} navDefinitionMap
- * @returns {object | null}
- */
-export function findFirstNavEntry(layout: Array<any>, navDefinitionMap: Map<string, any>) {
+ * @param layout
+ * @param navDefinitionMap
+ * @returns  */
+export function findFirstNavEntry(layout: Array<any>, navDefinitionMap: Map<string, any>): any | null {
     for (const entry of layout) {
         if (entry.type === 'item') {
             const definition = navDefinitionMap.get(entry.key);
@@ -113,7 +110,7 @@ export function findFirstNavEntry(layout: Array<any>, navDefinitionMap: Map<stri
         if (entry.type === 'folder' && entry.items?.length) {
             const definition = entry.items
                 .map((key: string) => navDefinitionMap.get(key))
-                .find((def: object | null | undefined) => isNavEntryActionable(def));
+                .find((def: any | null | undefined) => isNavEntryActionable(def));
             if (definition) {
                 return definition;
             }
@@ -124,11 +121,10 @@ export function findFirstNavEntry(layout: Array<any>, navDefinitionMap: Map<stri
 }
 
 /**
- * @param {Array} layout
- * @param {Map<string, any>} navDefinitionMap
- * @returns {string | null}
- */
-export function findFirstNavKey(layout: Array<any>, navDefinitionMap: Map<string, any>) {
+ * @param layout
+ * @param navDefinitionMap
+ * @returns  */
+export function findFirstNavKey(layout: Array<any>, navDefinitionMap: Map<string, any>): string | null {
     const entry = findFirstNavEntry(layout, navDefinitionMap);
     return entry?.key || null;
 }

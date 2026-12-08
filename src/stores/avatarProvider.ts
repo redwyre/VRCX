@@ -62,7 +62,7 @@ export const useAvatarProviderStore = defineStore('AvatarProvider', () => {
     }
 
     /**
-     * @param {string} url
+     * @param url
      */
     function addAvatarProvider(url: string) {
         if (!url) {
@@ -76,7 +76,7 @@ export const useAvatarProviderStore = defineStore('AvatarProvider', () => {
     }
 
     /**
-     * @param {string} url
+     * @param url
      */
     function removeAvatarProvider(url: string) {
         const length = avatarRemoteDatabaseProviderList.value.length;
@@ -109,7 +109,7 @@ export const useAvatarProviderStore = defineStore('AvatarProvider', () => {
     }
 
     /**
-     * @param {string} provider
+     * @param provider
      */
     function setAvatarProvider(provider: string) {
         avatarRemoteDatabaseProvider.value = provider;

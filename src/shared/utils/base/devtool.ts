@@ -3,10 +3,9 @@ import { useAuthStore, useAvatarStore, useWorldStore } from '../../../stores';
 import { compareUnityVersion } from '../avatar';
 
 /**
- * @param {string} input
- * @returns {Promise<string | null>}
- */
-async function getBundleLocation(input: string) {
+ * @param input
+ * @returns  */
+async function getBundleLocation(input: string): Promise<string | null> {
     const authStore = useAuthStore();
     const sdkUnityVersion = authStore.cachedConfig.sdkUnityVersion;
     const worldStore = useWorldStore();

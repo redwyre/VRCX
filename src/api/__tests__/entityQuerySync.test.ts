@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mockRequest = vi.fn();
-const mockPatchAndRefetchActiveQuery = vi.fn(() => Promise.resolve());
+const mockPatchAndRefetchActiveQuery = vi.fn((..._args) => Promise.resolve());
 
 const mockApplyCurrentUser = vi.fn((json) => ({
     id: json.id || 'usr_me',
@@ -11,7 +11,7 @@ const mockApplyUser = vi.fn((json) => ({ ...json }));
 const mockApplyWorld = vi.fn((json) => ({ ...json }));
 
 vi.mock('../../services/request', () => ({
-    request: (...args: any[]) => mockRequest(...args)
+    request: (endpoint: string, options?: any) => mockRequest(endpoint, options)
 }));
 
 vi.mock('../../stores', () => ({
@@ -26,32 +26,18 @@ vi.mock('../../stores', () => ({
 }));
 
 vi.mock('../../coordinators/userCoordinator', () => ({
+    applyCurrentUser: (json: any) => mockApplyCurrentUser(json),
 
-
-
-
-    applyCurrentUser: (...args: any[]) => mockApplyCurrentUser(...args),
-
-
-
-
-    applyUser: (...args: any[]) => mockApplyUser(...args)
+    applyUser: (json: any) => mockApplyUser(json)
 }));
 
 vi.mock('../../coordinators/worldCoordinator', () => ({
-
-
-
-
-    applyWorld: (...args: any[]) => mockApplyWorld(...args)
+    applyWorld: (json: any) => mockApplyWorld(json)
 }));
 
 vi.mock('../../queries', () => ({
-
-
-
-
-    patchAndRefetchActiveQuery: (...args: any[]) => mockPatchAndRefetchActiveQuery(...args),
+    patchAndRefetchActiveQuery: ({ queryKey, nextData }: { queryKey: unknown[]; nextData: any }) =>
+        mockPatchAndRefetchActiveQuery({ queryKey, nextData }),
     queryKeys: {
         user: (userId: any) => ['user', userId],
         avatar: (avatarId: any) => ['avatar', avatarId],

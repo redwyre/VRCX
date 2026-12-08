@@ -3,11 +3,11 @@ import type { VrcxInstance } from '@/types/vrcx';
 /**
  * Compute which content settings are disabled for an instance.
  *
- * @param {object} contentSettings - The instance's contentSettings object
- * @param {string[]} settingsList - List of all possible content setting keys
- * @returns {string[]} Array of disabled setting keys
+ * @param contentSettings - The instance's contentSettings object
+ * @param settingsList - List of all possible content setting keys
+ * @returns any[] of disabled setting keys
  */
-export function computeDisabledContentSettings(contentSettings: object, settingsList: string[]) {
+export function computeDisabledContentSettings(contentSettings: any, settingsList: string[]): string[] {
     const disabled: string[] = [];
     if (!contentSettings || Object.keys(contentSettings).length === 0) {
         return disabled;
@@ -24,11 +24,10 @@ export function computeDisabledContentSettings(contentSettings: object, settings
 /**
  * Create a default instance ref object.
  *
- * @param {Partial<VrcxInstance>} json - API response to merge
- * @returns {VrcxInstance}
- */
+ * @param json - API response to merge
+ * @returns  */
 
-export function createDefaultInstanceRef(json: Partial<VrcxInstance>) {
+export function createDefaultInstanceRef(json: Partial<VrcxInstance>): VrcxInstance {
     return {
         id: '',
         location: '',

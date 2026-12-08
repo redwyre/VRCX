@@ -3,10 +3,10 @@ import { isRealInstance } from './instance';
 export { parseLocation, displayLocation, resolveRegion, translateAccessType } from './locationParser';
 
 /**
- * @param {Array} friendsArr
- * @param {object} lastLocation - Last location from location store
- * @param {Map<string, any>} lastLocation.friendList
- * @param {string} lastLocation.location
+ * @param friendsArr
+ * @param lastLocation - Last location from location store
+ * @param lastLocation.friendList
+ * @param lastLocation.location
  */
 function getFriendsLocations(friendsArr: Array<any>, lastLocation: {
     friendList: Map<string, any>;
@@ -42,20 +42,20 @@ export { getFriendsLocations };
  * Get the display text for a location — synchronous, pure function.
  * Does NOT handle async world name lookups (those stay in the component).
  *
- * @param {object} L - Parsed location object from parseLocation()
- * @param {object} options
- * @param {string} [options.hint] - Hint string (e.g. from props)
- * @param {string | undefined} [options.worldName] - Cached world name, if available
- * @param {string} options.accessTypeLabel - Translated access type label
- * @param {Function} options.t - I18n translate function
- * @returns {string} Display text for the location
+ * @param L - Parsed location object from parseLocation()
+ * @param options
+ * @param [options.hint] - Hint string (e.g. from props)
+ * @param [options.worldName] - Cached world name, if available
+ * @param options.accessTypeLabel - Translated access type label
+ * @param options.t - I18n translate function
+ * @returns Display text for the location
  */
-function getLocationText(L: object, { hint, worldName, accessTypeLabel, t }: {
+function getLocationText(L: any, { hint, worldName, accessTypeLabel, t }: {
     hint?: string;
     worldName?: string | undefined;
     accessTypeLabel: string;
     t: Function;
-}) {
+}): string {
     if ((L as any).isOffline) {
         return t('location.offline');
     }

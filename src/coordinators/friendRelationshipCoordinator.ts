@@ -18,9 +18,9 @@ import configRepository from '../services/config';
 import { storeToRefs } from 'pinia';
 
 /**
- * @param {object} args
+ * @param args
  */
-export function handleFriendStatus(args: object) {
+export function handleFriendStatus(args: any) {
     const userStore = useUserStore();
     const D = userStore.userDialog;
     if (D.visible === false || D.id !== (args as any).params.userId) {
@@ -33,9 +33,9 @@ export function handleFriendStatus(args: object) {
 }
 
 /**
- * @param {object} args
+ * @param args
  */
-export function handleFriendDelete(args: object) {
+export function handleFriendDelete(args: any) {
     const userStore = useUserStore();
     const friendStore = useFriendStore();
     const D = userStore.userDialog;
@@ -49,9 +49,9 @@ export function handleFriendDelete(args: object) {
 }
 
 /**
- * @param {object} args
+ * @param args
  */
-export function handleFriendAdd(args: object) {
+export function handleFriendAdd(args: any) {
     const friendStore = useFriendStore();
     addFriendship((args as any).params.userId);
     friendStore.addFriend((args as any).params.userId);
@@ -62,10 +62,9 @@ export function handleFriendAdd(args: object) {
 }
 
 /**
- * @param {string} userId
- * @returns {string}
- */
-export function getFriendRequest(userId: string) {
+ * @param userId
+ * @returns  */
+export function getFriendRequest(userId: string): string {
     const notificationStore = useNotificationStore();
     const array = notificationStore.notificationTable.data;
     for (let i = array.length - 1; i >= 0; i--) {
@@ -77,7 +76,7 @@ export function getFriendRequest(userId: string) {
 }
 
 /**
- * @param {string} userId
+ * @param userId
  */
 function deleteFriendRequest(userId: string) {
     const notificationStore = useNotificationStore();
@@ -91,7 +90,7 @@ function deleteFriendRequest(userId: string) {
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function addFriendship(id: string) {
     const friendStore = useFriendStore();
@@ -169,9 +168,9 @@ export function addFriendship(id: string) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function updateFriendship(ref: object) {
+export function updateFriendship(ref: any) {
     const friendStore = useFriendStore();
     const notificationStore = useNotificationStore();
     const sharedFeedStore = useSharedFeedStore();
@@ -262,7 +261,7 @@ export function updateFriendship(ref: object) {
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function confirmDeleteFriend(id: string) {
     const t = i18n.global.t;
@@ -283,9 +282,9 @@ export function confirmDeleteFriend(id: string) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function userOnFriend(ref: object) {
+export function userOnFriend(ref: any) {
     const friendStore = useFriendStore();
     const userStore = useUserStore();
 
@@ -301,9 +300,9 @@ export function userOnFriend(ref: object) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function updateUserCurrentStatus(ref: object) {
+export function updateUserCurrentStatus(ref: any) {
     const friendStore = useFriendStore();
     const userStore = useUserStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
@@ -332,9 +331,9 @@ export function updateUserCurrentStatus(ref: object) {
 /**
  * Validates and applies unfriend transition side effects.
  *
- * @param {string} id User id.
- * @param {object} [options] Test seams.
- * @param {function} [options.nowIso] ISO timestamp provider.
+ * @param id User id.
+ * @param [options] Test seams.
+ * @param [options.nowIso] ISO timestamp provider.
  */
 export function runDeleteFriendshipFlow(
     id: string,
@@ -396,12 +395,12 @@ export function runDeleteFriendshipFlow(
 /**
  * Reconciles current friend list against local friend log.
  *
- * @param {object} ref Current user reference.
- * @param {object} [options] Test seams.
- * @param {function} [options.nowIso] ISO timestamp provider.
+ * @param ref Current user reference.
+ * @param [options] Test seams.
+ * @param [options.nowIso] ISO timestamp provider.
  */
 export function runUpdateFriendshipsFlow(
-    ref: object,
+    ref: any,
     {
         nowIso = () => new Date().toJSON()
     }: {

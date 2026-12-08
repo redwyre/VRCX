@@ -4,11 +4,10 @@ import { moveArrayItem } from './base/array';
  * Keep valid saved group IDs in their existing order, then append groups that
  * are not present in the saved VRChat registry value.
  *
- * @param {string[]} order
- * @param {string[]} groupIds
- * @returns {string[]}
- */
-export function normalizeGroupOrder(order: string[], groupIds: string[]) {
+ * @param order
+ * @param groupIds
+ * @returns  */
+export function normalizeGroupOrder(order: string[], groupIds: string[]): string[] {
     const validGroupIds = new Set(groupIds);
     const seen = new Set();
     const normalized = [];
@@ -30,12 +29,11 @@ export function normalizeGroupOrder(order: string[], groupIds: string[]) {
 }
 
 /**
- * @param {string[]} order
- * @param {string} groupId
- * @param {number} toIndex
- * @returns {boolean}
- */
-export function moveGroupInOrder(order: string[], groupId: string, toIndex: number) {
+ * @param order
+ * @param groupId
+ * @param toIndex
+ * @returns  */
+export function moveGroupInOrder(order: string[], groupId: string, toIndex: number): boolean {
     const fromIndex = order.indexOf(groupId);
     if (fromIndex === -1 || toIndex < 0 || toIndex >= order.length || fromIndex === toIndex) {
         return false;

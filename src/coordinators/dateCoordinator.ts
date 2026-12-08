@@ -57,11 +57,10 @@ function toLocalDate(date: Date, dateFormat: string) {
 }
 
 /**
- * @param {string | number} dateStr
- * @param {'long' | 'short' | 'time' | 'date'} format
- * @returns {string}
- */
-function formatDateFilter(dateStr: string | number, format: 'long' | 'short' | 'time' | 'date') {
+ * @param dateStr
+ * @param format
+ * @returns  */
+function formatDateFilter(dateStr: string | number, format: any): string {
     const appearance = useAppearanceSettingsStore();
     const { dtIsoFormat: isoFormat, dtHour12: hour12, currentCulture } = appearance;
 

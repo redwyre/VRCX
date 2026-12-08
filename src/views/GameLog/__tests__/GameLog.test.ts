@@ -14,8 +14,8 @@ vi.mock('pinia', async (i) => ({ ...(await i()), storeToRefs: (s: any) => s }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: any) => k }) }));
 vi.mock('../../../stores', () => ({
     useGameLogStore: () => ({
-        gameLogTableLookup: (...a: any[]) => mocks.lookup(...a),
-        setSessionsViewMode: (...a: any[]) => mocks.setSessionsViewMode(...a),
+        gameLogTableLookup: () => mocks.lookup(),
+        setSessionsViewMode: (mode: 'sessions' | 'table') => mocks.setSessionsViewMode(mode),
         gameLogTable: mocks.table,
         gameLogTableData: ref([]),
         sessionsViewMode: mocks.sessionsViewMode

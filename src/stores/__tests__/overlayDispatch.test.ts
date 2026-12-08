@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, Mock, test, vi } from 'vitest';
 
 vi.mock('../../shared/utils', () => ({
     extractFileId: vi.fn(),
@@ -120,7 +120,28 @@ describe('notyGetImage', () => {
 // ─── displayDesktopToast ─────────────────────────────────────────────
 
 describe('displayDesktopToast', () => {
-    let deps, dispatch: { displayDesktopToast: any; notySaveImage?: (noty: object) => Promise<string>; displayOverlayNotification?: (noty: string, message: string, imageFile: string) => void; displayXSNotification?: (noty: any, message: string, image: string) => void; displayOvrtNotification?: (playOvrtHudNotifications: any, playOvrtWristNotifications: any, noty: any, message: any, image: any) => void; notyGetImage?: (noty: object) => Promise<string>; desktopNotification?: (displayName: string, message: string, image: string) => void; };
+    let deps: {
+        getUserIdFromNoty: Function | Mock<() => string>;
+        queryRequest: any;
+        notificationsSettingsStore: any;
+        advancedSettingsStore: any;
+        appearanceSettingsStore?: { displayVRCPlusIconsAsAvatar: boolean };
+    };
+    let dispatch: {
+        displayDesktopToast: any;
+        notySaveImage?: (noty: any) => Promise<string>;
+        displayOverlayNotification?: (noty: string, message: string, imageFile: string) => void;
+        displayXSNotification?: (noty: any, message: string, image: string) => void;
+        displayOvrtNotification?: (
+            playOvrtHudNotifications: any,
+            playOvrtWristNotifications: any,
+            noty: any,
+            message: any,
+            image: any
+        ) => void;
+        notyGetImage?: (noty: any) => Promise<string>;
+        desktopNotification?: (displayName: string, message: string, image: string) => void;
+    };
 
     beforeEach(() => {
         vi.clearAllMocks();
@@ -132,9 +153,9 @@ describe('displayDesktopToast', () => {
 
     test('calls desktopNotification with message from getNotificationMessage', () => {
         (getNotificationMessage as any).mockReturnValue({
-    title: 'Friend Online',
-    body: 'Alice is online'
-});
+            title: 'Friend Online',
+            body: 'Alice is online'
+        });
 
         dispatch.displayDesktopToast({}, 'some message', 'img.jpg');
 
@@ -154,13 +175,28 @@ describe('displayDesktopToast', () => {
 // ─── notySaveImage ───────────────────────────────────────────────────
 
 describe('notySaveImage', () => {
-    let deps: any, dispatch: { notySaveImage: any; displayDesktopToast?: (noty: any, message: any, image: any) => void; displayOverlayNotification?: (noty: string, message: string, imageFile: string) => void; displayXSNotification?: (noty: any, message: string, image: string) => void; displayOvrtNotification?: (playOvrtHudNotifications: any, playOvrtWristNotifications: any, noty: any, message: any, image: any) => void; notyGetImage?: (noty: object) => Promise<string>; desktopNotification?: (displayName: string, message: string, image: string) => void; };
+    let deps: any,
+        dispatch: {
+            notySaveImage: any;
+            displayDesktopToast?: (noty: any, message: any, image: any) => void;
+            displayOverlayNotification?: (noty: string, message: string, imageFile: string) => void;
+            displayXSNotification?: (noty: any, message: string, image: string) => void;
+            displayOvrtNotification?: (
+                playOvrtHudNotifications: any,
+                playOvrtWristNotifications: any,
+                noty: any,
+                message: any,
+                image: any
+            ) => void;
+            notyGetImage?: (noty: any) => Promise<string>;
+            desktopNotification?: (displayName: string, message: string, image: string) => void;
+        };
 
     beforeEach(() => {
         vi.clearAllMocks();
         (globalThis as any).AppApi = {
-    GetImage: vi.fn().mockResolvedValue('/local/path.jpg')
-};
+            GetImage: vi.fn().mockResolvedValue('/local/path.jpg')
+        };
         deps = makeDeps();
         dispatch = createOverlayDispatch(deps);
     });
@@ -187,7 +223,11 @@ describe('notySaveImage', () => {
         };
         const result = await dispatch.notySaveImage(noty);
 
-        expect((AppApi as any).GetImage).toHaveBeenCalledWith('https://cdn.example.com/1416226261.thumbnail-500.png', '1416226261', '1416226261.thumbnail-500.png');
+        expect((AppApi as any).GetImage).toHaveBeenCalledWith(
+            'https://cdn.example.com/1416226261.thumbnail-500.png',
+            '1416226261',
+            '1416226261.thumbnail-500.png'
+        );
         expect(result).toBe('/local/path.jpg');
     });
 
@@ -207,7 +247,22 @@ describe('notySaveImage', () => {
 // ─── displayXSNotification ──────────────────────────────────────────
 
 describe('displayXSNotification', () => {
-    let deps, dispatch: { displayXSNotification: any; notySaveImage?: (noty: object) => Promise<string>; displayDesktopToast?: (noty: any, message: any, image: any) => void; displayOverlayNotification?: (noty: string, message: string, imageFile: string) => void; displayOvrtNotification?: (playOvrtHudNotifications: any, playOvrtWristNotifications: any, noty: any, message: any, image: any) => void; notyGetImage?: (noty: object) => Promise<string>; desktopNotification?: (displayName: string, message: string, image: string) => void; };
+    let deps,
+        dispatch: {
+            displayXSNotification: any;
+            notySaveImage?: (noty: any) => Promise<string>;
+            displayDesktopToast?: (noty: any, message: any, image: any) => void;
+            displayOverlayNotification?: (noty: string, message: string, imageFile: string) => void;
+            displayOvrtNotification?: (
+                playOvrtHudNotifications: any,
+                playOvrtWristNotifications: any,
+                noty: any,
+                message: any,
+                image: any
+            ) => void;
+            notyGetImage?: (noty: any) => Promise<string>;
+            desktopNotification?: (displayName: string, message: string, image: string) => void;
+        };
 
     beforeEach(() => {
         vi.clearAllMocks();
@@ -218,17 +273,21 @@ describe('displayXSNotification', () => {
 
     test('calls XSNotification with formatted text', () => {
         (getNotificationMessage as any).mockReturnValue({
-    title: 'Title',
-    body: 'Body'
-});
+            title: 'Title',
+            body: 'Body'
+        });
         (toNotificationText as any).mockReturnValue('Title: Body');
 
         dispatch.displayXSNotification({ type: 'friendOnline' }, 'msg', 'img');
 
         expect(toNotificationText).toHaveBeenCalledWith('Title', 'Body', 'friendOnline');
-        expect((AppApi as any).XSNotification).toHaveBeenCalledWith('VRCX', 'Title: Body', 5, // 5000ms / 1000
-0.8, // 80 / 100
-'img');
+        expect((AppApi as any).XSNotification).toHaveBeenCalledWith(
+            'VRCX',
+            'Title: Body',
+            5, // 5000ms / 1000
+            0.8, // 80 / 100
+            'img'
+        );
     });
 
     test('does nothing when getNotificationMessage returns null', () => {

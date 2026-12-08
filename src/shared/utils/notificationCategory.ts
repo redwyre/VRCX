@@ -15,10 +15,9 @@ const GROUP_EXACT_TYPES = new Set(['groupChange', 'event.announcement']);
 /**
  * Determine the category of a notification type.
  *
- * @param {string} type
- * @returns {'friend' | 'group' | 'other'}
- */
-function getNotificationCategory(type: string) {
+ * @param type
+ * @returns  */
+function getNotificationCategory(type: string): 'friend' | 'group' | 'other' {
     if (!type) return 'other';
     if (FRIEND_TYPES.has(type)) return 'friend';
     if (GROUP_EXACT_TYPES.has(type) || GROUP_TYPES_PREFIX.some((p) => type.startsWith(p))) return 'group';
@@ -28,10 +27,9 @@ function getNotificationCategory(type: string) {
 /**
  * Extract a millisecond timestamp from a notification object.
  *
- * @param {object} n - A notification with created_at or createdAt field
- * @returns {number}
- */
-function getNotificationTs(n: object) {
+ * @param n - A notification with created_at or createdAt field
+ * @returns  */
+function getNotificationTs(n: any): number {
     const raw = (n as any).created_at ?? (n as any).createdAt;
     if (typeof raw === 'number') return raw > 1e12 ? raw : raw * 1000;
     const ts = dayjs(raw).valueOf();

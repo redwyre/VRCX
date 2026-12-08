@@ -138,10 +138,9 @@ const POPCORN_PALACE_WORLD_IDS = new Set([
 /**
  * Get custom world rpc configuration for a specific world ID.
  *
- * @param {string} worldId
- * @returns {{ activityType: number; statusDisplayType: number; appId: string; bigIcon: string } | null}
- */
-export function getRpcWorldConfig(worldId: string) {
+ * @param worldId
+ * @returns  */
+export function getRpcWorldConfig(worldId: string): { activityType: number; statusDisplayType: number; appId: string; bigIcon: string } | null {
     const config = RPC_WORLD_CONFIGS.get(worldId);
     if (!config) {
         return null;
@@ -152,23 +151,22 @@ export function getRpcWorldConfig(worldId: string) {
 /**
  * Check if a world ID is a Popcorn Palace world.
  *
- * @param {string} worldId
- * @returns {boolean}
- */
-export function isPopcornPalaceWorld(worldId: string) {
+ * @param worldId
+ * @returns  */
+export function isPopcornPalaceWorld(worldId: string): boolean {
     return POPCORN_PALACE_WORLD_IDS.has(worldId);
 }
 
 /**
  * Get the platform display label for Discord RPC.
  *
- * @param {string} platform - VRC platform string (e.g. 'standalonewindows', 'android')
- * @param {boolean} isGameRunning
- * @param {boolean} isGameNoVR
- * @param {Function} t - I18n translate function
- * @returns {string} Platform label string (e.g. ' (VR)', ' (PC)'), or empty string
+ * @param platform - VRC platform string (e.g. 'standalonewindows', 'android')
+ * @param isGameRunning
+ * @param isGameNoVR
+ * @param t - I18n translate function
+ * @returns Platform label string (e.g. ' (VR)', ' (PC)'), or empty string
  */
-export function getPlatformLabel(platform: string, isGameRunning: boolean, isGameNoVR: boolean, t: Function) {
+export function getPlatformLabel(platform: string, isGameRunning: boolean, isGameNoVR: boolean, t: Function): string {
     if (isGameRunning) {
         return isGameNoVR
             ? ` (${t('view.settings.discord_presence.rpc.desktop')})`
@@ -191,12 +189,11 @@ export function getPlatformLabel(platform: string, isGameRunning: boolean, isGam
 /**
  * Get Discord status info from VRC user status.
  *
- * @param {string} status - VRC user status ('active', 'join me', 'ask me', 'busy')
- * @param {boolean} discordHideInvite - Whether invite-hiding is enabled
- * @param {Function} t - I18n translate function
- * @returns {{ statusName: string; statusImage: string; hidePrivate: boolean }}
- */
-export function getStatusInfo(status: string, discordHideInvite: boolean, t: Function) {
+ * @param status - VRC user status ('active', 'join me', 'ask me', 'busy')
+ * @param discordHideInvite - Whether invite-hiding is enabled
+ * @param t - I18n translate function
+ * @returns  */
+export function getStatusInfo(status: string, discordHideInvite: boolean, t: Function): { statusName: string; statusImage: string; hidePrivate: boolean } {
     switch (status) {
         case 'active':
             return {

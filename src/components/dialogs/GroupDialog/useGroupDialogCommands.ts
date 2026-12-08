@@ -5,24 +5,9 @@ import type { Ref } from 'vue';
  * Composable for GroupDialog command dispatch.
  * Uses a command map pattern consistent with Avatar/World/User dialogs.
  *
- * @param {Ref} groupDialog - Reactive ref to the group dialog state
- * @param {object} deps - External dependencies
- * @param deps.t
- * @param deps.modalStore
- * @param deps.currentUser
- * @param deps.showGroupDialog
- * @param deps.leaveGroupPrompt
- * @param deps.setGroupVisibility
- * @param deps.setGroupSubscription
- * @param deps.setGroupEventAnnouncements
- * @param deps.showPreviousInstancesListDialog
- * @param deps.showGroupMemberModerationDialog
- * @param deps.showGroupRolesDialog
- * @param deps.showInviteGroupDialog
- * @param deps.showGroupTransferDialog
- * @param deps.showGroupPostEditDialog
- * @param deps.groupRequest
- * @returns {object} Command composable API
+ * @param groupDialog - Reactive ref to the group dialog state
+ * @param deps - External dependencies
+ * @returns Command composable API
  */
 export function useGroupDialogCommands(
     groupDialog: Ref,
@@ -59,7 +44,7 @@ export function useGroupDialogCommands(
         showGroupPostEditDialog: any;
         groupRequest: any;
     }
-) {
+): any {
     // --- Command map ---
     // Direct commands: function
     // Confirmed commands: { confirm: () => ({title, description, ...}), handler: fn }
@@ -165,7 +150,7 @@ export function useGroupDialogCommands(
     /**
      * Dispatch a group dialog command.
      *
-     * @param {string} command
+     * @param command
      */
     function groupDialogCommand(command: string) {
         const D = groupDialog.value;

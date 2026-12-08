@@ -8,11 +8,11 @@ import { removeEmojis, replaceBioSymbols } from './base/string';
  * removeEmojis to statusDescription;
  * strips robot avatar URL.
  *
- * @param {object} json - Raw user API response
- * @param {string} robotUrl - The robot/default avatar URL to strip
- * @returns {object} The mutated json (same reference)
+ * @param json - Raw user API response
+ * @param robotUrl - The robot/default avatar URL to strip
+ * @returns The mutated json (same reference)
  */
-export function sanitizeUserJson(json: object, robotUrl: string) {
+export function sanitizeUserJson(json: any, robotUrl: string): any {
     if ((json as any).statusDescription) {
         (json as any).statusDescription = replaceBioSymbols((json as any).statusDescription);
         (json as any).statusDescription = removeEmojis((json as any).statusDescription);
@@ -31,19 +31,18 @@ export function sanitizeUserJson(json: object, robotUrl: string) {
  * Compute trust level, moderator status, and troll status from user tags.
  * Pure function — no store dependencies.
  *
- * @param {string[]} tags - User tags array
- * @param {string} developerType - User's developerType field
- * @returns {{
- *     trustLevel: string;
- *     trustClass: string;
- *     trustSortNum: number;
- *     isModerator: boolean;
- *     isTroll: boolean;
- *     isProbableTroll: boolean;
- *     trustColorKey: string;
- * }}
- */
-export function computeTrustLevel(tags: string[], developerType: string) {
+ * @param tags - User tags array
+ * @param developerType - User's developerType field
+ * @returns  */
+export function computeTrustLevel(tags: string[], developerType: string): {
+    trustLevel: string;
+    trustClass: string;
+    trustSortNum: number;
+    isModerator: boolean;
+    isTroll: boolean;
+    isProbableTroll: boolean;
+    trustColorKey: string;
+} {
     let isModerator = Boolean(developerType) && developerType !== 'none';
     let isTroll = false;
     let isProbableTroll = false;
@@ -107,11 +106,11 @@ export function computeTrustLevel(tags: string[], developerType: string) {
 /**
  * Determine the effective user platform.
  *
- * @param {string} platform - Current platform
- * @param {string} lastPlatform - Last known platform
- * @returns {string} Resolved platform
+ * @param platform - Current platform
+ * @param lastPlatform - Last known platform
+ * @returns Resolved platform
  */
-export function computeUserPlatform(platform: string, lastPlatform: string) {
+export function computeUserPlatform(platform: string, lastPlatform: string): string {
     if (platform && platform !== 'offline' && platform !== 'web') {
         return platform;
     }
@@ -122,12 +121,11 @@ export function computeUserPlatform(platform: string, lastPlatform: string) {
  * Detect which properties changed between an existing ref and incoming JSON.
  * Compares primitives directly; arrays via arraysMatchFn.
  *
- * @param {object} ref - The existing cached object
- * @param {object} json - The incoming update
- * @param {(a: any[], b: any[]) => boolean} arraysMatchFn - Function to compare arrays
- * @returns {{ hasPropChanged: boolean; changedProps: object }}
- */
-export function diffObjectProps(ref: object, json: object, arraysMatchFn: (a: any[], b: any[]) => boolean) {
+ * @param ref - The existing cached object
+ * @param json - The incoming update
+ * @param arraysMatchFn - Function to compare arrays
+ * @returns  */
+export function diffObjectProps(ref: any, json: any, arraysMatchFn: (a: any[], b: any[]) => boolean): { hasPropChanged: boolean; changedProps: any } {
     const changedProps = {};
     let hasPropChanged = false;
 
@@ -174,11 +172,11 @@ export function diffObjectProps(ref: object, json: object, arraysMatchFn: (a: an
  * Create a default user ref object with all expected fields.
  * Returns a plain object (caller wraps in reactive() if needed).
  *
- * @param {Partial<Omit<VrcxUser, 'state'>> & { state?: string }} json - API response to merge
- * @returns {VrcxUser} Default user object with json spread on top
+ * @param json - API response to merge
+ * @returns Default user object with json spread on top
  */
 
-export function createDefaultUserRef(json: Partial<Omit<VrcxUser, 'state'>> & { state?: string }) {
+export function createDefaultUserRef(json: Partial<Omit<VrcxUser, 'state'>> & { state?: string }): VrcxUser {
     return {
         acceptedPrivacyVersion: 0,
         acceptedTOSVersion: 0,

@@ -5,12 +5,12 @@ import removeConfusables, { removeWhitespace } from '../../services/confusables'
  * Tests whether a name matches a query using locale-aware comparison.
  * Handles confusable-character normalization and whitespace stripping.
  *
- * @param {string} name - The display name to test
- * @param {string} query - The raw user query (may contain whitespace)
- * @param {Intl.Collator} comparer - Locale collator for comparison
- * @returns {boolean}
+ * @param name - The display name to test
+ * @param query - The raw user query (may contain whitespace)
+ * @param comparer - Locale collator for comparison
+ * @returns
  */
-export function matchName(name: string, query: string, comparer: Intl.Collator) {
+export function matchName(name: string, query: string, comparer: Intl.Collator): boolean {
     if (!name || !query) {
         return false;
     }
@@ -29,12 +29,12 @@ export function matchName(name: string, query: string, comparer: Intl.Collator) 
 /**
  * Check whether a query starts the name (for prioritizing prefix matches).
  *
- * @param {string} name
- * @param {string} query
- * @param {Intl.Collator} comparer
- * @returns {boolean}
+ * @param name
+ * @param query
+ * @param comparer
+ * @returns
  */
-export function isPrefixMatch(name: string, query: string, comparer: Intl.Collator) {
+export function isPrefixMatch(name: string, query: string, comparer: Intl.Collator): boolean {
     if (!name || !query) {
         return false;
     }
@@ -48,14 +48,28 @@ export function isPrefixMatch(name: string, query: string, comparer: Intl.Collat
 /**
  * Search friends from the friends Map.
  *
- * @param {string} query
- * @param {Map} friends - FriendStore.friends Map
- * @param {Intl.Collator} comparer
- * @param {number} [limit]
- * @returns {{ id: string; name: string; type: string; imageUrl: string; ref: object }[]}
+ * @param query
+ * @param friends - FriendStore.friends Map
+ * @param comparer
+ * @param [limit]
+ * @returns
  */
 
-export function searchFriends(query: string, friends: Map<string, any>, comparer: Intl.Collator, limit: number = 10) {
+export function searchFriends(
+    query: string,
+    friends: Map<string, any>,
+    comparer: Intl.Collator,
+    limit: number = 10
+): {
+    id: string;
+    name: string;
+    type: string;
+    imageUrl: string;
+    memo: string;
+    note: string;
+    matchedField: string | null;
+    ref: any;
+}[] {
     if (!query || !friends) {
         return [];
     }
@@ -105,12 +119,12 @@ export function searchFriends(query: string, friends: Map<string, any>, comparer
 /**
  * Search avatars from a Map (cachedAvatars or favorite avatars).
  *
- * @param {string} query
- * @param {Map} avatarMap
- * @param {Intl.Collator} comparer
- * @param {string | null} [authorId] - If provided, only match avatars by this author
- * @param {number} [limit]
- * @returns {{ id: string; name: string; type: string; imageUrl: string }[]}
+ * @param query
+ * @param avatarMap
+ * @param comparer
+ * @param [authorId] - If provided, only match avatars by this author
+ * @param [limit]
+ * @returns
  */
 
 export function searchAvatars(
@@ -119,7 +133,7 @@ export function searchAvatars(
     comparer: Intl.Collator,
     authorId: string | null = null,
     limit: number = 10
-) {
+): { id: string; name: string; type: string; imageUrl: string }[] {
     if (!query || !avatarMap) {
         return [];
     }
@@ -156,12 +170,12 @@ export function searchAvatars(
 /**
  * Search worlds from a Map (cachedWorlds or favorite worlds).
  *
- * @param {string} query
- * @param {Map} worldMap
- * @param {Intl.Collator} comparer
- * @param {string | null} [ownerId] - If provided, only match worlds owned by this user
- * @param {number} [limit]
- * @returns {{ id: string; name: string; type: string; imageUrl: string }[]}
+ * @param query
+ * @param worldMap
+ * @param comparer
+ * @param [ownerId] - If provided, only match worlds owned by this user
+ * @param [limit]
+ * @returns
  */
 
 export function searchWorlds(
@@ -170,7 +184,7 @@ export function searchWorlds(
     comparer: Intl.Collator,
     ownerId: string | null = null,
     limit: number = 10
-) {
+): { id: string; name: string; type: string; imageUrl: string }[] {
     if (!query || !worldMap) {
         return [];
     }
@@ -207,12 +221,12 @@ export function searchWorlds(
 /**
  * Search groups from a Map (currentUserGroups).
  *
- * @param {string} query
- * @param {Map} groupMap
- * @param {Intl.Collator} comparer
- * @param {string | null} [ownerId] - If provided, only match groups owned by this user
- * @param {number} [limit]
- * @returns {{ id: string; name: string; type: string; imageUrl: string }[]}
+ * @param query
+ * @param groupMap
+ * @param comparer
+ * @param [ownerId] - If provided, only match groups owned by this user
+ * @param [limit]
+ * @returns
  */
 
 export function searchGroups(
@@ -221,7 +235,7 @@ export function searchGroups(
     comparer: Intl.Collator,
     ownerId: string | null = null,
     limit: number = 10
-) {
+): { id: string; name: string; type: string; imageUrl: string }[] {
     if (!query || !groupMap) {
         return [];
     }
@@ -258,18 +272,18 @@ export function searchGroups(
 /**
  * Search favorite avatars from the favoriteStore array.
  *
- * @param {string} query
- * @param {Array} favoriteAvatars - FavoriteStore.favoriteAvatars array of { name, ref }
- * @param {Intl.Collator} comparer
- * @param {number} [limit]
- * @returns {{ id: string; name: string; type: string; imageUrl: string }[]}
+ * @param query
+ * @param favoriteAvatars - FavoriteStore.favoriteAvatars array of { name, ref }
+ * @param comparer
+ * @param [limit]
+ * @returns
  */
 export function searchFavoriteAvatars(
     query: string,
     favoriteAvatars: Array<any>,
     comparer: Intl.Collator,
     limit: number = 10
-) {
+): { id: string; name: string; type: string; imageUrl: string }[] {
     if (!query || !favoriteAvatars) {
         return [];
     }
@@ -303,18 +317,18 @@ export function searchFavoriteAvatars(
 /**
  * Search favorite worlds from the favoriteStore array.
  *
- * @param {string} query
- * @param {Array} favoriteWorlds - FavoriteStore.favoriteWorlds array of { name, ref }
- * @param {Intl.Collator} comparer
- * @param {number} [limit]
- * @returns {{ id: string; name: string; type: string; imageUrl: string }[]}
+ * @param query
+ * @param favoriteWorlds - FavoriteStore.favoriteWorlds array of { name, ref }
+ * @param comparer
+ * @param [limit]
+ * @returns
  */
 export function searchFavoriteWorlds(
     query: string,
     favoriteWorlds: Array<any>,
     comparer: Intl.Collator,
     limit: number = 10
-) {
+): { id: string; name: string; type: string; imageUrl: string }[] {
     if (!query || !favoriteWorlds) {
         return [];
     }

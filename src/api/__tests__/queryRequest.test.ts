@@ -143,7 +143,7 @@ vi.mock('../../queries', () => ({
             refetchOnWindowFocus: false
         }
     },
-    fetchWithEntityPolicy: (...args: any[]) => mockFetchWithEntityPolicy(...args),
+    fetchWithEntityPolicy: (args: { queryKey: unknown[]; policy: any; queryFn: any; label: any }) => mockFetchWithEntityPolicy(args),
     queryKeys: {
         user: (userId: any) => ['user', userId],
         avatars: (params: any) => ['avatar', 'list', params],
@@ -184,21 +184,21 @@ vi.mock('../../queries', () => ({
 
 vi.mock('../user', () => ({
     default: {
-        getUser: (...args: any[]) => mockGetUser(...args),
+        getUser: (params: { userId: string }) => mockGetUser(params),
         getMutualCounts: vi.fn()
     }
 }));
 
 vi.mock('../world', () => ({
     default: {
-        getWorlds: (...args: any[]) => mockGetWorlds(...args),
+        getWorlds: (params: any, option?: string) => mockGetWorlds(params, option),
         getWorld: vi.fn()
     }
 }));
 
 vi.mock('../group', () => ({
     default: {
-        getGroupCalendar: (...args: any[]) => mockGetGroupCalendar(...args),
+        getGroupCalendar: (groupId: string, query?: any) => mockGetGroupCalendar(groupId, query),
         getGroup: vi.fn(),
         getGroupPosts: vi.fn(),
         getGroupMember: vi.fn(),
@@ -382,7 +382,7 @@ describe('queryRequest', () => {
 
 
 
-            queryRequest.fetch('missing_resource', {})
+            queryRequest.fetch('missing_resource' as any, {})
         ).rejects.toThrow('Unknown query resource');
     });
 
@@ -393,7 +393,7 @@ describe('queryRequest', () => {
 
 
 
-            queryRequest.fetch('user.unknown', { userId: 'usr_1' })
+            queryRequest.fetch('user.unknown' as any, { userId: 'usr_1' })
         ).rejects.toThrow('Unknown query resource: user.unknown');
     });
 });

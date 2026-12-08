@@ -6,10 +6,10 @@ import type { Json, VrcxNotification } from '@/types/vrcx';
  * Remove null/undefined keys from a notification JSON object
  * and sanitize message/title fields with replaceBioSymbols.
  *
- * @param {object} json - Notification data (mutated in place)
- * @returns {object} The same json reference
+ * @param json - Notification data (mutated in place)
+ * @returns The same json reference
  */
-export function sanitizeNotificationJson(json: object) {
+export function sanitizeNotificationJson(json: any): any {
     for (const key in json) {
         if ((json as any)[key] === null || typeof (json as any)[key] === 'undefined') {
             delete (json as any)[key];
@@ -27,10 +27,10 @@ export function sanitizeNotificationJson(json: object) {
 /**
  * Parse a notification's details field from string to object if needed.
  *
- * @param {any} details - Raw details value
- * @returns {object} Parsed details object
+ * @param details - Raw details value
+ * @returns Parsed details object
  */
-export function parseNotificationDetails(details: any) {
+export function parseNotificationDetails(details: any): any {
     if (details === Object(details)) {
         return details;
     }
@@ -52,11 +52,11 @@ export function parseNotificationDetails(details: any) {
  * Does NOT perform cache lookup — caller is responsible for
  * checking existing refs and merging.
  *
- * @param {Partial<VrcxNotification>} json - Sanitized notification JSON
- * @returns {VrcxNotification} Default notification ref
+ * @param json - Sanitized notification JSON
+ * @returns Default notification ref
  */
 
-export function createDefaultNotificationRef(json: Partial<VrcxNotification>) {
+export function createDefaultNotificationRef(json: Partial<VrcxNotification>): VrcxNotification {
     const ref = {
         id: '',
         senderUserId: '',
@@ -80,11 +80,11 @@ export function createDefaultNotificationRef(json: Partial<VrcxNotification>) {
  * Build a default V2 notification ref from JSON data.
  * Handles boop legacy formatting.
  *
- * @param {Partial<Json<NotificationV2>>} json - Sanitized notification JSON
- * @returns {Json<NotificationV2>} Default notification V2 ref
+ * @param json - Sanitized notification JSON
+ * @returns Default notification V2 ref
  */
 
-export function createDefaultNotificationV2Ref(json: Partial<Json<NotificationV2>>) {
+export function createDefaultNotificationV2Ref(json: Partial<Json<NotificationV2>>): Json<NotificationV2> {
     return {
         id: '',
         createdAt: '',
@@ -123,10 +123,10 @@ export function createDefaultNotificationV2Ref(json: Partial<Json<NotificationV2
  * Apply legacy boop formatting to a V2 notification ref.
  * Mutates the ref in place.
  *
- * @param {object} ref - Notification V2 ref
- * @param {string} endpointDomain - API endpoint domain for emoji URLs
+ * @param ref - Notification V2 ref
+ * @param endpointDomain - API endpoint domain for emoji URLs
  */
-export function applyBoopLegacyHandling(ref: object, endpointDomain: string) {
+export function applyBoopLegacyHandling(ref: any, endpointDomain: string) {
     if ((ref as any).type !== 'boop' || !(ref as any).title) {
         return;
     }

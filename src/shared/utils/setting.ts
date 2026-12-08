@@ -1,5 +1,5 @@
 /**
- * @param {string} res
+ * @param res
  * @returns
  */
 function getVRChatResolution(res: string) {

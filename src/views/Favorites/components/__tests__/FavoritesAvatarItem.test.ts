@@ -11,12 +11,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         storeToRefs: (store: any) => store
     };
@@ -30,7 +26,7 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('../../../../stores', () => ({
     useFavoriteStore: () => ({
-        showFavoriteDialog: (...args: any[]) => mocks.showFavoriteDialog(...args)
+        showFavoriteDialog: (type: string, objectId: string) => mocks.showFavoriteDialog(type, objectId)
     }),
     useUserStore: () => ({
         currentUser: mocks.currentUser
@@ -38,17 +34,17 @@ vi.mock('../../../../stores', () => ({
 }));
 
 vi.mock('../../../../coordinators/avatarCoordinator', () => ({
-    showAvatarDialog: (...args: any[]) => mocks.showAvatarDialog(...args),
-    selectAvatarWithConfirmation: (...args: any[]) => mocks.selectAvatarWithConfirmation(...args)
+    showAvatarDialog: (avatarId: string, options?: any) => mocks.showAvatarDialog(avatarId, options),
+    selectAvatarWithConfirmation: (id: any) => mocks.selectAvatarWithConfirmation(id)
 }));
 
 vi.mock('../../../../coordinators/favoriteCoordinator', () => ({
-    removeLocalAvatarFavorite: (...args: any[]) => mocks.removeLocalAvatarFavorite(...args)
+    removeLocalAvatarFavorite: (avatarId: string, group: string) => mocks.removeLocalAvatarFavorite(avatarId, group)
 }));
 
 vi.mock('../../../../api', () => ({
     favoriteRequest: {
-        deleteFavorite: (...args: any[]) => mocks.deleteFavorite(...args)
+        deleteFavorite: (params: { objectId: string }) => mocks.deleteFavorite(params)
     }
 }));
 
@@ -124,7 +120,7 @@ vi.mock('lucide-vue-next', () => ({
 import FavoritesAvatarItem from '../FavoritesAvatarItem.vue';
 
 /**
- * @param {Record<string, any>} props
+ * @param props
  */
 function mountItem(props: Record<string, any> = {}) {
     return mount(FavoritesAvatarItem, {
@@ -151,9 +147,9 @@ function mountItem(props: Record<string, any> = {}) {
  * @param wrapper
  * @param text
  */
-async function clickMenuItem(wrapper: { findAll: (arg0: string) => any; }, text: any) {
+async function clickMenuItem(wrapper: { findAll: (arg0: string) => any }, text: any) {
     const buttons = wrapper.findAll('button');
-    const target = buttons.find((btn: { text: () => string | any[]; }) => btn.text().includes(text));
+    const target = buttons.find((btn: { text: () => string | any[] }) => btn.text().includes(text));
     expect(target, `menu item not found: ${text}`).toBeTruthy();
     await target.trigger('click');
 }

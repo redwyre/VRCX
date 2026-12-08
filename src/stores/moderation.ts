@@ -116,10 +116,9 @@ export const useModerationStore = defineStore('Moderation', () => {
     }
 
     /**
-     * @param {object} json
-     * @returns {object}
-     */
-    function applyPlayerModeration(json: object) {
+     * @param json
+     * @returns      */
+    function applyPlayerModeration(json: any): any {
         let ref = cachedPlayerModerations.get((json as any).id);
         if (typeof ref === 'undefined') {
             ref = {
@@ -185,10 +184,10 @@ export const useModerationStore = defineStore('Moderation', () => {
      * @property {boolean} isMuted
      * @property {boolean} isAvatarInteractionDisabled
      * @property {boolean} isChatBoxMuted
-     * @param {string} userId
-     * @returns {object} Moderations
+     * @param userId
+     * @returns Moderations
      */
-    function getUserModerations(userId: string) {
+    function getUserModerations(userId: string): any {
         let moderations = {
             isBlocked: false,
             isMuted: false,
@@ -218,7 +217,7 @@ export const useModerationStore = defineStore('Moderation', () => {
     }
 
     /**
-     * @param {{ type: string; contentId: string; contentName?: string; details?: object }} params
+     * @param params
      */
     function showModerationReportDialog({
         type,
@@ -229,7 +228,7 @@ export const useModerationStore = defineStore('Moderation', () => {
         type: string;
         contentId: string;
         contentName?: string;
-        details?: object;
+        details?: any;
     }) {
         moderationReportDialog.value = {
             visible: true,

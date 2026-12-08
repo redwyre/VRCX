@@ -15,8 +15,8 @@ import { readFileAsBase64, withUploadTimeout } from '../../../shared/utils/image
  * Composable for AvatarDialog command dispatch.
  * Uses a command map pattern instead of nested switch-case chains.
  *
- * @param {Ref} avatarDialog - Reactive ref to the avatar dialog state
- * @param {object} deps - External dependencies
+ * @param avatarDialog - Reactive ref to the avatar dialog state
+ * @param deps - External dependencies
  * @param deps.t
  * @param deps.toast
  * @param deps.modalStore
@@ -29,7 +29,7 @@ import { readFileAsBase64, withUploadTimeout } from '../../../shared/utils/image
  * @param deps.applyAvatar
  * @param deps.sortUserDialogAvatars
  * @param deps.uiStore
- * @returns {object} Command composable API
+ * @returns Command composable API
  */
 export function useAvatarDialogCommands(
     avatarDialog: Ref,
@@ -60,7 +60,7 @@ export function useAvatarDialogCommands(
         sortUserDialogAvatars: any;
         uiStore: any;
     }
-) {
+): any {
     // --- Image crop dialog state ---
     const cropDialogOpen = ref(false);
     const cropDialogFile = ref(null);
@@ -73,7 +73,7 @@ export function useAvatarDialogCommands(
     }
 
     /**
-     * @param {Event} e
+     * @param e
      */
     function onFileChangeAvatarImage(e: Event) {
         const { file, clearInput } = handleImageUploadInput(e, {
@@ -94,7 +94,7 @@ export function useAvatarDialogCommands(
     }
 
     /**
-     * @param {Blob} blob
+     * @param blob
      */
     async function onCropConfirmAvatar(blob: Blob) {
         changeAvatarImageLoading.value = true;
@@ -138,9 +138,9 @@ export function useAvatarDialogCommands(
     // --- Prompt dialogs ---
 
     /**
-     * @param {object} avatar
+     * @param avatar
      */
-    function promptRenameAvatar(avatar: object) {
+    function promptRenameAvatar(avatar: any) {
         modalStore
             .prompt({
                 title: t('prompt.rename_avatar.header'),
@@ -169,9 +169,9 @@ export function useAvatarDialogCommands(
     }
 
     /**
-     * @param {object} avatar
+     * @param avatar
      */
-    function promptChangeAvatarDescription(avatar: object) {
+    function promptChangeAvatarDescription(avatar: any) {
         modalStore
             .prompt({
                 title: t('prompt.change_avatar_description.header'),
@@ -202,7 +202,7 @@ export function useAvatarDialogCommands(
     // --- Internal helper ---
 
     /**
-     * @param {string} id
+     * @param id
      */
     function copyAvatarUrl(id: string) {
         copyToClipboard(`https://vrchat.com/home/avatar/${id}`);
@@ -443,16 +443,16 @@ export function useAvatarDialogCommands(
     /**
      * Register component-level callbacks for string-type commands.
      *
-     * @param {object} callbacks
+     * @param callbacks
      */
-    function registerCallbacks(callbacks: object) {
+    function registerCallbacks(callbacks: any) {
         componentCallbacks = callbacks;
     }
 
     /**
      * Dispatch an avatar dialog command.
      *
-     * @param {string} command
+     * @param command
      */
     function avatarDialogCommand(command: string) {
         const D = avatarDialog.value;

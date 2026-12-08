@@ -15,7 +15,7 @@ const instanceReq = {
         const instanceStore = useInstanceStore();
         return request(`instances/${params.worldId}:${params.instanceId}`, {
             method: 'GET'
-        }).then((json: object) => {
+        }).then((json: any) => {
             return {
                 json,
                 params,
@@ -29,7 +29,7 @@ const instanceReq = {
         return request('instances', {
             method: 'POST',
             params
-        }).then((json: object) => {
+        }).then((json: any) => {
             const args = {
                 json,
                 params,
@@ -65,7 +65,7 @@ const instanceReq = {
         const instanceStore = useInstanceStore();
         return request(`instances/s/${params.shortName}`, {
             method: 'GET'
-        }).then((json: object) => {
+        }).then((json: any) => {
             const args = {
                 json,
                 params,
@@ -121,7 +121,7 @@ const instanceReq = {
         return request(`instances/${location}`, {
             method: 'PUT',
             params: body
-        }).then((json: object) => {
+        }).then((json: any) => {
             return {
                 json,
                 params,

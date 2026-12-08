@@ -13,12 +13,8 @@ const friends = ref([]);
 let routeName = 'not-tools';
 
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: () => ({ push }),
         useRoute: () => ({
@@ -34,12 +30,8 @@ vi.mock('vue-i18n', () => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         storeToRefs: (store: any) => store
     };
@@ -84,11 +76,15 @@ vi.mock('../../../components/ui/tooltip', () => ({
 import Tools from '../Tools.vue';
 
 function findToolItemByTitle(wrapper: VueWrapper<any, any>, titleKey: string) {
-    return wrapper.findAllComponents({ name: 'ToolItem' }).find((component: { text: () => string | any[]; }) => component.text().includes(titleKey));
+    return wrapper
+        .findAllComponents({ name: 'ToolItem' })
+        .find((component: { text: () => string | any[] }) => component.text().includes(titleKey));
 }
 
 function findCategoryHeaderByTitle(wrapper: VueWrapper<any, any>, titleKey: string) {
-    return wrapper.findAll('div.cursor-pointer').find((node: { text: () => string | any[]; }) => node.text().includes(titleKey));
+    return wrapper
+        .findAll('div.cursor-pointer')
+        .find((node: { text: () => string | any[] }) => node.text().includes(titleKey));
 }
 
 describe('Tools.vue', () => {
@@ -106,9 +102,6 @@ describe('Tools.vue', () => {
 
         expect(screenshotItem).toBeTruthy();
 
-
-
-
         await screenshotItem.trigger('click');
 
         expect(push).toHaveBeenCalledWith({ name: 'screenshot-metadata' });
@@ -122,9 +115,6 @@ describe('Tools.vue', () => {
 
         expect(galleryItem).toBeTruthy();
 
-
-
-
         await galleryItem.trigger('click');
 
         expect(push).toHaveBeenCalledWith({ name: 'gallery' });
@@ -137,9 +127,6 @@ describe('Tools.vue', () => {
         const imageCategoryHeader = findCategoryHeaderByTitle(wrapper, 'view.tools.pictures.header');
 
         expect(imageCategoryHeader).toBeTruthy();
-
-
-
 
         await imageCategoryHeader.trigger('click');
 
@@ -155,9 +142,6 @@ describe('Tools.vue', () => {
         const imageCategoryHeader = findCategoryHeaderByTitle(wrapper, 'view.tools.pictures.header');
 
         expect(imageCategoryHeader).toBeTruthy();
-
-
-
 
         await imageCategoryHeader.trigger('click');
 

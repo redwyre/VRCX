@@ -13,12 +13,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock('pinia', async (i) => ({ ...(await i()), storeToRefs: (s: any) => s }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: any) => k }) }));
 vi.mock('@vueuse/core', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useMagicKeys: () => ({}),
         whenever: vi.fn()

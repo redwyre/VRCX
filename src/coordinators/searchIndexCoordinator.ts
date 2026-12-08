@@ -4,14 +4,14 @@ import { useSearchIndexStore } from '../stores/searchIndex';
 import { watchState } from '../services/watchState';
 
 /**
- * @param {object} ctx
+ * @param ctx
  */
-export function syncFriendSearchIndex(ctx: object) {
+export function syncFriendSearchIndex(ctx: any) {
     useSearchIndexStore().syncFriend(ctx);
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function removeFriendSearchIndex(id: string) {
     useSearchIndexStore().removeFriend(id);
@@ -22,14 +22,14 @@ export function clearFriendSearchIndex() {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function syncAvatarSearchIndex(ref: object) {
+export function syncAvatarSearchIndex(ref: any) {
     useSearchIndexStore().upsertAvatar(ref);
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function removeAvatarSearchIndex(id: string) {
     useSearchIndexStore().removeAvatar(id);
@@ -40,14 +40,14 @@ export function clearAvatarSearchIndex() {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function syncWorldSearchIndex(ref: object) {
+export function syncWorldSearchIndex(ref: any) {
     useSearchIndexStore().upsertWorld(ref);
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function removeWorldSearchIndex(id: string) {
     useSearchIndexStore().removeWorld(id);
@@ -58,14 +58,14 @@ export function clearWorldSearchIndex() {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function syncGroupSearchIndex(ref: object) {
+export function syncGroupSearchIndex(ref: any) {
     useSearchIndexStore().upsertGroup(ref);
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function removeGroupSearchIndex(id: string) {
     useSearchIndexStore().removeGroup(id);

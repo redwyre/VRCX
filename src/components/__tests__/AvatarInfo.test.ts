@@ -24,12 +24,8 @@ vi.mock('../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -79,10 +75,7 @@ vi.mock('../../services/watchState', () => ({
 
 import * as avatarCoordinatorModule from '../../coordinators/avatarCoordinator';
 vi.mock('../../coordinators/avatarCoordinator', async (importOriginal) => {
-    const actual = await importOriginal();
-
-
-
+    const actual = await importOriginal<any>();
 
     return { ...actual, showAvatarAuthorDialog: vi.fn() };
 });

@@ -32,13 +32,9 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -92,10 +88,7 @@ vi.mock('../../../../services/request', () => ({
 }));
 
 vi.mock('../../../../coordinators/worldCoordinator', async (importOriginal) => {
-    const actual = await importOriginal();
-
-
-
+    const actual = await importOriginal<any>();
 
     return { ...actual, showWorldDialog: vi.fn() };
 });
@@ -140,24 +133,21 @@ function mountComponent(overrides = {}) {
 
     const userStore = useUserStore(pinia);
 
-
-
-
-    userStore.$patch({
-    userDialog: {
-        id: 'usr_me',
-        ref: { id: 'usr_me' },
-        worlds: [...MOCK_WORLDS],
-        worldSorting: userDialogWorldSortingOptions.name,
-        worldOrder: userDialogWorldOrderOptions.descending,
-        isWorldsLoading: false,
-        ...overrides
-    },
-    currentUser: {
-        id: 'usr_me',
-        ...(overrides as any).currentUser
-    }
-});
+    (userStore as any).$patch({
+        userDialog: {
+            id: 'usr_me',
+            ref: { id: 'usr_me' },
+            worlds: [...MOCK_WORLDS],
+            worldSorting: userDialogWorldSortingOptions.name,
+            worldOrder: userDialogWorldOrderOptions.descending,
+            isWorldsLoading: false,
+            ...overrides
+        },
+        currentUser: {
+            id: 'usr_me',
+            ...(overrides as any).currentUser
+        }
+    });
 
     return mount(UserDialogWorldsTab, {
         global: {

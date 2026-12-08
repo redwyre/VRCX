@@ -25,7 +25,7 @@ import * as workerTimers from 'worker-timers';
 /**
  * Runs shared side effects when game running state changes.
  *
- * @param {boolean} isGameRunning Whether VRChat is running.
+ * @param isGameRunning Whether VRChat is running.
  */
 export async function runGameRunningChangedFlow(isGameRunning: boolean) {
     const userStore = useUserStore();
@@ -70,8 +70,8 @@ export async function runGameRunningChangedFlow(isGameRunning: boolean) {
 /**
  * Orchestrates the game running state update from IPC.
  *
- * @param {boolean} isGameRunningArg Game running flag from IPC.
- * @param {boolean} isSteamVRRunningArg SteamVR running flag from IPC.
+ * @param isGameRunningArg Game running flag from IPC.
+ * @param isSteamVRRunningArg SteamVR running flag from IPC.
  */
 export async function runUpdateIsGameRunningFlow(isGameRunningArg: boolean, isSteamVRRunningArg: boolean) {
     const gameStore = useGameStore();
@@ -97,7 +97,7 @@ export async function runUpdateIsGameRunningFlow(isGameRunningArg: boolean, isSt
 /**
  * Orchestrates the HMD AFK state update from IPC.
  *
- * @param {boolean} isHmdAfkArg HMD AFK flag from VR polling.
+ * @param isHmdAfkArg HMD AFK flag from VR polling.
  */
 export function runUpdateIsHmdAfkFlow(isHmdAfkArg: boolean) {
     const gameStore = useGameStore();
@@ -140,9 +140,9 @@ export async function runSweepVRChatCacheFlow() {
 /**
  * Deletes VRChat cache for a given ref and refreshes related stores.
  *
- * @param {object} ref Avatar or world reference payload.
+ * @param ref Avatar or world reference payload.
  */
-export async function runDeleteVRChatCacheFlow(ref: object) {
+export async function runDeleteVRChatCacheFlow(ref: any) {
     const gameStore = useGameStore();
     const worldStore = useWorldStore();
     const avatarStore = useAvatarStore();
@@ -189,7 +189,7 @@ export function runCheckIfGameCrashedFlow() {
 /**
  * Restarts VRChat after a crash.
  *
- * @param {string} location Last known location to relaunch.
+ * @param location Last known location to relaunch.
  */
 async function runRestartCrashedGameFlow(location: string) {
     const gameStore = useGameStore();

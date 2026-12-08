@@ -26,7 +26,7 @@ vi.mock('vue-i18n', () => ({
 vi.mock('../../../../stores', () => ({
     useAuthStore: () => mocks.authStore,
     useVRCXUpdaterStore: () => ({
-        restartVRCX: (...args: any[]) => mocks.restartVRCX(...args)
+        restartVRCX: (isUpgrade: any) => mocks.restartVRCX(isUpgrade)
     }),
     useVrcxStore: () => mocks.vrcxStore
 }));
@@ -132,7 +132,7 @@ describe('LoginSettingsDialog.vue', () => {
 
         mocks.vrcxStore = {
             proxyServer: 'http://proxy.local:7890',
-            setProxyServer: (...args: any[]) => mocks.setProxyServer(...args)
+            setProxyServer: (value: string) => mocks.setProxyServer(value)
         };
         mocks.setProxyServer.mockImplementation((value) => {
 
@@ -148,7 +148,7 @@ describe('LoginSettingsDialog.vue', () => {
         mocks.authStore = {
             loginForm: mocks.loginForm,
             enableCustomEndpoint: mocks.enableCustomEndpoint,
-            toggleCustomEndpoint: (...args: any[]) => mocks.toggleCustomEndpoint(...args)
+            toggleCustomEndpoint: () => mocks.toggleCustomEndpoint()
         };
 
         (globalThis as any).VRCXStorage = {

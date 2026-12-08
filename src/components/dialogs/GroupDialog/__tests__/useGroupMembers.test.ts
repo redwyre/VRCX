@@ -24,13 +24,9 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -205,9 +201,6 @@ describe('useGroupMembers', () => {
             const filtersGroup = groups.find((g) => g.key === 'filters');
             expect(filtersGroup).toBeDefined();
 
-
-
-
             expect(filtersGroup.items.length).toBeGreaterThan(0);
         });
 
@@ -261,9 +254,9 @@ describe('useGroupMembers', () => {
         test('calls API when search is 3 or more characters', async () => {
             const groupDialog = createGroupDialog({ memberSearch: 'abc' });
             (groupRequest.getGroupMembersSearch as any).mockResolvedValue({
-    json: { results: [{ userId: 'usr_1' }] },
-    params: { groupId: 'grp_1' }
-});
+                json: { results: [{ userId: 'usr_1' }] },
+                params: { groupId: 'grp_1' }
+            });
 
             const deps = createDeps();
             const { groupMembersSearch } = useGroupMembers(groupDialog, deps);
@@ -284,9 +277,9 @@ describe('useGroupMembers', () => {
             vi.useFakeTimers();
             const groupDialog = createGroupDialog({ memberSearch: 'joh' });
             (groupRequest.getGroupMembersSearch as any).mockResolvedValue({
-    json: { results: [] },
-    params: { groupId: 'grp_1' }
-});
+                json: { results: [] },
+                params: { groupId: 'grp_1' }
+            });
 
             const { groupMembersSearch } = useGroupMembers(groupDialog, createDeps());
             groupMembersSearch();
@@ -310,14 +303,18 @@ describe('useGroupMembers', () => {
         test('ignores stale responses after the query changed', async () => {
             vi.useFakeTimers();
             const groupDialog = createGroupDialog({ memberSearch: 'john' });
-            let resolveFirst;
-            (groupRequest.getGroupMembersSearch as any).mockImplementationOnce(() => new Promise((resolve) => {
-    resolveFirst = resolve;
-}))
-    .mockResolvedValueOnce({
-    json: { results: [{ userId: 'usr_new' }] },
-    params: { groupId: 'grp_1' }
-});
+            let resolveFirst: (value: unknown) => void;
+            (groupRequest.getGroupMembersSearch as any)
+                .mockImplementationOnce(
+                    () =>
+                        new Promise((resolve) => {
+                            resolveFirst = resolve;
+                        })
+                )
+                .mockResolvedValueOnce({
+                    json: { results: [{ userId: 'usr_new' }] },
+                    params: { groupId: 'grp_1' }
+                });
 
             const { groupMembersSearch } = useGroupMembers(groupDialog, createDeps());
             groupMembersSearch();
@@ -328,10 +325,6 @@ describe('useGroupMembers', () => {
             await vi.advanceTimersByTimeAsync(200); // second request for "johnny" resolves
 
             expect(groupDialog.value.memberSearchResults).toEqual([{ userId: 'usr_new' }]);
-
-
-
-
 
             resolveFirst({
                 json: { results: [{ userId: 'usr_stale' }] },
@@ -349,21 +342,18 @@ describe('useGroupMembers', () => {
                 members: [{ userId: 'usr_2', user: { displayName: 'Other User' } }]
             });
             (groupRequest.getGroupMembersSearch as any).mockResolvedValue({
-    json: { results: [] },
-    params: { groupId: 'grp_1' }
-});
+                json: { results: [] },
+                params: { groupId: 'grp_1' }
+            });
             (queryRequest.fetch as any).mockResolvedValue({
-    json: [{ userId: 'usr_1', user: { displayName: 'Jamie Doe' } }],
-    params: { groupId: 'grp_1', n: 100, offset: 0 }
-});
+                json: [{ userId: 'usr_1', user: { displayName: 'Jamie Doe' } }],
+                params: { groupId: 'grp_1', n: 100, offset: 0 }
+            });
 
             const { groupMembersSearch, loadMoreGroupMembersParams, isGroupMembersDone } = useGroupMembers(
                 groupDialog,
                 createDeps()
             );
-
-
-
 
             loadMoreGroupMembersParams.value = {
                 n: 100,
@@ -409,18 +399,14 @@ describe('useGroupMembers', () => {
         test('marks done when fewer than n results returned', async () => {
             const groupDialog = createGroupDialog();
             (queryRequest.fetch as any).mockResolvedValue({
-    json: [{ userId: 'usr_1' }],
-    params: { groupId: 'grp_1', n: 100, offset: 0 }
-});
+                json: [{ userId: 'usr_1' }],
+                params: { groupId: 'grp_1', n: 100, offset: 0 }
+            });
 
             const { loadMoreGroupMembers, isGroupMembersDone, loadMoreGroupMembersParams } = useGroupMembers(
                 groupDialog,
                 createDeps()
             );
-
-
-
-
 
             loadMoreGroupMembersParams.value = {
                 n: 100,
@@ -439,15 +425,11 @@ describe('useGroupMembers', () => {
                 members: [{ userId: 'existing' }]
             });
             (queryRequest.fetch as any).mockResolvedValue({
-    json: [{ userId: 'usr_new' }],
-    params: { groupId: 'grp_1', n: 100, offset: 0 }
-});
+                json: [{ userId: 'usr_new' }],
+                params: { groupId: 'grp_1', n: 100, offset: 0 }
+            });
 
             const { loadMoreGroupMembers, loadMoreGroupMembersParams } = useGroupMembers(groupDialog, createDeps());
-
-
-
-
 
             loadMoreGroupMembersParams.value = {
                 n: 100,
@@ -467,15 +449,11 @@ describe('useGroupMembers', () => {
                 members: [{ userId: 'usr_me' }]
             });
             (queryRequest.fetch as any).mockResolvedValue({
-    json: [{ userId: 'usr_me' }, { userId: 'usr_2' }],
-    params: { groupId: 'grp_1', n: 100, offset: 0 }
-});
+                json: [{ userId: 'usr_me' }, { userId: 'usr_2' }],
+                params: { groupId: 'grp_1', n: 100, offset: 0 }
+            });
 
             const { loadMoreGroupMembers, loadMoreGroupMembersParams } = useGroupMembers(groupDialog, deps);
-
-
-
-
 
             loadMoreGroupMembersParams.value = {
                 n: 100,
@@ -487,7 +465,7 @@ describe('useGroupMembers', () => {
             await loadMoreGroupMembers();
 
             // duplicate at position 0 should be removed
-const userIds = groupDialog.value.members.map((m) => (m as any).userId);
+            const userIds = groupDialog.value.members.map((m) => (m as any).userId);
             expect(userIds).toEqual(['usr_me', 'usr_2']);
         });
 
@@ -499,10 +477,6 @@ const userIds = groupDialog.value.members.map((m) => (m as any).userId);
                 groupDialog,
                 createDeps()
             );
-
-
-
-
 
             loadMoreGroupMembersParams.value = {
                 n: 100,

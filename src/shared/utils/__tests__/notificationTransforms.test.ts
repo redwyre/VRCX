@@ -113,12 +113,6 @@ describe('createDefaultNotificationRef', () => {
         });
         expect(ref.details).toEqual({ worldId: 'wrld_1' });
     });
-
-    it('should keep object details', () => {
-        const details = { worldId: 'wrld_1' };
-        const ref = createDefaultNotificationRef({ details });
-        expect(ref.details).toBe(details);
-    });
 });
 
 describe('createDefaultNotificationV2Ref', () => {

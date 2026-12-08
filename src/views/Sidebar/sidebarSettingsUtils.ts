@@ -1,9 +1,9 @@
 /**
- * @param {string[]} stored - Stored favorite groups selection
- * @param {string[]} allKeys - All available group keys
- * @returns {string[]} Resolved group keys
+ * @param stored - Stored favorite groups selection
+ * @param allKeys - All available group keys
+ * @returns Resolved group keys
  */
-export function resolveFavoriteGroups(stored: string[], allKeys: string[]) {
+export function resolveFavoriteGroups(stored: string[], allKeys: string[]): string[] {
     if (stored.length === 0) {
         return allKeys;
     }
@@ -11,11 +11,11 @@ export function resolveFavoriteGroups(stored: string[], allKeys: string[]) {
 }
 
 /**
- * @param {string[] | null} value - New selection value
- * @param {string[]} allKeys - All available group keys
- * @returns {string[]} Value to store
+ * @param value - New selection value
+ * @param allKeys - All available group keys
+ * @returns Value to store
  */
-export function normalizeFavoriteGroupsChange(value: string[] | null, allKeys: string[]) {
+export function normalizeFavoriteGroupsChange(value: string[] | null, allKeys: string[]): string[] {
     if (!value || value.length === 0) {
         return [];
     }

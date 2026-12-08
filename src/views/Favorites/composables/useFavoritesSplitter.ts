@@ -3,19 +3,18 @@ import { computed, nextTick, onBeforeMount, onBeforeUnmount, onMounted, ref, wat
 import configRepository from '../../../services/config';
 
 /**
- * @param {object} options
- * @param {string} options.configKey
- * @param {number} [options.defaultSize]
- * @param {number} [options.maxPx]
- * @param {number} [options.minPx]
- * @returns {object}
- */
+ * @param options
+ * @param options.configKey
+ * @param [options.defaultSize]
+ * @param [options.maxPx]
+ * @param [options.minPx]
+ * @returns  */
 export function useFavoritesSplitter(options: {
     configKey: string;
     defaultSize?: number;
     maxPx?: number;
     minPx?: number;
-}) {
+}): any {
     const configKey = options.configKey ?? '';
     const defaultSize = options.defaultSize ?? 260;
     const maxPx = options.maxPx ?? 360;

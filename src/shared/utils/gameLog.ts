@@ -1,11 +1,10 @@
 /**
  * Filter a game log row by search query.
  *
- * @param {object} row
- * @param {string} searchQuery
- * @returns {boolean}
- */
-function gameLogSearchFilter(row: object, searchQuery: string) {
+ * @param row
+ * @param searchQuery
+ * @returns  */
+function gameLogSearchFilter(row: any, searchQuery: string): boolean {
     const value = searchQuery.trim().toUpperCase();
     if (!value) {
         return true;
@@ -75,10 +74,10 @@ function gameLogSearchFilter(row: object, searchQuery: string) {
  * Extract a millisecond timestamp from a game log row.
  * Handles numeric (seconds or millis), ISO string, and dayjs-parseable formats.
  *
- * @param {object} row
- * @returns {number} Millisecond timestamp, or 0 if unparseable
+ * @param row
+ * @returns Millisecond timestamp, or 0 if unparseable
  */
-function getGameLogCreatedAtTs(row: object) {
+function getGameLogCreatedAtTs(row: any): number {
     // dynamic import avoided — dayjs is a lightweight dep already used by the
 // consumer; we import it lazily to keep the module usable without bundler
 // context in tests (dayjs is a CJS/ESM dual package).
@@ -101,11 +100,11 @@ const createdAtRaw = (row as any)?.created_at ?? (row as any)?.createdAt ?? (row
  * Secondary: rowId (highest first).
  * Tertiary: uid string (reverse lexicographic).
  *
- * @param {object} a
- * @param {object} b
- * @returns {number} Negative if a should come first, positive if b first
+ * @param a
+ * @param b
+ * @returns Negative if a should come first, positive if b first
  */
-function compareGameLogRows(a: object, b: object) {
+function compareGameLogRows(a: any, b: any): number {
     const aTs = getGameLogCreatedAtTs(a);
     const bTs = getGameLogCreatedAtTs(b);
     if (aTs !== bTs) {
@@ -128,13 +127,12 @@ export { gameLogSearchFilter, getGameLogCreatedAtTs, compareGameLogRows };
 /**
  * Create a Location game log entry.
  *
- * @param {string} dt
- * @param {string} location
- * @param {string} worldId
- * @param {string} worldName
- * @returns {object}
- */
-export function createLocationEntry(dt: string, location: string, worldId: string, worldName: string) {
+ * @param dt
+ * @param location
+ * @param worldId
+ * @param worldName
+ * @returns  */
+export function createLocationEntry(dt: string, location: string, worldId: string, worldName: string): any {
     return {
         created_at: dt,
         type: 'Location',
@@ -149,15 +147,14 @@ export function createLocationEntry(dt: string, location: string, worldId: strin
 /**
  * Create a player join or leave game log entry.
  *
- * @param {'OnPlayerJoined' | 'OnPlayerLeft'} type
- * @param {string} dt
- * @param {string} displayName
- * @param {string} location
- * @param {string} userId
- * @param {number} [time]
- * @returns {object}
- */
-export function createJoinLeaveEntry(type: 'OnPlayerJoined' | 'OnPlayerLeft', dt: string, displayName: string, location: string, userId: string, time: number = 0) {
+ * @param type
+ * @param dt
+ * @param displayName
+ * @param location
+ * @param userId
+ * @param [time]
+ * @returns  */
+export function createJoinLeaveEntry(type: 'OnPlayerJoined' | 'OnPlayerLeft', dt: string, displayName: string, location: string, userId: string, time: number = 0): any {
     return {
         created_at: dt,
         type,
@@ -171,11 +168,10 @@ export function createJoinLeaveEntry(type: 'OnPlayerJoined' | 'OnPlayerLeft', dt
 /**
  * Create a PortalSpawn game log entry.
  *
- * @param {string} dt
- * @param {string} location
- * @returns {object}
- */
-export function createPortalSpawnEntry(dt: string, location: string) {
+ * @param dt
+ * @param location
+ * @returns  */
+export function createPortalSpawnEntry(dt: string, location: string): any {
     return {
         created_at: dt,
         type: 'PortalSpawn',
@@ -190,13 +186,12 @@ export function createPortalSpawnEntry(dt: string, location: string) {
 /**
  * Create a resource load game log entry.
  *
- * @param {string} rawType - 'resource-load-string' or 'resource-load-image'
- * @param {string} dt
- * @param {string} resourceUrl
- * @param {string} location
- * @returns {object}
- */
-export function createResourceLoadEntry(rawType: string, dt: string, resourceUrl: string, location: string) {
+ * @param rawType - 'resource-load-string' or 'resource-load-image'
+ * @param dt
+ * @param resourceUrl
+ * @param location
+ * @returns  */
+export function createResourceLoadEntry(rawType: string, dt: string, resourceUrl: string, location: string): any {
     return {
         created_at: dt,
         type: rawType === 'resource-load-string' ? 'StringLoad' : 'ImageLoad',
@@ -212,10 +207,9 @@ export function createResourceLoadEntry(rawType: string, dt: string, resourceUrl
  * @example
  *     // https://api.vrchat.cloud/api/1/user/usr_032383a7-748c-4fb2-94e4-bcb928e5de6b/inventory/inv_75781d65-92fe-4a80-a1ff-27ee6e843b08
  *
- * @param {string} url
- * @returns {{ userId: string; inventoryId: string } | null}
- */
-export function parseInventoryFromUrl(url: string) {
+ * @param url
+ * @returns  */
+export function parseInventoryFromUrl(url: string): { userId: string; inventoryId: string } | null {
     try {
         const parsed = new URL(url);
         if (parsed.pathname.substring(0, 12) === '/api/1/user/' && parsed.pathname.includes('/inventory/inv_')) {
@@ -236,10 +230,10 @@ export function parseInventoryFromUrl(url: string) {
  * Parse an API request URL for print info.
  * Matches: /api/1/prints/{printId}
  *
- * @param {string} url
- * @returns {string | null} PrintId or null
+ * @param url
+ * @returns PrintId or null
  */
-export function parsePrintFromUrl(url: string) {
+export function parsePrintFromUrl(url: string): string | null {
     try {
         const parsed = new URL(url);
         if (parsed.pathname.substring(0, 14) === '/api/1/prints/') {

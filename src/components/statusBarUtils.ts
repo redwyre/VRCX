@@ -19,10 +19,10 @@ export const defaultVisibility = {
  * Clamp and round a numeric value to a valid UTC offset range [-12, 14].
  * Returns 0 for non-finite values.
  *
- * @param {any} value - Raw offset value
- * @returns {number} Normalised integer offset
+ * @param value - Raw offset value
+ * @returns Normalised integer offset
  */
-export function normalizeUtcHour(value: any) {
+export function normalizeUtcHour(value: any): number {
     const n = Number(value);
     if (!Number.isFinite(n)) return 0;
     return Math.max(-12, Math.min(14, Math.round(n)));
@@ -31,10 +31,9 @@ export function normalizeUtcHour(value: any) {
 /**
  * Format a numeric UTC offset as a human-readable string, e.g. "UTC+9", "UTC-5".
  *
- * @param {number} offset
- * @returns {string}
- */
-export function formatUtcHour(offset: number) {
+ * @param offset
+ * @returns  */
+export function formatUtcHour(offset: number): string {
     const n = normalizeUtcHour(offset);
     return `UTC${n >= 0 ? '+' : ''}${n}`;
 }
@@ -48,10 +47,9 @@ export function formatUtcHour(offset: number) {
  * - UTC pattern like `"UTC+9"`, `"UTC-5:30"`
  * - legacy IANA timezone name (resolved via dayjs)
  *
- * @param {any} value
- * @returns {number}
- */
-export function parseClockOffset(value: any) {
+ * @param value
+ * @returns  */
+export function parseClockOffset(value: any): number {
     if (typeof value === 'number') {
         return normalizeUtcHour(value);
     }
@@ -80,10 +78,9 @@ export function parseClockOffset(value: any) {
  * Normalise a single clock config entry.
  * Handles current `{ offset }` format and legacy `{ timezone }` format.
  *
- * @param {any} entry
- * @returns {{ offset: number }}
- */
-export function normalizeClock(entry: any) {
+ * @param entry
+ * @returns  */
+export function normalizeClock(entry: any): { offset: number } {
     if (entry && typeof entry === 'object') {
         if ('offset' in entry) {
             return { offset: parseClockOffset(entry.offset) };
@@ -98,10 +95,9 @@ export function normalizeClock(entry: any) {
 /**
  * Load visibility settings from a Storage-like object, merging with defaults.
  *
- * @param {Storage} storage - Object with `getItem(key)` method
- * @returns {object}
- */
-export function loadVisibility(storage: Storage) {
+ * @param storage - Object with `getItem(key)` method
+ * @returns  */
+export function loadVisibility(storage: Storage): any {
     try {
         const saved = storage.getItem('VRCX_statusBarVisibility');
         if (saved) {
@@ -117,11 +113,10 @@ export function loadVisibility(storage: Storage) {
  * Load saved clocks array from a Storage-like object.
  * Returns the default clocks when stored data is absent or invalid.
  *
- * @param {Storage} storage
- * @param {Array} defaults - Fallback clock definitions
- * @returns {{ offset: number }[]}
- */
-export function loadClocks(storage: Storage, defaults: Array<any>) {
+ * @param storage
+ * @param defaults - Fallback clock definitions
+ * @returns  */
+export function loadClocks(storage: Storage, defaults: Array<any>): { offset: number }[] {
     try {
         const saved = storage.getItem('VRCX_statusBarClocks');
         if (saved) {
@@ -140,10 +135,9 @@ export function loadClocks(storage: Storage, defaults: Array<any>) {
  * Load the clock count (0-3) from a Storage-like object.
  * Returns 2 when stored data is absent or invalid.
  *
- * @param {Storage} storage
- * @returns {number}
- */
-export function loadClockCount(storage: Storage) {
+ * @param storage
+ * @returns  */
+export function loadClockCount(storage: Storage): number {
     try {
         const saved = storage.getItem('VRCX_statusBarClockCount');
         if (saved !== null) {
@@ -159,10 +153,9 @@ export function loadClockCount(storage: Storage) {
 /**
  * Format an elapsed-seconds value into an `HH:MM:SS` string.
  *
- * @param {number} elapsedSeconds
- * @returns {string}
- */
-export function formatAppUptime(elapsedSeconds: number) {
+ * @param elapsedSeconds
+ * @returns  */
+export function formatAppUptime(elapsedSeconds: number): string {
     const safe = Math.max(0, Math.floor(elapsedSeconds));
     const hours = Math.floor(safe / 3600)
         .toString()

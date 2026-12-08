@@ -115,13 +115,13 @@ vi.mock('../../../components/ui/input-group', () => ({
 
 vi.mock('../../../services/config', () => ({
     default: {
-        setString: (...args: any[]) => mocks.configSetString(...args)
+        setString: (key: string, value: string) => mocks.configSetString(key, value)
     }
 }));
 
 vi.mock('../../../services/database', () => ({
     database: {
-        deleteFriendLogHistory: (...args: any[]) => mocks.deleteFriendLogHistory(...args)
+        deleteFriendLogHistory: (entry: any) => mocks.deleteFriendLogHistory(entry)
     }
 }));
 
@@ -130,7 +130,7 @@ vi.mock('../../../shared/utils', () => ({
 
 
 
-    removeFromArray: (...args: any[]) => mocks.removeFromArray(...args)
+    removeFromArray: (array: any[], item: any) => mocks.removeFromArray(array, item)
 }));
 
 import FriendLog from '../FriendLog.vue';
@@ -211,7 +211,7 @@ describe('FriendLog.vue', () => {
         mocks.friendLogTable.value.filters = [{ value: ['Friend'] }, { value: 'ali' }, { value: true }];
         const wrapper = mount(FriendLog);
 
-        expect(wrapper.vm.friendLogDisplayData).toEqual([
+        expect((wrapper.vm as any).friendLogDisplayData).toEqual([
             {
                 rowId: 1,
                 type: 'Friend',
@@ -243,7 +243,7 @@ describe('FriendLog.vue', () => {
         mocks.friendLogTable.value.data = [row];
         const wrapper = mount(FriendLog);
 
-        wrapper.vm.deleteFriendLog(row);
+        (wrapper.vm as any).deleteFriendLog(row);
 
 
 

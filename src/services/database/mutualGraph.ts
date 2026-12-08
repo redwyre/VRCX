@@ -150,8 +150,8 @@ const mutualGraph = {
     },
 
     /**
-     * @param {string} friendId
-     * @param {{ lastFetchedAt?: string; optedOut: boolean }} meta
+     * @param friendId
+     * @param meta
      */
     async upsertMutualGraphMeta(friendId: string, { lastFetchedAt, optedOut }: { lastFetchedAt?: string; optedOut: boolean; }) {
         if (!dbVars.userPrefix || !friendId) {

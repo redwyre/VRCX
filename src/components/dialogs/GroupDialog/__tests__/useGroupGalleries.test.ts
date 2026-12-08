@@ -64,10 +64,6 @@ describe('useGroupGalleries', () => {
             const { groupGalleryTabs } = useGroupGalleries(groupDialog);
             expect(groupGalleryTabs.value).toHaveLength(0);
 
-
-
-
-
             groupDialog.value.ref.galleries = [{ id: 'g1', name: 'New Gallery' }];
             expect(groupGalleryTabs.value).toHaveLength(1);
         });
@@ -120,9 +116,9 @@ describe('useGroupGalleries', () => {
                 }
             });
             (queryRequest.fetch as any).mockResolvedValue({
-    json: [],
-    params: { groupId: 'grp_1' }
-});
+                json: [],
+                params: { groupId: 'grp_1' }
+            });
 
             const { getGroupGalleries, isGroupGalleryLoading } = useGroupGalleries(groupDialog);
             expect(isGroupGalleryLoading.value).toBe(false);
@@ -144,9 +140,9 @@ describe('useGroupGalleries', () => {
                 }
             });
             (queryRequest.fetch as any).mockResolvedValue({
-    json: [],
-    params: { groupId: 'grp_1' }
-});
+                json: [],
+                params: { groupId: 'grp_1' }
+            });
 
             const { getGroupGalleries } = useGroupGalleries(groupDialog);
             await getGroupGalleries();
@@ -161,22 +157,22 @@ describe('useGroupGalleries', () => {
             const { getGroupGallery } = useGroupGalleries(groupDialog);
 
             (queryRequest.fetch as any).mockResolvedValueOnce({
-    json: [
-        {
-            groupId: 'grp_1',
-            galleryId: 'g1',
-            id: 'img1',
-            imageUrl: 'url1'
-        },
-        {
-            groupId: 'grp_1',
-            galleryId: 'g1',
-            id: 'img2',
-            imageUrl: 'url2'
-        }
-    ],
-    params: { groupId: 'grp_1' }
-});
+                json: [
+                    {
+                        groupId: 'grp_1',
+                        galleryId: 'g1',
+                        id: 'img1',
+                        imageUrl: 'url1'
+                    },
+                    {
+                        groupId: 'grp_1',
+                        galleryId: 'g1',
+                        id: 'img2',
+                        imageUrl: 'url2'
+                    }
+                ],
+                params: { groupId: 'grp_1' }
+            });
 
             await getGroupGallery('grp_1', 'g1');
 
@@ -189,16 +185,16 @@ describe('useGroupGalleries', () => {
             const { getGroupGallery } = useGroupGalleries(groupDialog);
 
             (queryRequest.fetch as any).mockResolvedValueOnce({
-    json: [
-        {
-            groupId: 'grp_other',
-            galleryId: 'g1',
-            id: 'img1',
-            imageUrl: 'url1'
-        }
-    ],
-    params: { groupId: 'grp_other' }
-});
+                json: [
+                    {
+                        groupId: 'grp_other',
+                        galleryId: 'g1',
+                        id: 'img1',
+                        imageUrl: 'url1'
+                    }
+                ],
+                params: { groupId: 'grp_other' }
+            });
 
             await getGroupGallery('grp_1', 'g1');
 
@@ -210,14 +206,14 @@ describe('useGroupGalleries', () => {
             const { getGroupGallery } = useGroupGalleries(groupDialog);
 
             (queryRequest.fetch as any).mockResolvedValueOnce({
-    json: Array.from({ length: 50 }, (_, i) => ({
-        groupId: 'grp_1',
-        galleryId: 'g1',
-        id: `img${i}`,
-        imageUrl: `url${i}`
-    })),
-    params: { groupId: 'grp_1' }
-});
+                json: Array.from({ length: 50 }, (_, i) => ({
+                    groupId: 'grp_1',
+                    galleryId: 'g1',
+                    id: `img${i}`,
+                    imageUrl: `url${i}`
+                })),
+                params: { groupId: 'grp_1' }
+            });
 
             await getGroupGallery('grp_1', 'g1');
 

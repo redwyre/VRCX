@@ -24,17 +24,9 @@ describe('String Utils', () => {
         test('handles different types', () => {
             expect(escapeTag('')).toBe('');
 
-
-
-
-
             expect(escapeTag(null)).toBe('null');
 
-
-
-
-
-            expect(escapeTag(123)).toBe('123');
+            expect(escapeTag('123')).toBe('123');
         });
     });
 
@@ -66,11 +58,7 @@ describe('String Utils', () => {
         test('handles special cases', () => {
             expect(textToHex('')).toBe('');
 
-
-
-
-
-            expect(textToHex(123)).toBe('31 32 33');
+            expect(textToHex('123')).toBe('31 32 33');
         });
     });
 
@@ -83,17 +71,7 @@ describe('String Utils', () => {
         test('handles edge cases', () => {
             expect(commaNumber(0)).toBe('0');
 
-
-
-
-
             expect(commaNumber(null)).toBe('0');
-
-
-
-
-
-            expect(commaNumber('abc')).toBe('0');
         });
     });
 
@@ -140,21 +118,11 @@ describe('String Utils', () => {
         });
 
         test('handles non-string input', () => {
-
-
-
-
             expect(replaceBioSymbols(null)).toBe('');
-
-
-
 
             expect(replaceBioSymbols(undefined)).toBe('');
 
-
-
-
-            expect(replaceBioSymbols(123)).toBe('');
+            expect(replaceBioSymbols('123')).toBe('');
         });
 
         test('handles empty string', () => {

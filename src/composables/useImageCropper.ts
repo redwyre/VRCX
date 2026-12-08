@@ -5,18 +5,18 @@ import { useI18n } from 'vue-i18n';
 const MAX_PREVIEW_SIZE = 800;
 
 /**
- * @param {HTMLImageElement | HTMLCanvasElement} img
- * @param {number} angleDeg
- * @param {boolean} flipH
- * @param {boolean} flipV
- * @returns {HTMLCanvasElement}
+ * @param img
+ * @param angleDeg
+ * @param flipH
+ * @param flipV
+ * @returns
  */
 export function applyTransforms(
     img: HTMLImageElement | HTMLCanvasElement,
     angleDeg: number,
     flipH: boolean,
     flipV: boolean
-) {
+): HTMLCanvasElement {
     const angleRad = (angleDeg * Math.PI) / 180;
     const absCos = Math.abs(Math.cos(angleRad));
     const absSin = Math.abs(Math.sin(angleRad));
@@ -43,18 +43,18 @@ export function applyTransforms(
 }
 
 /**
- * @param {HTMLImageElement | HTMLCanvasElement} originalImage
- * @param {number} previewScale
- * @param {{ coordinates: object; image: object }} cropperResult
- * @param {File} [originalFile]
- * @returns {Promise<Blob | null>}
+ * @param originalImage
+ * @param previewScale
+ * @param cropperResult
+ * @param [originalFile]
+ * @returns
  */
 export function cropImage(
     originalImage: HTMLImageElement | HTMLCanvasElement,
     previewScale: number,
-    cropperResult: { coordinates: object; image: object },
+    cropperResult: { coordinates: any; image: any },
     originalFile?: File
-) {
+): Promise<Blob | null> {
     if (!cropperResult?.coordinates || !originalImage) {
         return Promise.resolve(null);
     }
@@ -114,7 +114,7 @@ export function useImageCropper() {
     /**
      * Downscale for interactive preview, keep original for final crop.
      *
-     * @param {File} file
+     * @param file
      */
     function loadImageForCrop(file: File) {
         const r = new FileReader();
@@ -157,10 +157,10 @@ export function useImageCropper() {
     }
 
     /**
-     * @param {File} [originalFile]
-     * @returns {Promise<Blob | null>}
+     * @param [originalFile]
+     * @returns
      */
-    function getCroppedBlob(originalFile?: File) {
+    function getCroppedBlob(originalFile?: File): Promise<Blob | null> {
         const result = (cropperRef.value as any)?.getResult();
 
         return cropImage(originalImage.value, previewScale.value, result, originalFile);

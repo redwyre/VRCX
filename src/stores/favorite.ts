@@ -192,11 +192,10 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     });
 
     /**
-     * @param {Array} list
-     * @param {object} selectionRef
-     * @returns {void}
-     */
-    function syncFavoriteSelection(list: Array<any>, selectionRef: object) {
+     * @param list
+     * @param selectionRef
+     * @returns      */
+    function syncFavoriteSelection(list: Array<any>, selectionRef: any): void {
         if (!Array.isArray(list)) {
             (selectionRef as any).value = [];
             return;
@@ -240,9 +239,8 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     );
 
     /**
-     * @returns {Record<string, any>}
-     */
-    function getCachedFavoriteGroupsByTypeName() {
+     * @returns      */
+    function getCachedFavoriteGroupsByTypeName(): Record<string, any> {
         const groups = {};
         for (const group of favoriteFriendGroups.value) {
             (groups as any)[(group as any).key] = group;
@@ -257,25 +255,22 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} objectId
-     * @returns {object | undefined}
-     */
-    function getCachedFavoritesByObjectId(objectId: string) {
+     * @param objectId
+     * @returns      */
+    function getCachedFavoritesByObjectId(objectId: string): any | undefined {
         return cachedFavoritesByObjectId.get(objectId);
     }
 
     /**
-     * @param {object} args
-     * @returns {void}
-     */
-    function handleFavoriteGroup(args: object) {
+     * @param args
+     * @returns      */
+    function handleFavoriteGroup(args: any): void {
         (args as any).ref = applyFavoriteGroup((args as any).json);
     }
 
     /**
-     * @returns {void}
-     */
-    function refreshFavoriteGroups() {
+     * @returns      */
+    function refreshFavoriteGroups(): void {
         if (isFavoriteGroupLoading.value) {
             return;
         }
@@ -313,7 +308,7 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     function buildFavoriteGroups() {
         let group;
         let groups;
-        let i;
+        let i: number;
         // 450 = ['group_0', 'group_1', 'group_2'] x 150
         favoriteFriendGroups.value = [];
         for (i = 0; i < favoriteLimits.value.maxFavoriteGroups.friend; ++i) {
@@ -436,10 +431,9 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {object} json
-     * @returns {object}
-     */
-    function applyFavoriteGroup(json: object) {
+     * @param json
+     * @returns      */
+    function applyFavoriteGroup(json: any): any {
         let ref = (cachedFavoriteGroups.value as any)[(json as any).id];
         if (typeof ref === 'undefined') {
             ref = createDefaultFavoriteGroupRef(json);
@@ -451,42 +445,39 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @returns {void}
-     */
-    function showWorldImportDialog() {
+     * @returns      */
+    function showWorldImportDialog(): void {
         worldImportDialogVisible.value = true;
     }
 
     /**
-     * @returns {void}
-     */
-    function showAvatarImportDialog() {
+     * @returns      */
+    function showAvatarImportDialog(): void {
         avatarImportDialogVisible.value = true;
     }
 
     /**
-     * @returns {void}
-     */
-    function showFriendImportDialog() {
+     * @returns      */
+    function showFriendImportDialog(): void {
         friendImportDialogVisible.value = true;
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setAvatarImportDialogInput(value: string) {
         avatarImportDialogInput.value = value;
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setWorldImportDialogInput(value: string) {
         worldImportDialogInput.value = value;
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setFriendImportDialogInput(value: string) {
         friendImportDialogInput.value = value;
@@ -514,11 +505,10 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} worldId
-     * @param {string} group
-     * @returns {boolean}
-     */
-    function hasLocalWorldFavorite(worldId: string, group: string) {
+     * @param worldId
+     * @param group
+     * @returns      */
+    function hasLocalWorldFavorite(worldId: string, group: string): boolean {
         const favoriteGroup = (localWorldFavorites as any)[group];
         if (!favoriteGroup) {
             return false;
@@ -532,11 +522,10 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} avatarId
-     * @param {string} group
-     * @returns {boolean}
-     */
-    function hasLocalAvatarFavorite(avatarId: string, group: string) {
+     * @param avatarId
+     * @param group
+     * @returns      */
+    function hasLocalAvatarFavorite(avatarId: string, group: string): boolean {
         const favoriteGroup = (localAvatarFavorites as any)[group];
         if (!favoriteGroup) {
             return false;
@@ -550,7 +539,7 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} objectId
+     * @param objectId
      */
     function updateFavoriteDialog(objectId: string) {
         const D = favoriteDialog.value;
@@ -583,10 +572,10 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} group
+     * @param group
      */
     function deleteLocalWorldFavoriteGroup(group: string) {
-        let i;
+        let i: number;
         // remove from cache if no longer in favorites
         const worldIdRemoveList = new Set();
         const favoriteGroup = (localWorldFavorites as any)[group];
@@ -617,11 +606,10 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} userId
-     * @param {string} group
-     * @returns {boolean}
-     */
-    function hasLocalFriendFavorite(userId: string, group: string) {
+     * @param userId
+     * @param group
+     * @returns      */
+    function hasLocalFriendFavorite(userId: string, group: string): boolean {
         const favoriteGroup = (localFriendFavorites as any)[group];
         if (!favoriteGroup) {
             return false;
@@ -632,10 +620,9 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     /**
      * Check if a user is in any local friend favorite group.
      *
-     * @param {string} userId
-     * @returns {boolean}
-     */
-    function isInAnyLocalFriendGroup(userId: string) {
+     * @param userId
+     * @returns      */
+    function isInAnyLocalFriendGroup(userId: string): boolean {
         for (const group in localFriendFavorites) {
             if ((localFriendFavorites as any)[group]?.includes(userId)) {
                 return true;
@@ -645,7 +632,7 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {string} group
+     * @param group
      */
     function newLocalFriendFavoriteGroup(group: string) {
         if (localFriendFavoriteGroups.value.includes(group)) {
@@ -705,21 +692,21 @@ export const useFavoriteStore = defineStore('Favorite', () => {
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setIsFavoriteLoading(value: boolean) {
         isFavoriteLoading.value = value;
     }
 
     /**
-     * @param {object} value
+     * @param value
      */
     function setFavoriteLimits(value: typeof favoriteLimits.value) {
         favoriteLimits.value = value;
     }
 
     /**
-     * @param {Array} value
+     * @param value
      */
     function setFavoritesSortOrder(value: Array<any>) {
         favoritesSortOrder.value = value;

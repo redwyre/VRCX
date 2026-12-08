@@ -5,11 +5,11 @@ import type { Json, VrcxFavorite } from '@/types/vrcx';
 /**
  * Sanitize arbitrary entity JSON fields via replaceBioSymbols.
  *
- * @param {object} json - Raw API response
- * @param {string[]} fields - Field names to sanitize
- * @returns {object} The mutated json
+ * @param json - Raw API response
+ * @param fields - Field names to sanitize
+ * @returns The mutated json
  */
-export function sanitizeEntityJson(json: object, fields: string[]) {
+export function sanitizeEntityJson(json: any, fields: string[]): any {
     for (const field of fields) {
         if ((json as any)[field]) {
             (json as any)[field] = replaceBioSymbols((json as any)[field]);
@@ -21,11 +21,10 @@ export function sanitizeEntityJson(json: object, fields: string[]) {
 /**
  * Build a default favorite group ref from JSON data.
  *
- * @param {Partial<Json<FavoriteGroup>>} json
- * @returns {Json<FavoriteGroup>}
- */
+ * @param json
+ * @returns  */
 
-export function createDefaultFavoriteGroupRef(json: Partial<Json<FavoriteGroup>>) {
+export function createDefaultFavoriteGroupRef(json: Partial<Json<FavoriteGroup>>): Json<FavoriteGroup> {
     return {
         id: '',
         ownerId: '',
@@ -43,11 +42,10 @@ export function createDefaultFavoriteGroupRef(json: Partial<Json<FavoriteGroup>>
  * Build a default cached favorite ref from JSON data.
  * Computes $groupKey from type and first tag.
  *
- * @param {Partial<VrcxFavorite>} json
- * @returns {VrcxFavorite}
- */
+ * @param json
+ * @returns  */
 
-export function createDefaultFavoriteCachedRef(json: Partial<VrcxFavorite>) {
+export function createDefaultFavoriteCachedRef(json: Partial<VrcxFavorite>): VrcxFavorite {
     const ref = {
         id: '',
         type: '',

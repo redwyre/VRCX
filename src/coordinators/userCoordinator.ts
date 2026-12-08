@@ -61,11 +61,10 @@ import type { CurrentUser, PublicProfile, User, UserStatus } from 'vrchat';
 const getRobotUrl = () => `${AppDebug.endpointDomain}/file/file_0e8c4e32-7444-44ea-ade4-313c010d4bae/1/file`;
 
 /**
- * @param {Json<PublicProfile> & { $lastFetch?: number }} json
- * @returns {Json<PublicProfile> & { $lastFetch?: number }}
- */
+ * @param json
+ * @returns  */
 
-export function applyPublicProfile(json: Json<PublicProfile> & { $lastFetch?: number }) {
+export function applyPublicProfile(json: Json<PublicProfile> & { $lastFetch?: number }): Json<PublicProfile> & { $lastFetch?: number } {
     const { cachedProfiles } = useUserStore();
     let ref = cachedProfiles.get(json.id);
     if (typeof ref === 'undefined') {
@@ -152,11 +151,10 @@ async function refreshStaleUserProfile(userId: any) {
 }
 
 /**
- * @param {Partial<Json<User>> & { id: string }} json
- * @returns {VrcxUser}
- */
+ * @param json
+ * @returns  */
 
-export function applyUser(json: Partial<Omit<Json<User>, 'state'>> & { id: string; state?: string }) {
+export function applyUser(json: Partial<Omit<Json<User>, 'state'>> & { id: string; state?: string }): VrcxUser {
     const userStore = useUserStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
     const friendStore = useFriendStore();
@@ -177,7 +175,7 @@ export function applyUser(json: Partial<Omit<Json<User>, 'state'>> & { id: strin
     } = userStore;
 
     let ref = cachedUsers.get(json.id);
-    let previousDisplayName;
+    let previousDisplayName: string;
     let hasPropChanged = false;
     let changedProps = {};
     sanitizeUserJson(json, getRobotUrl());
@@ -341,7 +339,7 @@ export function applyUser(json: Partial<Omit<Json<User>, 'state'>> & { id: strin
 }
 
 /**
- * @param {string} userId
+ * @param userId
  */
 export function showUserDialog(userId: string) {
     if (!userId || typeof userId !== 'string' || userId === 'usr_00000000-0000-0000-0000-000000000000') {
@@ -609,9 +607,9 @@ export function updateUserDialogProfile() {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-function onPlayerTraveling(ref: object) {
+function onPlayerTraveling(ref: any) {
     const userStore = useUserStore();
     const gameStore = useGameStore();
     const locationStore = useLocationStore();
@@ -637,10 +635,10 @@ function onPlayerTraveling(ref: object) {
 }
 
 /**
- * @param {object} ref
- * @param {object} props
+ * @param ref
+ * @param props
  */
-async function handleUserUpdate(ref: object, props: object) {
+async function handleUserUpdate(ref: any, props: any) {
     refreshStaleUserProfile((ref as any).id);
     await runHandleUserUpdateFlow(ref, props);
 }
@@ -755,9 +753,9 @@ export async function lookupUser(ref: { userId?: string; displayName?: string })
 }
 
 /**
- * @param {object} args
+ * @param args
  */
-export function handleConfig(args: object) {
+export function handleConfig(args: any) {
     const authStore = useAuthStore();
     const userStore = useUserStore();
 
@@ -778,11 +776,10 @@ export function handleConfig(args: object) {
 }
 
 /**
- * @param {Json<CurrentUser>} json
- * @returns {VrcxCurrentUser}
- */
+ * @param json
+ * @returns  */
 
-export function applyCurrentUser(json: Json<CurrentUser>) {
+export function applyCurrentUser(json: Json<CurrentUser>): VrcxCurrentUser {
     const userStore = useUserStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
     const authStore = useAuthStore();

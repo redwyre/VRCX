@@ -305,9 +305,9 @@ function changeAppThemeStyle(themeMode: string) {
 }
 
 /**
- * @param {object} trustColor
+ * @param trustColor
  */
-function updateTrustColorClasses(trustColor: object) {
+function updateTrustColorClasses(trustColor: any) {
     if (document.getElementById('trustColor') !== null) {
         document.getElementById('trustColor').outerHTML = '';
     }
@@ -354,11 +354,10 @@ async function refreshCustomScript() {
 }
 
 /**
- * @param {number} hue
+ * @param hue
  * @param isDarkMode
- * @returns {string}
- */
-function HueToHex(hue: number, isDarkMode: boolean) {
+ * @returns  */
+function HueToHex(hue: number, isDarkMode: boolean): string {
     // this.HSVtoRGB(hue / 65535, .8, .8);
     if (isDarkMode) {
         return HSVtoRGB(hue / 65535, 0.6, 1);
@@ -367,12 +366,11 @@ function HueToHex(hue: number, isDarkMode: boolean) {
 }
 
 /**
- * @param {number} h
- * @param {number} s
- * @param {number} v
- * @returns {string}
- */
-function HSVtoRGB(h: number, s: number, v: number) {
+ * @param h
+ * @param s
+ * @param v
+ * @returns  */
+function HSVtoRGB(h: number, s: number, v: number): string {
     let r = 0;
     let g = 0;
     let b = 0;
@@ -473,7 +471,7 @@ function changeHtmlLangAttribute(language: string) {
 async function getThemeMode(configRepository: ConfigRepository) {
     const initThemeMode = await configRepository.getString('VRCX_ThemeMode', 'system');
 
-    let isDarkMode;
+    let isDarkMode: boolean;
     if (initThemeMode === 'light') {
         isDarkMode = false;
     } else if (initThemeMode === 'system') {

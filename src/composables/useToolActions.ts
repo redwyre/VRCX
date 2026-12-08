@@ -6,23 +6,23 @@ import { toolDefinitionMap, toolDefinitions } from '../shared/constants';
 import { useAdvancedSettingsStore, useLaunchStore, useToolsStore, useVrcxStore } from '../stores';
 
 /**
- * @param {object} definition
- * @param {object} deps
- * @param {object} deps.router
- * @param {Function} deps.t
- * @param {object} deps.toolsStore
- * @param {object} deps.advancedSettingsStore
- * @param {object} deps.launchStore
- * @param {object} deps.vrcxStore
+ * @param definition
+ * @param deps
+ * @param deps.router
+ * @param deps.t
+ * @param deps.toolsStore
+ * @param deps.advancedSettingsStore
+ * @param deps.launchStore
+ * @param deps.vrcxStore
  */
 export async function executeToolAction(
-    definition: object, { router, t, toolsStore, advancedSettingsStore, launchStore, vrcxStore }: {
-    router: object;
+    definition: any, { router, t, toolsStore, advancedSettingsStore, launchStore, vrcxStore }: {
+    router: any;
     t: Function;
-    toolsStore: object;
-    advancedSettingsStore: object;
-    launchStore: object;
-    vrcxStore: object;
+    toolsStore: any;
+    advancedSettingsStore: any;
+    launchStore: any;
+    vrcxStore: any;
 }
 ) {
     if (!(definition as any)?.action) {
@@ -63,10 +63,9 @@ export async function executeToolAction(
 }
 
 /**
- * @param {string} dialogKey
- * @returns {string}
- */
-export function toDialogStoreKey(dialogKey: string) {
+ * @param dialogKey
+ * @returns  */
+export function toDialogStoreKey(dialogKey: string): string {
     return dialogKey.replace(/-([a-z])/g, (_, char) => char.toUpperCase());
 }
 

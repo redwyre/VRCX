@@ -1,5 +1,5 @@
 /**
- * @param {string} instanceId
+ * @param instanceId
  * @returns
  */
 function isRealInstance(instanceId: string) {
@@ -23,10 +23,9 @@ function isRealInstance(instanceId: string) {
 }
 
 /**
- * @param {object} instance
- * @returns {string}
- */
-function getLaunchURL(instance: object) {
+ * @param instance
+ * @returns  */
+function getLaunchURL(instance: any): string {
     const L = instance;
     if ((L as any).instanceId) {
         if ((L as any).shortName) {
@@ -45,16 +44,16 @@ const regionTagMap = {
 };
 
 /**
- * @param {object} opts
- * @param {string} opts.instanceName - Sanitised instance name segment
- * @param {string} opts.userId
- * @param {string} opts.accessType
- * @param {string} [opts.groupId]
- * @param {string} [opts.groupAccessType]
- * @param {string} opts.region - Display region name ('US West', 'US East', 'Europe', 'Japan')
- * @param {boolean} [opts.ageGate]
- * @param {boolean} [opts.strict]
- * @returns {string} Instance tag, e.g. '12345~hidden(usr_xxx)~region(us)'
+ * @param opts
+ * @param opts.instanceName - Sanitised instance name segment
+ * @param opts.userId
+ * @param opts.accessType
+ * @param [opts.groupId]
+ * @param [opts.groupAccessType]
+ * @param opts.region - Display region name ('US West', 'US East', 'Europe', 'Japan')
+ * @param [opts.ageGate]
+ * @param [opts.strict]
+ * @returns Instance tag, e.g. '12345~hidden(usr_xxx)~region(us)'
  */
 function buildLegacyInstanceTag({ instanceName, userId, accessType, groupId, groupAccessType, region, ageGate, strict }: {
     instanceName: string;
@@ -65,7 +64,7 @@ function buildLegacyInstanceTag({ instanceName, userId, accessType, groupId, gro
     region: string;
     ageGate?: boolean;
     strict?: boolean;
-}) {
+}): string {
     const tags = [];
 
     if (instanceName) {

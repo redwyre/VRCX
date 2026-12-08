@@ -221,7 +221,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
     /**
      * Fills in the title of the current video play row when it was logged without one.
      *
-     * @param {string} videoName
+     * @param videoName
      */
     async function updateNowPlayingVideoName(videoName: string) {
         const entry = nowPlayingEntry;
@@ -495,14 +495,14 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setLastVideoUrl(value: string) {
         lastVideoUrl.value = value;
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setLastResourceloadUrl(value: string) {
         lastResourceloadUrl.value = value;
@@ -511,37 +511,33 @@ export const useGameLogStore = defineStore('GameLog', () => {
     // ── Sessions view methods ──
 
     /**
-     * @param {string} value
-     * @returns {number}
-     */
-    function toSessionsEpoch(value: string) {
+     * @param value
+     * @returns      */
+    function toSessionsEpoch(value: string): number {
         if (!value) return 0;
         const ts = Date.parse(value);
         return Number.isNaN(ts) ? 0 : ts;
     }
 
     /**
-     * @param {string} value
-     * @returns {string}
-     */
-    function normalizeSessionsSearch(value: string) {
+     * @param value
+     * @returns      */
+    function normalizeSessionsSearch(value: string): string {
         return String(value ?? '')
             .trim()
             .toUpperCase();
     }
 
     /**
-     * @returns {boolean}
-     */
-    function isSessionsGlobalSearchMode() {
+     * @returns      */
+    function isSessionsGlobalSearchMode(): boolean {
         return !sessionsDateRangeActive.value && normalizeSessionsSearch(sessionsSearch.value).length > 0;
     }
 
     /**
-     * @param {object} location
-     * @returns {boolean}
-     */
-    function isSessionsLocationInDateRange(location: object) {
+     * @param location
+     * @returns      */
+    function isSessionsLocationInDateRange(location: any): boolean {
         if (!sessionsDateRangeActive.value) {
             return true;
         }
@@ -563,11 +559,10 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {string} from
-     * @param {string} to
-     * @returns {[string, string]}
-     */
-    function clampSessionsDateRange(from: string, to: string) {
+     * @param from
+     * @param to
+     * @returns      */
+    function clampSessionsDateRange(from: string, to: string): [string, string] {
         const start = String(from ?? '');
         const end = String(to ?? '');
         const startTs = toSessionsEpoch(start);
@@ -587,11 +582,10 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {object} event
-     * @param {string} value
-     * @returns {boolean}
-     */
-    function isSessionsMemberSearchMatch(event: object, value: string) {
+     * @param event
+     * @param value
+     * @returns      */
+    function isSessionsMemberSearchMatch(event: any, value: string): boolean {
         if (!event) {
             return false;
         }
@@ -602,11 +596,10 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {object} event
-     * @param {string} value
-     * @returns {boolean}
-     */
-    function isSessionsEventSearchMatch(event: object, value: string) {
+     * @param event
+     * @param value
+     * @returns      */
+    function isSessionsEventSearchMatch(event: any, value: string): boolean {
         if (!event) {
             return false;
         }
@@ -624,21 +617,19 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {object} segment
-     * @param {string} value
-     * @returns {boolean}
-     */
-    function isSessionsSegmentHeaderSearchMatch(segment: object, value: string) {
+     * @param segment
+     * @param value
+     * @returns      */
+    function isSessionsSegmentHeaderSearchMatch(segment: any, value: string): boolean {
         return [(segment as any).worldName]
             .map((item) => String(item ?? '').toUpperCase())
             .some((item) => item.includes(value));
     }
 
     /**
-     * @param {object[]} events
-     * @returns {object[]}
-     */
-    function filterSessionsEventsByFilters(events: object[]) {
+     * @param events
+     * @returns      */
+    function filterSessionsEventsByFilters(events: any[]): any[] {
         let result = events;
 
         if (sessionsVipFilter.value) {
@@ -653,18 +644,16 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {object[]} segments
-     * @returns {object[]}
-     */
-    function dropEmptySessionsSegments(segments: object[]) {
+     * @param segments
+     * @returns      */
+    function dropEmptySessionsSegments(segments: any[]): any[] {
         return segments.filter((segment) => (segment as any).events && (segment as any).events.length > 0);
     }
 
     /**
-     * @param {object[]} segments
-     * @returns {object[]}
-     */
-    function filterSessionsSegmentsByDateRange(segments: object[]) {
+     * @param segments
+     * @returns      */
+    function filterSessionsSegmentsByDateRange(segments: any[]): any[] {
         if (!sessionsDateRangeActive.value) {
             return segments;
         }
@@ -672,10 +661,9 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {object[]} segments
-     * @returns {object[]}
-     */
-    function applySessionsSearchFilter(segments: object[]) {
+     * @param segments
+     * @returns      */
+    function applySessionsSearchFilter(segments: any[]): any[] {
         const value = normalizeSessionsSearch(sessionsSearch.value);
         if (!value) {
             return dropEmptySessionsSegments(segments);
@@ -744,7 +732,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {string[]} value
+     * @param value
      */
     async function handleSessionsEventFilterChange(value: string[]) {
         const selected = Array.isArray(value) ? value : [];
@@ -770,7 +758,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     async function setSessionsSearch(value: string) {
         sessionsSearch.value = String(value ?? '');
@@ -782,8 +770,8 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {string} from
-     * @param {string} to
+     * @param from
+     * @param to
      */
     async function setSessionsDateRange(from: string, to: string) {
         const [normalizedFrom, normalizedTo] = clampSessionsDateRange(from, to);
@@ -802,11 +790,10 @@ export const useGameLogStore = defineStore('GameLog', () => {
     }
 
     /**
-     * @param {number | null} beforeId
-     * @param {number} fetchCount
-     * @returns {Promise<{ beforeId: number | null; hasMore: boolean }>}
-     */
-    async function loadSessionsSearchBatch(beforeId: number | null, fetchCount: number) {
+     * @param beforeId
+     * @param fetchCount
+     * @returns      */
+    async function loadSessionsSearchBatch(beforeId: number | null, fetchCount: number): Promise<{ beforeId: number | null; hasMore: boolean }> {
         const locations = await database.getSessionsLocationSegments(beforeId, fetchCount);
         if (locations.length === 0) {
             return { beforeId, hasMore: false };
@@ -986,7 +973,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
 
             if (isSessionsGlobalSearchMode()) {
                 let beforeId = sessionsCursor.value;
-                /** @type {boolean} */
+                
                 let hasMore: boolean = sessionsHasMore.value;
                 const previousCount = sessionsSegments.value.length;
                 let attempts = 0;
@@ -1041,7 +1028,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
     /**
      * Jump to a time anchor (load segments from N hours ago).
      *
-     * @param {number} hours - How many hours back
+     * @param hours - How many hours back
      */
     async function jumpToSessionsAnchor(hours: number) {
         if (sessionsLoading.value) return;
@@ -1083,10 +1070,9 @@ export const useGameLogStore = defineStore('GameLog', () => {
     /**
      * Fetch events (join/leave + video) for a batch of location segments.
      *
-     * @param {object[]} locations
-     * @returns {Promise<object[]>}
-     */
-    async function fetchEventsForLocations(locations: object[]) {
+     * @param locations
+     * @returns      */
+    async function fetchEventsForLocations(locations: any[]): Promise<object[]> {
         const locationTags = [...new Set(locations.map((l) => (l as any).location))];
         const dates = locations.map((l) => new Date((l as any).created_at).getTime());
         const minDate = new Date(Math.min(...dates) - 86400000).toISOString();
@@ -1112,9 +1098,9 @@ export const useGameLogStore = defineStore('GameLog', () => {
      * Append a real-time entry to the sessions raw data and rebuild.
      * Only handles event types relevant to the sessions view.
      *
-     * @param {object} entry
+     * @param entry
      */
-    function appendSessionsEntry(entry: object) {
+    function appendSessionsEntry(entry: any) {
         const type = (entry as any).type;
         if (type !== 'OnPlayerJoined' && type !== 'OnPlayerLeft' && type !== 'VideoPlay' && type !== 'Location') {
             return;
@@ -1159,7 +1145,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
     /**
      * Switch between sessions and table view.
      *
-     * @param {'sessions' | 'table'} mode
+     * @param mode
      */
     async function setSessionsViewMode(mode: 'sessions' | 'table') {
         if (mode !== 'sessions' && mode !== 'table') {

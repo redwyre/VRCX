@@ -48,7 +48,7 @@ export const useSearchStore = defineStore('Search', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setSearchText(value: string) {
         searchText.value = value;
@@ -165,8 +165,8 @@ export const useSearchStore = defineStore('Search', () => {
     }
 
     function directAccessWorld(textBoxInput: any) {
-        let worldId;
-        let shortName;
+        let worldId: string;
+        let shortName: string;
         let input = textBoxInput;
         if (input.startsWith('/home/')) {
             input = `https://vrchat.com${input}`;

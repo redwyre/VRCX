@@ -158,7 +158,7 @@ describe('useAvatarDialogCommands', () => {
 
 
 
-            vi.spyOn(document, 'getElementById').mockReturnValue(mockBtn);
+            vi.spyOn(document, 'getElementById').mockReturnValue(mockBtn as any);
             const { avatarDialogCommand } = useAvatarDialogCommands(avatarDialog, deps);
             avatarDialogCommand('Change Image');
             expect(mockBtn.click).toHaveBeenCalled();

@@ -14,19 +14,19 @@ import { removeWorldFromCache } from '../../../coordinators/worldCoordinator';
 /**
  * Composable for WorldDialog commands, prompt functions, and image upload.
  *
- * @param {Ref} worldDialog - Reactive ref to the world dialog state
- * @param {object} deps - External dependencies
- * @param {Function} deps.t - I18n translation function
- * @param {{ success: Function; error: Function }} deps.toast - Toast notification API
- * @param {object} deps.modalStore - Modal store for confirm/prompt dialogs
- * @param {Ref} deps.userDialog - Reactive ref to the user dialog state
- * @param {Map} deps.cachedWorlds - Cached worlds map
- * @param {Function} deps.showWorldDialog - Function to show world dialog
- * @param {Function} deps.showFavoriteDialog - Function to show favorite dialog
- * @param {Function} deps.newInstanceSelfInvite - Function for new instance self invite
- * @param {Function} deps.showPreviousInstancesListDialog - Function to show previous instances
- * @param {Function} deps.showFullscreenImageDialog - Function to show fullscreen image
- * @returns {object} Commands composable API
+ * @param worldDialog - Reactive ref to the world dialog state
+ * @param deps - External dependencies
+ * @param deps.t - I18n translation function
+ * @param deps.toast - Toast notification API
+ * @param deps.modalStore - Modal store for confirm/prompt dialogs
+ * @param deps.userDialog - Reactive ref to the user dialog state
+ * @param deps.cachedWorlds - Cached worlds map
+ * @param deps.showWorldDialog - Function to show world dialog
+ * @param deps.showFavoriteDialog - Function to show favorite dialog
+ * @param deps.newInstanceSelfInvite - Function for new instance self invite
+ * @param deps.showPreviousInstancesListDialog - Function to show previous instances
+ * @param deps.showFullscreenImageDialog - Function to show fullscreen image
+ * @returns Commands composable API
  */
 export function useWorldDialogCommands(
     worldDialog: Ref,
@@ -44,7 +44,7 @@ export function useWorldDialogCommands(
     }: {
         t: Function;
         toast: { success: Function; error: Function };
-        modalStore: object;
+        modalStore: any;
         userDialog: Ref;
 
         cachedWorlds: Map<string, any>;
@@ -54,7 +54,7 @@ export function useWorldDialogCommands(
         showPreviousInstancesListDialog: Function;
         showFullscreenImageDialog: Function;
     }
-) {
+): any {
     const worldAllowedDomainsDialog = ref({
         visible: false,
         worldId: '',
@@ -528,16 +528,16 @@ export function useWorldDialogCommands(
     /**
      * Register component-level callbacks for string-type commands.
      *
-     * @param {object} callbacks
+     * @param callbacks
      */
-    function registerCallbacks(callbacks: object) {
+    function registerCallbacks(callbacks: any) {
         componentCallbacks = callbacks;
     }
 
     /**
      * Dispatch a world dialog command.
      *
-     * @param {string} command
+     * @param command
      */
     function worldDialogCommand(command: string) {
         const D = worldDialog.value;

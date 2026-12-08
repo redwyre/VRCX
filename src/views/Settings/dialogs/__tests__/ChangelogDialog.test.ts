@@ -29,7 +29,7 @@ vi.mock('../../../../stores', () => ({
 }));
 
 vi.mock('../../../../shared/utils', () => ({
-    openExternalLink: (...args: any[]) => openExternalLinkFn(...args)
+    openExternalLink: (link: string) => openExternalLinkFn(link)
 }));
 
 // Stub VueShowdown since it's async and we don't need real markdown rendering

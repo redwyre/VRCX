@@ -9,20 +9,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('worker-timers', () => ({
-
-
-
-
-    setInterval: (...args: any[]) => mocks.setInterval(...args),
+    setInterval: (..._args: any[]) => mocks.setInterval(),
     clearInterval: (...args: any[]) => mocks.clearInterval(...args)
 }));
 
 vi.mock('../../shared/utils', () => ({
-
-
-
-
-    timeToText: (...args: any[]) => mocks.timeToText(...args)
+    timeToText: (ms: any) => mocks.timeToText(ms)
 }));
 
 import CountdownTimer from '../CountdownTimer.vue';

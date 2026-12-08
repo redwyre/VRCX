@@ -7,10 +7,10 @@ const localizedStringsUrls = import.meta.glob('./*.json', {
 /**
  * Retrieves localized strings for the specified language code
  *
- * @param {string} code - The language code
- * @returns {Promise<Object>} A promise that resolves to the localized strings
+ * @param code - The language code
+ * @returns A promise that resolves to the localized strings
  */
-async function getLocalizedStrings(code: string) {
+async function getLocalizedStrings(code: string): Promise<Object> {
     const fallbackUrl = localizedStringsUrls['./en.json'];
     const url = localizedStringsUrls[`./${code}.json`] || fallbackUrl;
 
@@ -39,21 +39,21 @@ const languageNames = import.meta.glob('./*.json', {
 /**
  * Retrieves the name of the specified language code
  *
- * @param {string} code - The language code
- * @returns {string} The language name
+ * @param code - The language code
+ * @returns The language name
  */
-function getLanguageName(code: string) {
+function getLanguageName(code: string): string {
     return String(languageNames[`./${code}.json`] ?? code);
 }
 
 /**
  * Resolves the system language to a supported language code
  *
- * @param {string} systemLanguage - BCP-47 code from AppApi.CurrentLanguage()
- * @param {string[]} codes - Supported language codes
- * @returns {string | null} Matched language code, or null
+ * @param systemLanguage - BCP-47 code from AppApi.CurrentLanguage()
+ * @param codes - Supported language codes
+ * @returns Matched language code, or null
  */
-function resolveSystemLanguage(systemLanguage: string, codes: string[]) {
+function resolveSystemLanguage(systemLanguage: string, codes: string[]): string | null {
     if (!systemLanguage) return null;
 
     // Exact match (e.g. zh-CN → zh-CN)

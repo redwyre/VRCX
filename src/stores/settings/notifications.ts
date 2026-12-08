@@ -231,7 +231,7 @@ export const useNotificationsSettingsStore = defineStore('NotificationsSettings'
         vrStore.updateVRConfigVars();
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setDesktopToast(value: string) {
         desktopToast.value = value;
@@ -242,7 +242,7 @@ export const useNotificationsSettingsStore = defineStore('NotificationsSettings'
         configRepository.setBool('VRCX_afkDesktopToast', afkDesktopToast.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setNotificationTTS(value: string) {
         notificationTTS.value = value;
@@ -320,7 +320,7 @@ export const useNotificationsSettingsStore = defineStore('NotificationsSettings'
     }
 
     function getTTSVoiceName() {
-        let voices;
+        let voices: string | any[];
         if (WINDOWS) {
             voices = speechSynthesis.getVoices();
         } else {
@@ -337,7 +337,7 @@ export const useNotificationsSettingsStore = defineStore('NotificationsSettings'
 
     async function changeTTSVoice(index: any) {
         setNotificationTTSVoice(index);
-        let voices;
+        let voices: string | any[];
         if (WINDOWS) {
             voices = speechSynthesis.getVoices();
         } else {
@@ -398,7 +398,7 @@ export const useNotificationsSettingsStore = defineStore('NotificationsSettings'
     }
 
     /**
-     * @param {number} seconds - Timeout in seconds
+     * @param seconds - Timeout in seconds
      */
     function setNotificationTimeout(seconds: number) {
         const ms = Math.trunc(Number(seconds) * 1000);

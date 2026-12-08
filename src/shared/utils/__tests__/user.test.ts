@@ -393,7 +393,7 @@ describe('User Utils', () => {
 
 
 
-            userImage({ thumbnailUrl: 'https://img.com/thumb' }, false, '128', false, false);
+            userImage({ thumbnailUrl: 'https://img.com/thumb' }, false, '128');
             expect(storeMocks.useAppearanceSettingsStore).not.toHaveBeenCalled();
         });
 
@@ -402,12 +402,12 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage(null, false, '128', false, false)).toBe('');
+            expect(userImage(null, false, '128')).toBe('');
 
 
 
 
-            expect(userImage(undefined, false, '128', false, false)).toBe('');
+            expect(userImage(undefined, false, '128')).toBe('');
         });
 
         test('returns thumbnailUrl as fallback', () => {
@@ -416,7 +416,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage(user, false, '128', false, false)).toBe('https://img.com/thumb');
+            expect(userImage(user, false, '128')).toBe('https://img.com/thumb');
         });
 
         test('returns currentAvatarThumbnailImageUrl as fallback', () => {
@@ -427,7 +427,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage(user, false, '128', false, false)).toBe('https://img.com/avatar/256/thumb');
+            expect(userImage(user, false, '128')).toBe('https://img.com/avatar/256/thumb');
         });
 
         test('replaces resolution for icon mode with currentAvatarThumbnailImageUrl', () => {
@@ -438,7 +438,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage(user, true, '64', false, false)).toBe('https://img.com/avatar/64/thumb');
+            expect(userImage(user, true, '64')).toBe('https://img.com/avatar/64/thumb');
         });
 
         test('returns currentAvatarImageUrl as last resort', () => {
@@ -449,7 +449,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage(user, false, '128', false, false)).toBe('https://img.com/avatar/full');
+            expect(userImage(user, false, '128')).toBe('https://img.com/avatar/full');
         });
 
         test('converts currentAvatarImageUrl for icon mode', () => {
@@ -460,7 +460,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage(user, true, '128', false, false)).toBe('converted:https://img.com/avatar/full');
+            expect(userImage(user, true, '128')).toBe('converted:https://img.com/avatar/full');
         });
 
         test('returns empty string when user has no image fields', () => {
@@ -468,7 +468,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImage({}, false, '128', false, false)).toBe('');
+            expect(userImage({}, false, '128')).toBe('');
         });
     });
 
@@ -478,7 +478,7 @@ describe('User Utils', () => {
 
 
 
-            userImageFull({ currentAvatarImageUrl: 'https://img.com/avatar' }, false);
+            userImageFull({ currentAvatarImageUrl: 'https://img.com/avatar' });
             expect(storeMocks.useAppearanceSettingsStore).not.toHaveBeenCalled();
         });
 
@@ -487,7 +487,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImageFull(null, false)).toBe('');
+            expect(userImageFull(null)).toBe('');
         });
 
         test('returns profilePicOverride when available', () => {
@@ -499,7 +499,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImageFull(user, false)).toBe('https://img.com/full');
+            expect(userImageFull(user)).toBe('https://img.com/full');
         });
 
         test('returns currentAvatarImageUrl as fallback', () => {
@@ -510,7 +510,7 @@ describe('User Utils', () => {
 
 
 
-            expect(userImageFull(user, false)).toBe('https://img.com/avatar');
+            expect(userImageFull(user)).toBe('https://img.com/avatar');
         });
     });
 });

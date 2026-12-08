@@ -37,10 +37,10 @@ async function deleteVRChatCache(ref: any) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  * @returns
  */
-async function checkVRChatCache(ref: object) {
+async function checkVRChatCache(ref: any) {
     if (!(ref as any).unityPackages) {
         return { Item1: -1, Item2: false, Item3: '' };
     }
@@ -86,10 +86,9 @@ async function checkVRChatCache(ref: object) {
 }
 
 /**
- * @param {object} ref
- * @returns {Promise<object>}
- */
-async function getBundleDateSize(ref: object) {
+ * @param ref
+ * @returns  */
+async function getBundleDateSize(ref: any): Promise<object> {
     const authStore = useAuthStore();
     const sdkUnityVersion = authStore.cachedConfig.sdkUnityVersion;
     const avatarStore = useAvatarStore();

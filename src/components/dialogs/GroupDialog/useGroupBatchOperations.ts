@@ -4,20 +4,12 @@ import { toast } from 'vue-sonner';
 
 /**
  * Composable for batch moderation operations with progress tracking.
- *
- * @param {object} deps
- * @param {Ref} deps.currentUser
- * @param {Ref} deps.groupMemberModeration
- * @param {Function} deps.deselectedUsers
- * @param {object} deps.groupRequest
- * @param {Function} deps.handleGroupMemberRoleChange
- * @param {Function} deps.handleGroupMemberProps
  */
 export function useGroupBatchOperations(deps: {
     currentUser: Ref;
     groupMemberModeration: Ref;
     deselectedUsers: Function;
-    groupRequest: object;
+    groupRequest: any;
     handleGroupMemberRoleChange: Function;
     handleGroupMemberProps: Function;
 }) {
@@ -27,14 +19,14 @@ export function useGroupBatchOperations(deps: {
     /**
      * Generic batch operation runner.
      *
-     * @param {object} options
-     * @param {Function} options.action - Async (user, groupId) => void
-     * @param {string} options.logPrefix - E.g. 'Banning'
-     * @param {string} options.successMessage - E.g. 'Banned {count} group members'
-     * @param {string} options.errorMessage - E.g. 'Failed to ban group member'
-     * @param {boolean} [options.skipSelf]
-     * @param {Function} [options.onComplete] - Called after the loop finishes
-     * @returns {Promise<void>}
+     * @param options
+     * @param options.action - Async (user, groupId) => void
+     * @param options.logPrefix - E.g. 'Banning'
+     * @param options.successMessage - E.g. 'Banned {count} group members'
+     * @param options.errorMessage - E.g. 'Failed to ban group member'
+     * @param [options.skipSelf]
+     * @param [options.onComplete] - Called after the loop finishes
+     * @returns
      */
     async function runBatchOperation({
         action,
@@ -50,7 +42,7 @@ export function useGroupBatchOperations(deps: {
         errorMessage: string;
         skipSelf?: boolean;
         onComplete?: Function;
-    }) {
+    }): Promise<void> {
         const users = [...deps.groupMemberModeration.value.selectedUsersArray];
         const memberCount = users.length;
         const groupId = deps.groupMemberModeration.value.id;

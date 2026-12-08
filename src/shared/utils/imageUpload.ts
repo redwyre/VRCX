@@ -13,10 +13,10 @@ export function withUploadTimeout(promise: Promise<unknown>) {
 /**
  * File -> base64
  *
- * @param {Blob | File} blob
- * @returns {Promise<string>} Base64 encoded string
+ * @param blob
+ * @returns Base64 encoded string
  */
-export function readFileAsBase64(blob: Blob | File) {
+export function readFileAsBase64(blob: Blob | File): Promise<string> {
     return new Promise<string>((resolve, reject) => {
         const r = new FileReader();
         r.onerror = reject;

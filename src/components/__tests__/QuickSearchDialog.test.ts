@@ -34,11 +34,7 @@ vi.mock('../../stores/quickSearch', () => ({
     })
 }));
 vi.mock('../../composables/useUserDisplay', () => ({
-
-
-
-
-    useUserDisplay: () => ({ userImage: (...a: any[]) => mocks.userImage(...a) })
+    useUserDisplay: () => ({ userImage: (..._a: any[]) => mocks.userImage() })
 }));
 vi.mock('../QuickSearchSync.vue', () => ({
     default: { template: '<div data-testid="sync" />' }

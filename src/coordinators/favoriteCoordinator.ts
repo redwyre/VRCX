@@ -20,10 +20,9 @@ import { compareByName, createDefaultFavoriteCachedRef, removeFromArray, replace
 // --- handleFavorite / handleFavoriteAtDelete / handleFavoriteAdd ---
 
 /**
- * @param {object} args
- * @returns {void}
- */
-export function handleFavorite(args: object) {
+ * @param args
+ * @returns  */
+export function handleFavorite(args: any): void {
     const userStore = useUserStore();
     const worldStore = useWorldStore();
     const avatarStore = useAvatarStore();
@@ -47,10 +46,9 @@ export function handleFavorite(args: object) {
 }
 
 /**
- * @param {object} args
- * @returns {void}
- */
-export function handleFavoriteAdd(args: object) {
+ * @param args
+ * @returns  */
+export function handleFavoriteAdd(args: any): void {
     const favoriteStore = useFavoriteStore();
     const friendStore = useFriendStore();
     const avatarStore = useAvatarStore();
@@ -93,10 +91,9 @@ export function handleFavoriteAdd(args: object) {
 }
 
 /**
- * @param {object} ref
- * @returns {void}
- */
-export function handleFavoriteAtDelete(ref: object) {
+ * @param ref
+ * @returns  */
+export function handleFavoriteAtDelete(ref: any): void {
     const favoriteStore = useFavoriteStore();
     const friendStore = useFriendStore();
     const userStore = useUserStore();
@@ -132,10 +129,9 @@ export function handleFavoriteAtDelete(ref: object) {
 }
 
 /**
- * @param {string} objectId
- * @returns {void}
- */
-export function handleFavoriteDelete(objectId: string) {
+ * @param objectId
+ * @returns  */
+export function handleFavoriteDelete(objectId: string): void {
     const favoriteStore = useFavoriteStore();
     const ref = favoriteStore.getCachedFavoritesByObjectId(objectId);
     if (typeof ref === 'undefined') {
@@ -145,10 +141,9 @@ export function handleFavoriteDelete(objectId: string) {
 }
 
 /**
- * @param {object} args
- * @returns {void}
- */
-export function handleFavoriteGroupClear(args: object) {
+ * @param args
+ * @returns  */
+export function handleFavoriteGroupClear(args: any): void {
     const favoriteStore = useFavoriteStore();
     const key = `${(args as any).params.type}:${(args as any).params.group}`;
     for (const ref of favoriteStore.cachedFavorites.values()) {
@@ -162,10 +157,9 @@ export function handleFavoriteGroupClear(args: object) {
 // --- List handlers ---
 
 /**
- * @param {object} args
- * @returns {void}
- */
-export function handleFavoriteWorldList(args: object) {
+ * @param args
+ * @returns  */
+export function handleFavoriteWorldList(args: any): void {
     for (const json of (args as any).json) {
         if (json.id === '???') {
             continue;
@@ -175,9 +169,9 @@ export function handleFavoriteWorldList(args: object) {
 }
 
 /**
- * @param {object} args
+ * @param args
  */
-export function handleFavoriteAvatarList(args: object) {
+export function handleFavoriteAvatarList(args: any) {
     for (const json of (args as any).json) {
         if (json.releaseStatus === 'hidden') {
             continue;
@@ -189,10 +183,9 @@ export function handleFavoriteAvatarList(args: object) {
 // --- applyFavoriteCached / applyFavorite ---
 
 /**
- * @param {object} json
- * @returns {object}
- */
-export function applyFavoriteCached(json: object) {
+ * @param json
+ * @returns  */
+export function applyFavoriteCached(json: any): any {
     const favoriteStore = useFavoriteStore();
     const friendStore = useFriendStore();
     const generalSettingsStore = useGeneralSettingsStore();
@@ -230,18 +223,17 @@ export function applyFavoriteCached(json: object) {
 }
 
 /**
- * @param {'friend' | 'world' | 'vrcPlusWorld' | 'avatar'} type
- * @param {string} objectId
- * @returns {Promise<void>}
- */
-export async function applyFavorite(type: 'friend' | 'world' | 'vrcPlusWorld' | 'avatar', objectId: string) {
+ * @param type
+ * @param objectId
+ * @returns  */
+export async function applyFavorite(type: 'friend' | 'world' | 'vrcPlusWorld' | 'avatar', objectId: string): Promise<void> {
     const favoriteStore = useFavoriteStore();
     const userStore = useUserStore();
     const friendStore = useFriendStore();
     const worldStore = useWorldStore();
     const avatarStore = useAvatarStore();
 
-    let ref;
+    let ref: { displayName: any; name: any; };
     const favorite = favoriteStore.getCachedFavoritesByObjectId(objectId);
     let ctx = favoriteStore.state.favoriteObjects.get(objectId);
     if (typeof favorite !== 'undefined') {
@@ -378,9 +370,8 @@ export async function applyFavorite(type: 'friend' | 'world' | 'vrcPlusWorld' | 
 // --- Refresh flows ---
 
 /**
- * @returns {void}
- */
-export function refreshFavorites() {
+ * @returns  */
+export function refreshFavorites(): void {
     const favoriteStore = useFavoriteStore();
     const friendStore = useFriendStore();
 
@@ -441,10 +432,9 @@ export function refreshFavorites() {
 }
 
 /**
- * @param {string} tag
- * @returns {Promise<void>}
- */
-export async function refreshFavoriteAvatars(tag: string) {
+ * @param tag
+ * @returns  */
+export async function refreshFavoriteAvatars(tag: string): Promise<void> {
     const params = {
         n: 300,
         offset: 0,
@@ -455,9 +445,8 @@ export async function refreshFavoriteAvatars(tag: string) {
 }
 
 /**
- * @returns {void}
- */
-export function refreshFavoriteItems() {
+ * @returns  */
+export function refreshFavoriteItems(): void {
     const favoriteStore = useFavoriteStore();
     const types = {
         world: [0, (params: any) => favoriteRequest.getFavoriteWorlds(params)],
@@ -508,9 +497,8 @@ export function refreshFavoriteItems() {
 // --- Sort helpers ---
 
 /**
- * @returns {void}
- */
-export function sortLocalAvatarFavorites() {
+ * @returns  */
+export function sortLocalAvatarFavorites(): void {
     const favoriteStore = useFavoriteStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
     if (!appearanceSettingsStore.sortFavorites) {
@@ -524,9 +512,8 @@ export function sortLocalAvatarFavorites() {
 }
 
 /**
- * @returns {void}
- */
-export function sortLocalWorldFavorites() {
+ * @returns  */
+export function sortLocalWorldFavorites(): void {
     const favoriteStore = useFavoriteStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
     if (!appearanceSettingsStore.sortFavorites) {
@@ -542,8 +529,8 @@ export function sortLocalWorldFavorites() {
 // --- Local World Favorites ---
 
 /**
- * @param {string} worldId
- * @param {string} group
+ * @param worldId
+ * @param group
  */
 export function addLocalWorldFavorite(worldId: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -575,14 +562,14 @@ export function addLocalWorldFavorite(worldId: string, group: string) {
 }
 
 /**
- * @param {string} worldId
- * @param {string} group
+ * @param worldId
+ * @param group
  */
 export function removeLocalWorldFavorite(worldId: string, group: string) {
     const favoriteStore = useFavoriteStore();
     const worldStore = useWorldStore();
 
-    let i;
+    let i: number;
     const favoriteGroup = (favoriteStore.localWorldFavorites as any)[group];
     for (i = 0; i < favoriteGroup.length; ++i) {
         if (favoriteGroup[i].id === worldId) {
@@ -621,9 +608,8 @@ export function removeLocalWorldFavorite(worldId: string, group: string) {
 }
 
 /**
- * @returns {Promise<void>}
- */
-export async function getLocalWorldFavorites() {
+ * @returns  */
+export async function getLocalWorldFavorites(): Promise<void> {
     const favoriteStore = useFavoriteStore();
     const worldStore = useWorldStore();
 
@@ -670,8 +656,8 @@ export async function getLocalWorldFavorites() {
 }
 
 /**
- * @param {string} newName
- * @param {string} group
+ * @param newName
+ * @param group
  */
 export function renameLocalWorldFavoriteGroup(newName: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -692,7 +678,7 @@ export function renameLocalWorldFavoriteGroup(newName: string, group: string) {
 }
 
 /**
- * @param {string} group
+ * @param group
  */
 export function newLocalWorldFavoriteGroup(group: string) {
     const favoriteStore = useFavoriteStore();
@@ -714,8 +700,8 @@ export function newLocalWorldFavoriteGroup(group: string) {
 // --- Local Avatar Favorites ---
 
 /**
- * @param {string} avatarId
- * @param {string} group
+ * @param avatarId
+ * @param group
  */
 export function addLocalAvatarFavorite(avatarId: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -746,14 +732,14 @@ export function addLocalAvatarFavorite(avatarId: string, group: string) {
 }
 
 /**
- * @param {string} avatarId
- * @param {string} group
+ * @param avatarId
+ * @param group
  */
 export function removeLocalAvatarFavorite(avatarId: string, group: string) {
     const favoriteStore = useFavoriteStore();
     const avatarStore = useAvatarStore();
 
-    let i;
+    let i: number;
     const favoriteGroup = (favoriteStore.localAvatarFavorites as any)[group];
     for (i = 0; i < favoriteGroup.length; ++i) {
         if (favoriteGroup[i].id === avatarId) {
@@ -798,13 +784,13 @@ export function removeLocalAvatarFavorite(avatarId: string, group: string) {
 }
 
 /**
- * @param {string} group
+ * @param group
  */
 export function deleteLocalAvatarFavoriteGroup(group: string) {
     const favoriteStore = useFavoriteStore();
     const avatarStore = useAvatarStore();
 
-    let i;
+    let i: number;
     // remove from cache if no longer in favorites
     const avatarIdRemoveList = new Set();
     const favoriteGroup = (favoriteStore.localAvatarFavorites as any)[group];
@@ -858,9 +844,8 @@ export function deleteLocalAvatarFavoriteGroup(group: string) {
 }
 
 /**
- * @returns {Promise<void>}
- */
-export async function getLocalAvatarFavorites() {
+ * @returns  */
+export async function getLocalAvatarFavorites(): Promise<void> {
     const favoriteStore = useFavoriteStore();
     const avatarStore = useAvatarStore();
 
@@ -907,8 +892,8 @@ export async function getLocalAvatarFavorites() {
 }
 
 /**
- * @param {string} newName
- * @param {string} group
+ * @param newName
+ * @param group
  */
 export function renameLocalAvatarFavoriteGroup(newName: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -929,7 +914,7 @@ export function renameLocalAvatarFavoriteGroup(newName: string, group: string) {
 }
 
 /**
- * @param {string} group
+ * @param group
  */
 export function newLocalAvatarFavoriteGroup(group: string) {
     const favoriteStore = useFavoriteStore();
@@ -951,11 +936,10 @@ export function newLocalAvatarFavoriteGroup(group: string) {
 /**
  * Check invalid local avatar favorites
  *
- * @param {string | null} targetGroup - Target group to check, null for all groups
- * @param {Function | null} onProgress - Progress callback function, receives (current, total) parameters
- * @returns {Promise<{ total: number; invalid: number; invalidIds: string[] }>}
- */
-export async function checkInvalidLocalAvatars(targetGroup: string | null = null, onProgress: Function | null = null) {
+ * @param targetGroup - Target group to check, null for all groups
+ * @param onProgress - Progress callback function, receives (current, total) parameters
+ * @returns  */
+export async function checkInvalidLocalAvatars(targetGroup: string | null = null, onProgress: Function | null = null): Promise<{ total: number; invalid: number; invalidIds: string[] }> {
     const favoriteStore = useFavoriteStore();
     const result = {
         total: 0,
@@ -1010,11 +994,10 @@ export async function checkInvalidLocalAvatars(targetGroup: string | null = null
 /**
  * Remove invalid avatars from local favorites
  *
- * @param {string[]} avatarIds - Array of avatar IDs to remove
- * @param {string | null} targetGroup - Target group, null for all groups
- * @returns {Promise<{ removed: number; removedIds: string[] }>}
- */
-export async function removeInvalidLocalAvatars(avatarIds: string[], targetGroup: string | null = null) {
+ * @param avatarIds - any[] of avatar IDs to remove
+ * @param targetGroup - Target group, null for all groups
+ * @returns  */
+export async function removeInvalidLocalAvatars(avatarIds: string[], targetGroup: string | null = null): Promise<{ removed: number; removedIds: string[] }> {
     const favoriteStore = useFavoriteStore();
     const result = {
         removed: 0,
@@ -1055,8 +1038,8 @@ export async function removeInvalidLocalAvatars(avatarIds: string[], targetGroup
 // --- Local Friend Favorites ---
 
 /**
- * @param {string} userId
- * @param {string} group
+ * @param userId
+ * @param group
  */
 export function addLocalFriendFavorite(userId: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -1082,8 +1065,8 @@ export function addLocalFriendFavorite(userId: string, group: string) {
 }
 
 /**
- * @param {string} userId
- * @param {string} group
+ * @param userId
+ * @param group
  */
 export function removeLocalFriendFavorite(userId: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -1111,7 +1094,7 @@ export function removeLocalFriendFavorite(userId: string, group: string) {
 }
 
 /**
- * @param {string} group
+ * @param group
  */
 export function deleteLocalFriendFavoriteGroup(group: string) {
     const favoriteStore = useFavoriteStore();
@@ -1134,9 +1117,8 @@ export function deleteLocalFriendFavoriteGroup(group: string) {
 }
 
 /**
- * @returns {Promise<void>}
- */
-export async function getLocalFriendFavorites() {
+ * @returns  */
+export async function getLocalFriendFavorites(): Promise<void> {
     const favoriteStore = useFavoriteStore();
     const friendStore = useFriendStore();
 
@@ -1160,8 +1142,8 @@ export async function getLocalFriendFavorites() {
 }
 
 /**
- * @param {string} newName
- * @param {string} group
+ * @param newName
+ * @param group
  */
 export function renameLocalFriendFavoriteGroup(newName: string, group: string) {
     const favoriteStore = useFavoriteStore();
@@ -1215,7 +1197,7 @@ export async function initFavorites() {
  * Called by the favorite store watch when login state changes.
  * Handles cross-store cleanup that can't stay in the store.
  *
- * @param {boolean} isLoggedIn
+ * @param isLoggedIn
  */
 export function onLoginStateChanged(isLoggedIn: boolean) {
     const friendStore = useFriendStore();

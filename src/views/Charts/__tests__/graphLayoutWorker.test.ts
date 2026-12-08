@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 class FakeGraph {
     _edges: any;
-    _nodes;
+    _nodes: Map<any, any>;
     constructor() {
         this._nodes = new Map();
         this._edges = [];
@@ -67,7 +67,7 @@ function setupWorkerHarness() {
         postMessage: vi.fn((payload) => {
             sent.push(payload);
         })
-    };
+    } as any;
 
     return {
         sent,

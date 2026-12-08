@@ -15,12 +15,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         storeToRefs: (store: any) => store
     };
@@ -56,16 +52,9 @@ vi.mock('../../shared/constants', () => ({
 }));
 
 vi.mock('../../shared/utils', () => ({
+    getGroupName: (..._args: any[]) => mocks.getGroupName(),
 
-
-
-
-    getGroupName: (...args: any[]) => mocks.getGroupName(...args),
-
-
-
-
-    parseLocation: (...args: any[]) => mocks.parseLocation(...args)
+    parseLocation: (..._args: any[]) => mocks.parseLocation()
 }));
 
 vi.mock('lucide-vue-next', () => ({

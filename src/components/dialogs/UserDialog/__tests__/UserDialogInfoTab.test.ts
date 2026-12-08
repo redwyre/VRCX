@@ -31,13 +31,9 @@ vi.mock('../../../../plugins/router', () => {
 });
 
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -112,17 +108,14 @@ function mountComponent(overrides = {}) {
     });
 
     const appearanceSettingsStore = useAppearanceSettingsStore(pinia);
-    appearanceSettingsStore.$patch({
+    (appearanceSettingsStore as any).$patch({
         hideUserNotes: false,
         hideUserMemos: false
     });
 
     const advancedSettingsStore = useAdvancedSettingsStore(pinia);
 
-
-
-
-    advancedSettingsStore.$patch({
+    (advancedSettingsStore as any).$patch({
         bioLanguage: 'en',
         translationApi: '',
         translationApiType: 'google'
@@ -131,78 +124,78 @@ function mountComponent(overrides = {}) {
     advancedSettings.translateText = vi.fn().mockResolvedValue('');
 
     const userStore = useUserStore(pinia);
-    userStore.$patch({
-    userDialog: {
-        id: 'usr_target',
-        friend: {
-            state: 'online',
-            ref: {
-                location: 'wrld_test:123'
-            }
-        },
-        ref: {
+    (userStore as any).$patch({
+        userDialog: {
             id: 'usr_target',
-            location: 'wrld_test:123',
-            travelingToLocation: '',
-            profilePicOverride: '',
-            currentAvatarImageUrl: '',
-            currentAvatarTags: [],
-            bio: '',
-            bioLinks: [],
-            state: 'online',
-            $online_for: 1000,
-            last_login: '2025-01-01T00:00:00.000Z',
-            last_activity: '2025-01-01T00:00:00.000Z',
-            date_joined: '2020-01-01',
+            friend: {
+                state: 'online',
+                ref: {
+                    location: 'wrld_test:123'
+                }
+            },
+            ref: {
+                id: 'usr_target',
+                location: 'wrld_test:123',
+                travelingToLocation: '',
+                profilePicOverride: '',
+                currentAvatarImageUrl: '',
+                currentAvatarTags: [],
+                bio: '',
+                bioLinks: [],
+                state: 'online',
+                $online_for: 1000,
+                last_login: '2025-01-01T00:00:00.000Z',
+                last_activity: '2025-01-01T00:00:00.000Z',
+                date_joined: '2020-01-01',
+                allowAvatarCopying: true,
+                displayName: 'Target'
+            },
+            $location: {
+                tag: 'wrld_test:123',
+                shortName: 'Test',
+                userId: '',
+                user: null
+            },
+            instance: {
+                ref: {},
+                friendCount: 0
+            },
+            users: [
+                {
+                    id: 'usr_friend_1',
+                    displayName: 'Friend A',
+                    $userColour: '#ffffff',
+                    location: 'traveling',
+                    $travelingToTime: Date.now(),
+                    $location_at: Date.now()
+                }
+            ],
+            note: '',
+            memo: '',
+            isRepresentedGroupLoading: false,
+            representedGroup: null,
+            lastSeen: '2025-01-01T00:00:00.000Z',
+            joinCount: 0,
+            timeSpent: 0,
+            dateFriendedInfo: [],
+            unFriended: false,
+            dateFriended: '2025-01-01T00:00:00.000Z',
+            $homeLocationName: '',
+            ...(overrides as any).userDialog
+        },
+        currentUser: {
+            id: 'usr_me',
             allowAvatarCopying: true,
-            displayName: 'Target'
-        },
-        $location: {
-            tag: 'wrld_test:123',
-            shortName: 'Test',
-            userId: '',
-            user: null
-        },
-        instance: {
-            ref: {},
-            friendCount: 0
-        },
-        users: [
-            {
-                id: 'usr_friend_1',
-                displayName: 'Friend A',
-                $userColour: '#ffffff',
-                location: 'traveling',
-                $travelingToTime: Date.now(),
-                $location_at: Date.now()
-            }
-        ],
-        note: '',
-        memo: '',
-        isRepresentedGroupLoading: false,
-        representedGroup: null,
-        lastSeen: '2025-01-01T00:00:00.000Z',
-        joinCount: 0,
-        timeSpent: 0,
-        dateFriendedInfo: [],
-        unFriended: false,
-        dateFriended: '2025-01-01T00:00:00.000Z',
-        $homeLocationName: '',
-        ...(overrides as any).userDialog
-    },
-    currentUser: {
-        id: 'usr_me',
-        allowAvatarCopying: true,
-        isBoopingEnabled: true,
-        hasSharedConnectionsOptOut: false,
-        hasDiscordFriendsOptOut: false,
-        homeLocation: '',
-        ...(overrides as any).currentUser
-    }
-});
+            isBoopingEnabled: true,
+            hasSharedConnectionsOptOut: false,
+            hasDiscordFriendsOptOut: false,
+            homeLocation: '',
+            ...(overrides as any).currentUser
+        }
+    });
 
     const locationStore = useLocationStore(pinia);
-    locationStore.$patch({
+    (locationStore as any).$patch({
         lastLocation: {
             location: 'wrld_test:123'
         }
@@ -231,11 +224,7 @@ describe('UserDialogInfoTab.vue', () => {
 
     describe('unit behavior', () => {
         test('onTabActivated fetches VRChat credits only once after first success', async () => {
-
-
-
-
-            const creditsSpy = vi.spyOn(miscRequest, 'getVRChatCredits').mockResolvedValue({ json: { balance: 42 } });
+            const creditsSpy = vi.spyOn(miscRequest as any, 'getVRChatCredits').mockResolvedValue({ json: { balance: 42 } });
             const wrapper = mountComponent();
 
             wrapper.vm.onTabActivated();

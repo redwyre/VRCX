@@ -3,16 +3,15 @@
  * Entries matching isRetainedFn are kept; the rest are evicted oldest-first
  * (or by the provided sortFn).
  *
- * @param {Map} cache - The cache Map to evict from
- * @param {number} maxSize - Maximum allowed size
- * @param {(value: any, key: string) => boolean} isRetainedFn - Return true to keep the entry
- * @param {object} [opts] - Options
- * @param {(a: { key: string; value: any }, b: { key: string; value: any }) => number} [opts.sortFn] -
+ * @param cache - The cache Map to evict from
+ * @param maxSize - Maximum allowed size
+ * @param isRetainedFn - Return true to keep the entry
+ * @param [opts] - Options
+ * @param [opts.sortFn] -
  *   Custom sort for eviction order (entries sorted ascending; first entries evicted first).
  *   If not provided, entries are evicted in insertion order.
- * @param {string} [opts.logLabel] - Label for console.log output
- * @returns {{ deletedCount: number }}
- */
+ * @param [opts.logLabel] - Label for console.log output
+ * @returns  */
 
 export function evictMapCache<K, V>(
     cache: Map<K, V>,
@@ -22,7 +21,7 @@ export function evictMapCache<K, V>(
         sortFn?: (a: { key: K; value: V }, b: { key: K; value: V }) => number;
         logLabel?: string;
     } = {}
-) {
+): { deletedCount: number } {
     if (cache.size <= maxSize) {
         return { deletedCount: 0 };
     }

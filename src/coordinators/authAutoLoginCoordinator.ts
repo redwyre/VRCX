@@ -8,8 +8,8 @@ import { useAuthStore } from '../stores/auth';
 /**
  * Runs the full auto-login orchestration flow.
  *
- * @param {object} [options] Test seams.
- * @param {function} [options.isOnline] Online-check provider.
+ * @param [options] Test seams.
+ * @param [options.isOnline] Online-check provider.
  */
 export async function runHandleAutoLoginFlow({
     isOnline = () => navigator.onLine

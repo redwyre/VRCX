@@ -26,13 +26,9 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref: vRef } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -283,9 +279,6 @@ describe('useGroupModerationData', () => {
 
             const { getAllGroupLogs } = useGroupModerationData(deps);
 
-
-
-
             await getAllGroupLogs('grp_test', ['group.member.ban', 'group.member.kick']);
 
             expect(deps.groupRequest.getGroupLogs).toHaveBeenCalledWith(
@@ -391,8 +384,8 @@ describe('useGroupModerationData', () => {
             });
             deps.applyGroupMember.mockReturnValue({ userId: 'usr_1' });
             (queryRequest.fetch as any).mockResolvedValue({
-    json: { id: 'usr_1', displayName: 'Alice' }
-});
+                json: { id: 'usr_1', displayName: 'Alice' }
+            });
 
             const { addGroupMemberToSelection } = useGroupModerationData(deps);
             await addGroupMemberToSelection('usr_1');
@@ -414,13 +407,7 @@ describe('useGroupModerationData', () => {
         test('clears all table data and search state', () => {
             const deps = createDeps();
 
-
-
-
             deps.tables.members.data = [{ userId: 'usr_1' }];
-
-
-
 
             deps.tables.bans.data = [{ userId: 'usr_2' }];
 
@@ -445,9 +432,6 @@ describe('useGroupModerationData', () => {
 
         test('groupMembersSearch clears table when search is too short', () => {
             const deps = createDeps();
-
-
-
 
             deps.tables.members.data = [{ userId: 'usr_1' }];
 
@@ -490,7 +474,7 @@ describe('useGroupModerationData', () => {
         test('ignores stale responses after the query changed', async () => {
             vi.useFakeTimers();
             const deps = createDeps();
-            let resolveFirst;
+            let resolveFirst: (value: unknown) => void;
             deps.groupRequest.getGroupMembersSearch
                 .mockImplementationOnce(
                     () =>
@@ -513,10 +497,6 @@ describe('useGroupModerationData', () => {
             await vi.advanceTimersByTimeAsync(200); // second request for "johnny" resolves
 
             expect(deps.tables.members.data).toEqual([{ userId: 'usr_new', $selected: false }]);
-
-
-
-
 
             resolveFirst({
                 json: { results: [{ userId: 'usr_stale' }] },

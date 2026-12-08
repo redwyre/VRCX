@@ -76,10 +76,10 @@ export function handleImageUploadInput(event: any, options = {}) {
 }
 
 /**
- * @param {string} base64Data - Base64 encoded image
- * @returns {Promise<string>} Resized base64 encoded image
+ * @param base64Data - Base64 encoded image
+ * @returns Resized base64 encoded image
  */
-export async function resizeImageToFitLimits(base64Data: string) {
+export async function resizeImageToFitLimits(base64Data: string): Promise<string> {
     // frontend limit check = 20MB
 return (AppApi as any).ResizeImageToFitLimits(base64Data);
 }
@@ -87,12 +87,12 @@ return (AppApi as any).ResizeImageToFitLimits(base64Data);
 /**
  * Upload image through AWS
  *
- * @param {'avatar' | 'world'} type
- * @param {object} opts
- * @param {string} opts.entityId - Avatar or world id
- * @param {string} opts.imageUrl - Current imageUrl on the entity
- * @param {string} opts.base64File - Base64 encoded image data
- * @param {Blob} opts.blob - The original blob (used for file size)
+ * @param type
+ * @param opts
+ * @param opts.entityId - Avatar or world id
+ * @param opts.imageUrl - Current imageUrl on the entity
+ * @param opts.base64File - Base64 encoded image data
+ * @param opts.blob - The original blob (used for file size)
  */
 export async function uploadImageLegacy(type: 'avatar' | 'world', { entityId, imageUrl, base64File, blob }: {
     entityId: string;

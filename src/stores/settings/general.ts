@@ -138,7 +138,7 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
         (VRCXStorage as any).Set('VRCX_DisableVrOverlayGpuAcceleration', disableVrOverlayGpuAcceleration.value.toString());
     }
     /**
-     * @param {string[]} value
+     * @param value
      */
     function setLocalFavoriteFriendsGroups(value: string[]) {
 
@@ -188,14 +188,14 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
         configRepository.setBool('VRCX_autoStateChangeEnabled', autoStateChangeEnabled.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setAutoStateChangeAloneStatus(value: string) {
         autoStateChangeAloneStatus.value = value;
         configRepository.setString('VRCX_autoStateChangeAloneStatus', autoStateChangeAloneStatus.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setAutoStateChangeCompanyStatus(value: string) {
         autoStateChangeCompanyStatus.value = value;
@@ -217,7 +217,7 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
         configRepository.setBool('VRCX_autoStateChangeAloneDescEnabled', autoStateChangeAloneDescEnabled.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setAutoStateChangeAloneDesc(value: string) {
         autoStateChangeAloneDesc.value = value;
@@ -228,14 +228,14 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
         configRepository.setBool('VRCX_autoStateChangeCompanyDescEnabled', autoStateChangeCompanyDescEnabled.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setAutoStateChangeCompanyDesc(value: string) {
         autoStateChangeCompanyDesc.value = value;
         configRepository.setString('VRCX_autoStateChangeCompanyDesc', autoStateChangeCompanyDesc.value);
     }
     /**
-     * @param {Array} value
+     * @param value
      */
     function setAutoStateChangeGroups(value: Array<any>) {
 
@@ -247,7 +247,7 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setAutoAcceptInviteRequests(value: string) {
         autoAcceptInviteRequests.value = value;
@@ -255,7 +255,7 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
     }
 
     /**
-     * @param {string[]} value
+     * @param value
      */
     function setAutoAcceptInviteGroups(value: string[]) {
 
@@ -267,7 +267,7 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
     }
 
     /**
-     * @param {string[]} value
+     * @param value
      */
     function setAutoAcceptInviteStatuses(value: string[]) {
 
@@ -322,7 +322,7 @@ export const useGeneralSettingsStore = defineStore('GeneralSettings', () => {
     }
 
     /**
-     * @param {any} value
+     * @param value
      */
     function setRecentActionCooldownMinutes(value: any) {
         const parsed = parseInt(String(value), 10);

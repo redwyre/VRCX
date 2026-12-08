@@ -13,10 +13,6 @@ const mocks = vi.hoisted(() => ({
     maxTableSize: 100
 }));
 
-
-
-
-
 mocks.feedTable = mocks.makeRef({
     loading: false,
     vip: false,
@@ -26,13 +22,7 @@ mocks.feedTable = mocks.makeRef({
     dateTo: ''
 });
 
-
-
-
 mocks.feedTableData = mocks.makeRef([]);
-
-
-
 
 mocks.pagination = mocks.makeRef({
     pageIndex: 2,
@@ -170,7 +160,7 @@ vi.mock('lucide-vue-next', () => ({
 import Feed from '../Feed.vue';
 
 function clickButtonByText(wrapper: VueWrapper<any, any>, text: string) {
-    const button = wrapper.findAll('button').find((node: { text: () => string | any[]; }) => node.text().includes(text));
+    const button = wrapper.findAll('button').find((node: { text: () => string | any[] }) => node.text().includes(text));
     if (!button) {
         throw new Error(`Cannot find button with text: ${text}`);
     }
@@ -179,10 +169,6 @@ function clickButtonByText(wrapper: VueWrapper<any, any>, text: string) {
 
 describe('Feed.vue', () => {
     beforeEach(() => {
-
-
-
-
         mocks.feedTable.value = {
             loading: false,
             vip: false,
@@ -192,14 +178,8 @@ describe('Feed.vue', () => {
             dateTo: ''
         };
 
-
-
-
         mocks.feedTableData.value = [];
         mocks.feedTableLookup.mockReset();
-
-
-
 
         mocks.pagination.value = { pageIndex: 2, pageSize: 10 };
         mocks.filteredRows = [{ id: 'r1' }];
@@ -212,53 +192,25 @@ describe('Feed.vue', () => {
         await wrapper.get('[data-testid="set-date-range"]').trigger('click');
         await clickButtonByText(wrapper, 'common.actions.confirm');
 
-
-
-
-
         expect(mocks.feedTable.value.dateFrom).toContain('T');
-
-
-
 
         expect(mocks.feedTable.value.dateTo).toContain('T');
 
-
-
-
         expect(new Date(mocks.feedTable.value.dateFrom).getTime()).toBeLessThan(
-
-
-
-
             new Date(mocks.feedTable.value.dateTo).getTime()
         );
         expect(mocks.feedTableLookup).toHaveBeenCalledTimes(1);
     });
 
     test('clears date filter and triggers lookup', async () => {
-
-
-
-
         mocks.feedTable.value.dateFrom = '2026-03-01T00:00:00.000Z';
-
-
-
 
         mocks.feedTable.value.dateTo = '2026-03-02T23:59:59.999Z';
         const wrapper = mount(Feed);
 
         await clickButtonByText(wrapper, 'common.actions.clear');
 
-
-
-
-
         expect(mocks.feedTable.value.dateFrom).toBe('');
-
-
-
 
         expect(mocks.feedTable.value.dateTo).toBe('');
         expect(mocks.feedTableLookup).toHaveBeenCalledTimes(1);
@@ -269,15 +221,9 @@ describe('Feed.vue', () => {
 
         await wrapper.get('[data-testid="select-gps"]').trigger('click');
 
-
-
-
         expect(mocks.feedTable.value.filter).toEqual(['GPS']);
 
         await wrapper.get('[data-testid="select-all"]').trigger('click');
-
-
-
 
         expect(mocks.feedTable.value.filter).toEqual([]);
         expect(mocks.feedTableLookup).toHaveBeenCalledTimes(2);
@@ -288,10 +234,6 @@ describe('Feed.vue', () => {
 
         await wrapper.get('[data-testid="set-page-size"]').trigger('click');
 
-
-
-
-
         expect(mocks.pagination.value).toEqual({
             pageIndex: 0,
             pageSize: 50
@@ -299,11 +241,7 @@ describe('Feed.vue', () => {
     });
 
     test('caps total items when table length is slightly above max table size', () => {
-
-
-
-
-        mocks.filteredRows = Array.from({ length: 120 }, (_, i) => ({ id: i }));
+        mocks.filteredRows = Array.from({ length: 120 }, (_, i) => ({ id: `${i}` }));
         mocks.maxTableSize = 100;
         const wrapper = mount(Feed);
 

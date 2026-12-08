@@ -19,12 +19,8 @@ vi.mock('../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -68,20 +64,16 @@ vi.mock('../../services/watchState', () => ({
     watchState: { isLoggedIn: false }
 }));
 vi.mock('vue-i18n', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const i18n = (actual as any).createI18n({
-    locale: 'en',
-    fallbackLocale: 'en',
-    legacy: false,
-    missingWarn: false,
-    fallbackWarn: false,
-    messages: { en }
-});
+        locale: 'en',
+        fallbackLocale: 'en',
+        legacy: false,
+        missingWarn: false,
+        fallbackWarn: false,
+        messages: { en }
+    });
     return {
-
-
-
-
         ...actual,
         useI18n: () => i18n.global
     };
@@ -90,7 +82,7 @@ vi.mock('vue-i18n', async (importOriginal) => {
 const mockGetInstanceShortName = vi.fn();
 vi.mock('../../api', () => ({
     instanceRequest: {
-        getInstanceShortName: (...args: any[]) => mockGetInstanceShortName(...args),
+        getInstanceShortName: (instance: { worldId: string; instanceId: string; shortName?: string }) => mockGetInstanceShortName(instance),
         selfInvite: vi.fn().mockResolvedValue({})
     },
     miscRequest: {}
@@ -106,7 +98,60 @@ vi.mock('vue-sonner', () => ({
 import { useLaunchStore } from '../launch';
 
 describe('useLaunchStore', () => {
-    let store: Store<"Launch", Pick<{ isLaunchOptionsDialogVisible: Ref<boolean, boolean>; isOpeningInstance: Ref<boolean, boolean>; launchDialogData: Ref<{ visible: boolean; loading: boolean; tag: string; shortName: string; }, { visible: boolean; loading: boolean; tag: string; shortName: string; } | { visible: boolean; loading: boolean; tag: string; shortName: string; }>; showLaunchOptions: () => void; showLaunchDialog: (tag: string, shortName?: string) => Promise<void>; getLaunchUrl: (location: string, shortName: string) => Promise<string>; launchGame: (location: string, shortName: string, desktopMode: boolean) => Promise<void>; tryOpenInstanceInVrc: (location: string, shortName: string) => Promise<void>; }, "isLaunchOptionsDialogVisible" | "isOpeningInstance" | "launchDialogData">, Pick<{ isLaunchOptionsDialogVisible: Ref<boolean, boolean>; isOpeningInstance: Ref<boolean, boolean>; launchDialogData: Ref<{ visible: boolean; loading: boolean; tag: string; shortName: string; }, { visible: boolean; loading: boolean; tag: string; shortName: string; } | { visible: boolean; loading: boolean; tag: string; shortName: string; }>; showLaunchOptions: () => void; showLaunchDialog: (tag: string, shortName?: string) => Promise<void>; getLaunchUrl: (location: string, shortName: string) => Promise<string>; launchGame: (location: string, shortName: string, desktopMode: boolean) => Promise<void>; tryOpenInstanceInVrc: (location: string, shortName: string) => Promise<void>; }, never>, Pick<{ isLaunchOptionsDialogVisible: Ref<boolean, boolean>; isOpeningInstance: Ref<boolean, boolean>; launchDialogData: Ref<{ visible: boolean; loading: boolean; tag: string; shortName: string; }, { visible: boolean; loading: boolean; tag: string; shortName: string; } | { visible: boolean; loading: boolean; tag: string; shortName: string; }>; showLaunchOptions: () => void; showLaunchDialog: (tag: string, shortName?: string) => Promise<void>; getLaunchUrl: (location: string, shortName: string) => Promise<string>; launchGame: (location: string, shortName: string, desktopMode: boolean) => Promise<void>; tryOpenInstanceInVrc: (location: string, shortName: string) => Promise<void>; }, "showLaunchDialog" | "showLaunchOptions" | "getLaunchUrl" | "launchGame" | "tryOpenInstanceInVrc">>;
+    let store: Store<
+        'Launch',
+        Pick<
+            {
+                isLaunchOptionsDialogVisible: Ref<boolean, boolean>;
+                isOpeningInstance: Ref<boolean, boolean>;
+                launchDialogData: Ref<
+                    { visible: boolean; loading: boolean; tag: string; shortName: string },
+                    | { visible: boolean; loading: boolean; tag: string; shortName: string }
+                    | { visible: boolean; loading: boolean; tag: string; shortName: string }
+                >;
+                showLaunchOptions: () => void;
+                showLaunchDialog: (tag: string, shortName?: string) => Promise<void>;
+                getLaunchUrl: (location: string, shortName: string) => Promise<string>;
+                launchGame: (location: string, shortName: string, desktopMode: boolean) => Promise<void>;
+                tryOpenInstanceInVrc: (location: string, shortName: string) => Promise<void>;
+            },
+            'isLaunchOptionsDialogVisible' | 'isOpeningInstance' | 'launchDialogData'
+        >,
+        Pick<
+            {
+                isLaunchOptionsDialogVisible: Ref<boolean, boolean>;
+                isOpeningInstance: Ref<boolean, boolean>;
+                launchDialogData: Ref<
+                    { visible: boolean; loading: boolean; tag: string; shortName: string },
+                    | { visible: boolean; loading: boolean; tag: string; shortName: string }
+                    | { visible: boolean; loading: boolean; tag: string; shortName: string }
+                >;
+                showLaunchOptions: () => void;
+                showLaunchDialog: (tag: string, shortName?: string) => Promise<void>;
+                getLaunchUrl: (location: string, shortName: string) => Promise<string>;
+                launchGame: (location: string, shortName: string, desktopMode: boolean) => Promise<void>;
+                tryOpenInstanceInVrc: (location: string, shortName: string) => Promise<void>;
+            },
+            never
+        >,
+        Pick<
+            {
+                isLaunchOptionsDialogVisible: Ref<boolean, boolean>;
+                isOpeningInstance: Ref<boolean, boolean>;
+                launchDialogData: Ref<
+                    { visible: boolean; loading: boolean; tag: string; shortName: string },
+                    | { visible: boolean; loading: boolean; tag: string; shortName: string }
+                    | { visible: boolean; loading: boolean; tag: string; shortName: string }
+                >;
+                showLaunchOptions: () => void;
+                showLaunchDialog: (tag: string, shortName?: string) => Promise<void>;
+                getLaunchUrl: (location: string, shortName: string) => Promise<string>;
+                launchGame: (location: string, shortName: string, desktopMode: boolean) => Promise<void>;
+                tryOpenInstanceInVrc: (location: string, shortName: string) => Promise<void>;
+            },
+            'showLaunchDialog' | 'showLaunchOptions' | 'getLaunchUrl' | 'launchGame' | 'tryOpenInstanceInVrc'
+        >
+    >;
 
     beforeEach(() => {
         setActivePinia(createPinia());

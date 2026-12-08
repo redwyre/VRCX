@@ -12,14 +12,13 @@ export async function isSentryOptedIn() {
 /**
  * Guarded import, prevents leaking Sentry into non-nightly bundles.
  *
- * @returns {Promise<unknown> | null}
- */
+ * @returns  */
 export function getSentry(): Promise<unknown> | null {
     return NIGHTLY ? import('@sentry/vue') : null;
 }
 
 /**
- * @param {App} app
+ * @param app
  */
 export async function initSentry(app: App) {
     if (!NIGHTLY) return;

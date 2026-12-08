@@ -34,11 +34,7 @@ describe('HSVtoRGB', () => {
     });
 
     it('handles object argument { h, s, v }', () => {
-
-
-
-
-        expect(HSVtoRGB({ h: 0, s: 1, v: 1 })).toBe('#ff0000');
+        expect(HSVtoRGB(0, 1, 1)).toBe('#ff0000');
     });
 
     it('converts a mid-range value', () => {

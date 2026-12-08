@@ -21,12 +21,8 @@ vi.mock('../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -247,9 +243,6 @@ describe('OtpDialogModal.vue', () => {
             const spy = vi.spyOn(store, 'handleOtpCancel');
 
             const cancelBtn = wrapper.findAll('button').find((b) => b.text() === 'Cancel');
-
-
-
 
             await cancelBtn.trigger('click');
 

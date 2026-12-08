@@ -5,12 +5,11 @@ import { AppDebug } from '../../services/appConfig';
 import { getAvailablePlatforms } from './platformUtils';
 
 /**
- * @param {string} url
- * @param {number} resolution
+ * @param url
+ * @param resolution
  * @param endpointDomain
- * @returns {string}
- */
-function convertFileUrlToImageUrl(url: string, resolution: number = 128, endpointDomain = AppDebug.endpointDomain) {
+ * @returns  */
+function convertFileUrlToImageUrl(url: string, resolution: number = 128, endpointDomain = AppDebug.endpointDomain): string {
     if (!url || typeof url !== 'string') {
         return '';
     }

@@ -15,12 +15,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         storeToRefs: (store: any) => store
     };
@@ -33,11 +29,11 @@ vi.mock('../../../../stores', () => ({
 }));
 
 vi.mock('../../../../coordinators/userCoordinator', () => ({
-    showUserDialog: (...args: any[]) => mocks.showUserDialog(...args)
+    showUserDialog: (userId: string) => mocks.showUserDialog(userId)
 }));
 
 vi.mock('../../../../coordinators/friendRelationshipCoordinator', () => ({
-    confirmDeleteFriend: (...args: any[]) => mocks.confirmDeleteFriend(...args)
+    confirmDeleteFriend: (id: string) => mocks.confirmDeleteFriend(id)
 }));
 
 vi.mock('../../../../shared/utils', () => ({

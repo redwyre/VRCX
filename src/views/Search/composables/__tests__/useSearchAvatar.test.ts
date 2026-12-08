@@ -19,7 +19,7 @@ vi.mock('../../../../stores', () => ({
 }));
 
 vi.mock('../../../../coordinators/avatarCoordinator', () => ({
-    lookupAvatars: (...args: any[]) => mocks.lookupAvatars(...args)
+    lookupAvatars: (type: string, search: string | number | boolean) => mocks.lookupAvatars(type, search)
 }));
 
 import { useSearchAvatar } from '../useSearchAvatar';

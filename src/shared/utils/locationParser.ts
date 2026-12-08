@@ -1,10 +1,9 @@
 /**
- * @param {string} location
- * @param {string} worldName
- * @param {string | null} groupName
- * @returns {string}
- */
-function displayLocation(location: string, worldName: string, groupName: string | null = '') {
+ * @param location
+ * @param worldName
+ * @param groupName
+ * @returns  */
+function displayLocation(location: string, worldName: string, groupName: string | null = ''): string {
     let text = worldName;
     const L = parseLocation(location);
     if (L.isOffline) {
@@ -24,7 +23,7 @@ function displayLocation(location: string, worldName: string, groupName: string 
 }
 
 /**
- * @param {string} tag
+ * @param tag
  * @returns
  */
 function parseLocation(tag: string) {
@@ -138,10 +137,10 @@ function parseLocation(tag: string) {
 }
 
 /**
- * @param {object} L - A parsed location object from parseLocation()
- * @returns {string} Region code (e.g. 'us', 'eu', 'jp') or empty string
+ * @param L - A parsed location object from parseLocation()
+ * @returns Region code (e.g. 'us', 'eu', 'jp') or empty string
  */
-function resolveRegion(L: object) {
+function resolveRegion(L: any): string {
     if ((L as any).isOffline || (L as any).isPrivate || (L as any).isTraveling) {
         return '';
     }
@@ -155,13 +154,13 @@ function resolveRegion(L: object) {
 }
 
 /**
- * @param {string} accessTypeName - Raw access type name from parseLocation
- * @param {function} t - Translation function (e.g. i18n.global.t)
- * @param {object} keyMap - Mapping of access type names to locale keys
- * @returns {string} Translated access type label
+ * @param accessTypeName - Raw access type name from parseLocation
+ * @param t - Translation function (e.g. i18n.global.t)
+ * @param keyMap - Mapping of access type names to locale keys
+ * @returns Translated access type label
  */
 
-function translateAccessType(accessTypeName: string, t: Function, keyMap: object) {
+function translateAccessType(accessTypeName: string, t: Function, keyMap: any): string {
     const key = (keyMap as any)[accessTypeName];
     if (!key) {
         return accessTypeName;

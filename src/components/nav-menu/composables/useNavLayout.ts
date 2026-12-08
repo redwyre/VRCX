@@ -117,7 +117,7 @@ export function useNavLayout({ t, locale, router, dashboardStore, dashboards, di
         return sanitizeLayoutLocal(base, getDefaultHiddenKeys(base));
     });
 
-    const triggerNavAction = (entry: object | null | undefined) => {
+    const triggerNavAction = (entry: any | null | undefined) => {
         const action = triggerNavEntryAction(entry, {
             router,
             directAccessPaste

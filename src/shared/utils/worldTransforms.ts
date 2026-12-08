@@ -3,11 +3,10 @@ import type { VrcxWorld } from '@/types/vrcx';
 /**
  * Create a default world ref object.
  *
- * @param {Partial<VrcxWorld>} json - API response to merge
- * @returns {VrcxWorld}
- */
+ * @param json - API response to merge
+ * @returns  */
 
-export function createDefaultWorldRef(json: Partial<VrcxWorld>) {
+export function createDefaultWorldRef(json: Partial<VrcxWorld>): VrcxWorld {
     return {
         id: '',
         name: '',

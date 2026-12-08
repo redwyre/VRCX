@@ -78,7 +78,7 @@ export const useWristOverlaySettingsStore = defineStore('WristOverlaySettings', 
         configRepository.setBool('VRCX_overlaybutton', overlaybutton.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     function setOverlayHand(value: string) {
         overlayHand.value = value;

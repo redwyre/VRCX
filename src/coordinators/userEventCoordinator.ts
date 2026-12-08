@@ -14,16 +14,15 @@ import { useWorldStore } from '../stores/world';
 /**
  * Handles user diff events and applies cross-store side effects.
  *
- * @param {object} ref Updated user reference.
- * @param {object} props Changed props with [new, old] tuples.
- * @param {object} [options] Test seams.
- * @param {function} [options.now] Timestamp provider.
- * @param {function} [options.nowIso] ISO timestamp provider.
- * @returns {Promise<void>}
- */
+ * @param ref Updated user reference.
+ * @param props Changed props with [new, old] tuples.
+ * @param [options] Test seams.
+ * @param [options.now] Timestamp provider.
+ * @param [options.nowIso] ISO timestamp provider.
+ * @returns  */
 export async function runHandleUserUpdateFlow(
-    ref: object,
-    props: object,
+    ref: any,
+    props: any,
     {
         now = Date.now,
         nowIso = () => new Date().toJSON()
@@ -32,7 +31,7 @@ export async function runHandleUserUpdateFlow(
 
         nowIso?: () => string;
     } = {}
-) {
+): Promise<void> {
     const friendStore = useFriendStore();
     const userStore = useUserStore();
     const worldStore = useWorldStore();

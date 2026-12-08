@@ -8,27 +8,29 @@ import { hasGroupPermission, removeFromArray } from '../../../shared/utils';
 /**
  * Composable for managing group gallery loading and display state.
  *
- * @param {Ref} groupDialog - Reactive ref to the group dialog state
- * @param {{ t?: Function; modalStore?: any; currentUser?: Ref }} [deps]
- * @returns {{
- *     isGroupGalleryLoading: Ref<boolean>;
- *     groupDialogGalleryCurrentName: Ref<string>;
- *     groupGalleryTabs: ComputedRef<Array>;
- *     groupGalleryStatus: (gallery: Object) => Object;
- *     getGroupGalleries: () => Promise<void>;
- *     getGroupGallery: (groupId: string, galleryId: string) => Promise<void>;
- *     canManageGroupGalleries: () => boolean;
- *     canManageGallery: (gallery: Object) => boolean;
- *     canSubmitToGallery: (gallery: Object) => boolean;
- *     canDeleteImage: (gallery: Object, image: Object) => boolean;
- *     createGallery: (fields: Object) => Promise<boolean>;
- *     deleteGallery: (gallery: Object) => Promise<void>;
- *     updateGallery: (galleryId: string, fields: Object) => Promise<boolean>;
- *     addGalleryImage: (galleryId: string, fileId: string) => Promise<void>;
- *     deleteGalleryImage: (image: Object) => Promise<void>;
- * }}
+ * @param groupDialog - Reactive ref to the group dialog state
+ * @param [deps]
  */
-export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalStore?: any; currentUser?: Ref } = {}) {
+export function useGroupGalleries(
+    groupDialog: Ref,
+    deps: { t?: Function; modalStore?: any; currentUser?: Ref } = {}
+): {
+    isGroupGalleryLoading: Ref<boolean>;
+    groupDialogGalleryCurrentName: Ref<string>;
+    groupGalleryTabs: ComputedRef<any[]>;
+    groupGalleryStatus: (gallery: any) => Object;
+    getGroupGalleries: () => Promise<void>;
+    getGroupGallery: (groupId: string, galleryId: string) => Promise<void>;
+    canManageGroupGalleries: () => boolean;
+    canManageGallery: (gallery: any) => boolean;
+    canSubmitToGallery: (gallery: any) => boolean;
+    canDeleteImage: (gallery: any, image: any) => boolean;
+    createGallery: (fields: any) => Promise<boolean>;
+    deleteGallery: (gallery: any) => Promise<void>;
+    updateGallery: (galleryId: string, fields: any) => Promise<boolean>;
+    addGalleryImage: (galleryId: string, fileId: string) => Promise<void>;
+    deleteGalleryImage: (image: any) => Promise<void>;
+} {
     const { t, modalStore, currentUser } = deps;
     const groupDialogGalleryCurrentName = ref('0');
     const isGroupGalleryLoading = ref(false);
@@ -41,9 +43,9 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     );
 
     /**
-     * @param {object} gallery
+     * @param gallery
      */
-    function groupGalleryStatus(gallery: object) {
+    function groupGalleryStatus(gallery: any) {
         const style: { blue?: boolean; green?: boolean; red?: boolean } = {};
         if (!(gallery as any).membersOnly) {
             style.blue = true;
@@ -78,8 +80,8 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {string} groupId
-     * @param {string} galleryId
+     * @param groupId
+     * @param galleryId
      */
     async function getGroupGallery(groupId: string, galleryId: string) {
         try {
@@ -113,7 +115,7 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {string[] | null | undefined} roleIds
+     * @param roleIds
      */
     function hasAnyGroupRole(roleIds: string[] | null | undefined) {
         const myRoleIds = groupDialog.value?.ref?.myMember?.roleIds || [];
@@ -125,32 +127,36 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {object} gallery
+     * @param gallery
      */
-    function canManageGallery(gallery: object) {
+    function canManageGallery(gallery: any) {
         return canManageGroupGalleries() || hasAnyGroupRole((gallery as any)?.roleIdsToManage);
     }
 
     /**
-     * @param {object} gallery
+     * @param gallery
      */
-    function canSubmitToGallery(gallery: object) {
+    function canSubmitToGallery(gallery: any) {
         return canManageGallery(gallery) || hasAnyGroupRole((gallery as any)?.roleIdsToSubmit);
     }
 
     /**
-     * @param {object} gallery
-     * @param {object} image
+     * @param gallery
+     * @param image
      */
-    function canDeleteImage(gallery: object, image: object) {
+    function canDeleteImage(gallery: any, image: any) {
         return canManageGallery(gallery) || (image as any)?.submittedByUserId === currentUser?.value?.id;
     }
 
     /**
-     * @param {{ name: string; description: string; membersOnly: boolean }} fields
-     * @returns {Promise<boolean>}
+     * @param fields
+     * @returns
      */
-    async function createGallery(fields: { name: string; description: string; membersOnly: boolean }) {
+    async function createGallery(fields: {
+        name: string;
+        description: string;
+        membersOnly: boolean;
+    }): Promise<boolean> {
         const args = await groupRequest.createGroupGallery({
             groupId: groupDialog.value.id,
             ...fields
@@ -171,9 +177,9 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {object} gallery
+     * @param gallery
      */
-    async function deleteGallery(gallery: object) {
+    async function deleteGallery(gallery: any) {
         const { ok } = await modalStore.confirm({
             description: t('confirm.delete_gallery', { name: (gallery as any).name }),
 
@@ -198,14 +204,14 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {string} galleryId
-     * @param {{ name: string; description: string; membersOnly: boolean }} fields
-     * @returns {Promise<boolean>}
+     * @param galleryId
+     * @param fields
+     * @returns
      */
     async function updateGallery(
         galleryId: string,
         fields: { name: string; description: string; membersOnly: boolean }
-    ) {
+    ): Promise<boolean> {
         const args = await groupRequest.editGroupGallery({
             groupId: groupDialog.value.id,
             galleryId,
@@ -224,8 +230,8 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {string} galleryId
-     * @param {string} fileId
+     * @param galleryId
+     * @param fileId
      */
     async function addGalleryImage(galleryId: string, fileId: string) {
         const args = await groupRequest.addGroupGalleryImage({
@@ -249,9 +255,9 @@ export function useGroupGalleries(groupDialog: Ref, deps: { t?: Function; modalS
     }
 
     /**
-     * @param {object} image
+     * @param image
      */
-    async function deleteGalleryImage(image: object) {
+    async function deleteGalleryImage(image: any) {
         const { ok } = await modalStore.confirm({
             description: t('confirm.delete_gallery_image'),
 

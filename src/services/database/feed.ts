@@ -91,7 +91,7 @@ const feed = {
      * Purges avatar feed data from the database.
      * !!!!
      *
-     * @param {string | null} cutoffDate - ISO date string. Deletes records older than this date. If null, deletes all
+     * @param cutoffDate - ISO date string. Deletes records older than this date. If null, deletes all
      *   records.
      */
     async purgeAvatarFeedData(cutoffDate: string | null) {
@@ -642,11 +642,11 @@ const feed = {
     },
 
     /**
-     * @param {number} days - Number of days to look back
-     * @param {number} limit - Max number of worlds to return
-     * @returns {Promise<Array>} Ranked list of hot worlds
+     * @param days - Number of days to look back
+     * @param limit - Max number of worlds to return
+     * @returns Ranked list of hot worlds
      */
-    async getHotWorlds(days: number = 30, limit: number = 30) {
+    async getHotWorlds(days: number = 30, limit: number = 30): Promise<any[]> {
         const halfDays = Math.floor(days / 2);
         const results: any = [];
         await sqliteService.execute(
@@ -747,11 +747,11 @@ const feed = {
     },
 
     /**
-     * @param {string} worldId - The world ID (e.g. wrld_xxx)
-     * @param {number} days - Number of days to look back
-     * @returns {Promise<Array>} List of friends who visited
+     * @param worldId - The world ID (e.g. wrld_xxx)
+     * @param days - Number of days to look back
+     * @returns List of friends who visited
      */
-    async getHotWorldFriendDetail(worldId: string, days: number = 30) {
+    async getHotWorldFriendDetail(worldId: string, days: number = 30): Promise<any[]> {
         const results: { userId: any; displayName: any; visitCount: any; lastVisit: any; }[] = [];
         await sqliteService.execute(
             (dbRow: any) => {

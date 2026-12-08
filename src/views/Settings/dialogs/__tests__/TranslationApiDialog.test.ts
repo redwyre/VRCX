@@ -61,7 +61,7 @@ vi.mock('../../../../stores', () => ({
 }));
 
 vi.mock('../../../../shared/utils', () => ({
-    openExternalLink: (...args: any[]) => mocks.openExternalLink(...args)
+    openExternalLink: (link: string) => mocks.openExternalLink(link)
 }));
 
 vi.mock('vue-sonner', () => ({

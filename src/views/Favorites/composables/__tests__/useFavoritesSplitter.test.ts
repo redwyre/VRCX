@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { defineComponent, h } from 'vue';
+import { ComputedRef, defineComponent, h, Ref } from 'vue';
 import { mount } from '@vue/test-utils';
 import { beforeEach } from 'vitest';
 
@@ -10,19 +10,23 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../../../services/config.js', () => ({
     default: {
-
-
-
-
-        getString: (...args: any[]) => mocks.getString(...args),
-        setString: (...args: any[]) => mocks.setString(...args)
+        getString: (key: string, defaultValue?: string) => mocks.getString(key, defaultValue),
+        setString: (key: string, value: string) => mocks.setString(key, value)
     }
 }));
 
 import { useFavoritesSplitter } from '../useFavoritesSplitter';
 
 function mountComposable() {
-    let api;
+    let api: {
+        splitterGroupRef: Ref<any, any>;
+        splitterPanelRef: Ref<any, any>;
+        defaultSize: ComputedRef<number>;
+        minSize: ComputedRef<number>;
+        maxSize: ComputedRef<number>;
+        handleLayout: (sizes: string | any[]) => void;
+        setDragging: (payload: any) => void;
+    };
     const Comp = defineComponent({
         setup() {
             api = useFavoritesSplitter({
@@ -46,26 +50,13 @@ describe('useFavoritesSplitter', () => {
     it('persists layout size while dragging', () => {
         const api = mountComposable();
 
-
-
-
         api.splitterGroupRef.value = {
             getBoundingClientRect: () => ({ width: 1200 })
         };
 
-
-
-
-
         api.setDragging(true);
 
-
-
-
         api.handleLayout([25, 75]);
-
-
-
 
         api.setDragging(false);
 
@@ -75,16 +66,9 @@ describe('useFavoritesSplitter', () => {
     it('ignores layout updates when not dragging', () => {
         const api = mountComposable();
 
-
-
-
         api.splitterGroupRef.value = {
             getBoundingClientRect: () => ({ width: 1200 })
         };
-
-
-
-
 
         api.handleLayout([20, 80]);
 

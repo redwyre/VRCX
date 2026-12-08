@@ -106,7 +106,7 @@ export function filterSortingByColumns(sorting: string | any[] | null, columns: 
  * @param order
  * @param columns
  */
-export function filterOrderByColumns(order: any[] | null, columns: { id: any; }[] | null) {
+export function filterOrderByColumns(order: any, columns: { id: any; }[] | null) {
     if (!Array.isArray(order)) {
         return [];
     }

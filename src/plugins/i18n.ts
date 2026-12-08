@@ -31,12 +31,11 @@ async function updateLocalizedStrings() {
 /**
  * Translate a single key using a specific locale without switching global UI language.
  *
- * @param {string} locale
- * @param {string} key
- * @param {NamedValue} [params]
- * @returns {Promise<string>}
- */
-async function tForLocale(locale: string, key: string, params: NamedValue = {}) {
+ * @param locale
+ * @param key
+ * @param [params]
+ * @returns  */
+async function tForLocale(locale: string, key: string, params: NamedValue = {}): Promise<string> {
     await loadLocalizedStrings(locale);
     return i18n.global.t(key, params, { locale });
 }

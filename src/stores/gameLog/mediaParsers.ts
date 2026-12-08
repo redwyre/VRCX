@@ -4,13 +4,13 @@ import type { Ref } from 'vue';
 /**
  * Creates the media parser functions for the GameLog store.
  *
- * @param {object} deps
- * @param {Ref} deps.nowPlaying
- * @param {Function} deps.setNowPlaying
- * @param {Function} deps.clearNowPlaying
- * @param {object} deps.userStore – needs `.cachedUsers`
- * @param {object} deps.advancedSettingsStore – needs `.youTubeApi`, `.lookupYouTubeVideo()`
- * @returns {object} The media parser functions
+ * @param deps
+ * @param deps.nowPlaying
+ * @param deps.setNowPlaying
+ * @param deps.clearNowPlaying
+ * @param deps.userStore – needs `.cachedUsers`
+ * @param deps.advancedSettingsStore – needs `.youTubeApi`, `.lookupYouTubeVideo()`
+ * @returns The media parser functions
  */
 export function createMediaParsers({
     nowPlaying,
@@ -22,11 +22,11 @@ export function createMediaParsers({
     nowPlaying: Ref;
     setNowPlaying: Function;
     clearNowPlaying: Function;
-    userStore: object;
-    advancedSettingsStore: object;
-}) {
+    userStore: any;
+    advancedSettingsStore: any;
+}): any {
     async function addGameLogVideo(gameLog: any, location: string, userId: string) {
-        let url;
+        let url: URL;
         const videoUrl = gameLog.videoUrl;
         let youtubeVideoId = '';
         let videoId = '';

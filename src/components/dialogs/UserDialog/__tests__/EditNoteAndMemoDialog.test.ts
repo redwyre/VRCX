@@ -4,7 +4,7 @@ import { ref } from 'vue';
 
 const mocks = vi.hoisted(() => ({
     saveUserMemo: vi.fn(),
-    saveNote: vi.fn(async () => ({
+    saveNote: vi.fn(async (_params: any) => ({
         json: { note: 'n1' },
         params: { targetUserId: 'usr_1', note: 'n1' }
     })),
@@ -33,11 +33,11 @@ vi.mock('../../../../api', () => ({
 
 
 
-    miscRequest: { saveNote: (...a: any[]) => mocks.saveNote(...a) },
-    userRequest: { getUser: (...a: any[]) => mocks.getUser(...a) }
+    miscRequest: { saveNote: (params: any) => mocks.saveNote(params) },
+    userRequest: { getUser: (params: { userId: string }) => mocks.getUser(params) }
 }));
 vi.mock('../../../../coordinators/memoCoordinator', () => ({
-    saveUserMemo: (...a: any[]) => mocks.saveUserMemo(...a)
+    saveUserMemo: (id: string, memo: string) => mocks.saveUserMemo(id, memo)
 }));
 vi.mock('../../../../shared/utils', () => ({ replaceBioSymbols: (s: any) => s }));
 vi.mock('@/components/ui/dialog', () => ({

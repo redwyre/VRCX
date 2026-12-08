@@ -28,9 +28,9 @@ window.utils = utils;
 window.dayjs = dayjs;
 
 /**
- * @param {string} tag
- * @param {string | unknown[]} target
- * @param {...any} rest
+ * @param tag
+ * @param target
+ * @param rest
  */
 export function logWebRequest(tag: string, target: string | unknown[], ...rest: any[]) {
     if (!AppDebug.debugWebRequests) return;
@@ -45,10 +45,9 @@ let _queryLogDepth = 0;
  * layer prints its own log instead).
  *
  * @template T
- * @param {() => Promise<T>} fn
- * @returns {Promise<T>}
- */
-export async function withQueryLog<T>(fn: () => Promise<T>) {
+ * @param fn
+ * @returns  */
+export async function withQueryLog<T>(fn: () => Promise<T>): Promise<T> {
     _queryLogDepth++;
     try {
         return await fn();
@@ -58,9 +57,9 @@ export async function withQueryLog<T>(fn: () => Promise<T>) {
 }
 
 /**
- * @returns {boolean} True when inside a withQueryLog callback
+ * @returns True when inside a withQueryLog callback
  */
-export function isApiLogSuppressed() {
+export function isApiLogSuppressed(): boolean {
     return _queryLogDepth > 0;
 }
 

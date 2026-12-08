@@ -8,7 +8,7 @@ const worldReq = {
     getWorld(params: { worldId: string }): Promise<{ json: Json<World>; ref: any; params: { worldId: string } }> {
         return request(`worlds/${params.worldId}`, {
             method: 'GET'
-        }).then((json: object) => {
+        }).then((json: any) => {
             return {
                 json,
                 params,
@@ -58,7 +58,7 @@ const worldReq = {
         return request(`worlds/${params.id}`, {
             method: 'PUT',
             params
-        }).then((json: object) => {
+        }).then((json: any) => {
             const args = {
                 json,
                 params,
@@ -78,7 +78,7 @@ const worldReq = {
         return request(`worlds/${params.worldId}/publish`, {
             method: 'PUT',
             params
-        }).then((json: object) => {
+        }).then((json: any) => {
             const args = {
                 json,
                 params,
@@ -98,7 +98,7 @@ const worldReq = {
         return request(`worlds/${params.worldId}/publish`, {
             method: 'DELETE',
             params
-        }).then((json: object) => {
+        }).then((json: any) => {
             const args = {
                 json,
                 params,

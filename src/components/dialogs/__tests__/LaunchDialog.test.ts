@@ -50,21 +50,13 @@ vi.mock('../../../composables/useInviteChecks', () => ({
 }));
 vi.mock('../../../api', () => ({
     instanceRequest: {
-
-
-
-
-        selfInvite: (...a: any[]) => mocks.selfInvite(...a),
+        selfInvite: (...a: any[]) => mocks.selfInvite(),
         getInstanceShortName: vi.fn()
     },
     queryRequest: { fetch: vi.fn() }
 }));
 vi.mock('../../../services/config', () => ({
-
-
-
-
-    default: { getBool: (...a: any[]) => mocks.getBool(...a), setBool: vi.fn() }
+    default: { getBool: (...a: any[]) => mocks.getBool(), setBool: vi.fn() }
 }));
 vi.mock('@/components/ui/dialog', () => ({
     Dialog: { template: '<div><slot /></div>' },

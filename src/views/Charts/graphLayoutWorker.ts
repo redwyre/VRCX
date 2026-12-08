@@ -15,12 +15,11 @@ import Graph from 'graphology';
 /**
  * Clamp a number between min and max.
  *
- * @param {number} value
- * @param {number} min
- * @param {number} max
- * @returns {number}
- */
-function clampNumber(value: number, min: number, max: number) {
+ * @param value
+ * @param min
+ * @param max
+ * @returns  */
+function clampNumber(value: number, min: number, max: number): number {
     const normalized = Number.isFinite(value) ? value : min;
     return Math.min(max, Math.max(min, normalized));
 }
@@ -28,20 +27,19 @@ function clampNumber(value: number, min: number, max: number) {
 /**
  * Linear interpolation.
  *
- * @param {number} a
- * @param {number} b
- * @param {number} t
- * @returns {number}
- */
-function lerp(a: number, b: number, t: number) {
+ * @param a
+ * @param b
+ * @param t
+ * @returns  */
+function lerp(a: number, b: number, t: number): number {
     return a + (b - a) * t;
 }
 
 /**
  * Add small random offsets to node positions.
  *
- * @param {Graph} graph
- * @param {number} magnitude
+ * @param graph
+ * @param magnitude
  */
 function jitterPositions(graph: Graph, magnitude: number) {
     graph.forEachNode((node, attrs) => {
@@ -56,7 +54,7 @@ function jitterPositions(graph: Graph, magnitude: number) {
 /**
  * Assign random initial positions to graph nodes.
  *
- * @param {Graph} graph
+ * @param graph
  */
 function initPositions(graph: Graph) {
     const n = graph.order;
@@ -79,9 +77,9 @@ const LAYOUT_ITERATIONS_MAX = 1500;
 /**
  * Run ForceAtlas2 + Noverlap layout on a serialized graph.
  *
- * @param {object} data - Message data from main thread
+ * @param data - Message data from main thread
  */
-function runLayout(data: object) {
+function runLayout(data: any) {
     const { nodes, edges, settings }: any = data;
 
     // Reconstruct graph in worker

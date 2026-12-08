@@ -5,8 +5,8 @@ import { escapeTag } from './base/string';
 import { i18n } from '../../plugins/i18n';
 
 /**
- * @param {string} fileName
- * @param {any} data
+ * @param fileName
+ * @param data
  */
 function downloadAndSaveJson(fileName: string, data: any) {
     if (!fileName || !data) {
@@ -28,8 +28,8 @@ function downloadAndSaveJson(fileName: string, data: any) {
 }
 
 /**
- * @param {string} text
- * @param {string} message
+ * @param text
+ * @param message
  */
 function copyToClipboard(text: string, message: string = 'Copied successfully!') {
     navigator.clipboard
@@ -44,7 +44,7 @@ function copyToClipboard(text: string, message: string = 'Copied successfully!')
 }
 
 /**
- * @param {string} link
+ * @param link
  */
 function openExternalLink(link: string) {
     const searchStore = useSearchStore();

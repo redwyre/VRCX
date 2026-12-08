@@ -186,14 +186,14 @@ export const useQuickSearchStore = defineStore('QuickSearch', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setQuery(value: string) {
         query.value = value;
     }
 
     /**
-     * @param {{ id: string; type: string }} item
+     * @param item
      */
     function selectResult(item: { id: string; type: string; }) {
         if (!item) return;

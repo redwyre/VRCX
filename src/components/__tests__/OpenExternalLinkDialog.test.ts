@@ -9,10 +9,6 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/stores', async () => {
-
-
-
-
     const { useExternalLinkStore } = await import('@/stores/externalLink');
     return { useExternalLinkStore };
 });
@@ -65,10 +61,6 @@ describe('OpenExternalLinkDialog.vue', () => {
     test('Escape dismisses without copying or opening', async () => {
         const store = await showDialog();
 
-
-
-
-
         findButton('Open').dispatchEvent(
             new KeyboardEvent('keydown', {
                 key: 'Escape',
@@ -86,10 +78,6 @@ describe('OpenExternalLinkDialog.vue', () => {
     test('Copy copies the link and closes the dialog', async () => {
         const store = await showDialog();
 
-
-
-
-
         findButton('Copy').click();
         await nextTick();
 
@@ -101,10 +89,6 @@ describe('OpenExternalLinkDialog.vue', () => {
     test('Ctrl+C uses the same copy action', async () => {
         const store = await showDialog();
         const openButton = findButton('Open');
-
-
-
-
 
         openButton.dispatchEvent(
             new KeyboardEvent('keydown', {
@@ -124,13 +108,7 @@ describe('OpenExternalLinkDialog.vue', () => {
                 cancelable: true
             });
 
-
-
-
         openButton.dispatchEvent(shortcutEvent());
-
-
-
 
         openButton.dispatchEvent(shortcutEvent());
         await nextTick();
@@ -142,10 +120,6 @@ describe('OpenExternalLinkDialog.vue', () => {
 
     test('Open opens the link and closes the dialog', async () => {
         const store = await showDialog();
-
-
-
-
 
         findButton('Open').click();
         await nextTick();

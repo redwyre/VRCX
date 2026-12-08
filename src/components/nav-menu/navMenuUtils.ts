@@ -3,12 +3,12 @@ const DEFAULT_FOLDER_ICON = 'ri-folder-line';
 /**
  * Deduplicate and validate hidden navigation keys against the definition map.
  *
- * @param {string[]} hiddenKeys - Keys to normalize
- * @param {Map} definitionMap - Map of valid nav definition keys
- * @returns {string[]} Normalized, deduplicated array of valid keys
+ * @param hiddenKeys - Keys to normalize
+ * @param definitionMap - Map of valid nav definition keys
+ * @returns Normalized, deduplicated array of valid keys
  */
 
-export function normalizeHiddenKeys(hiddenKeys: string[], definitionMap: Map<string, any>) {
+export function normalizeHiddenKeys(hiddenKeys: string[], definitionMap: Map<string, any>): string[] {
     if (!Array.isArray(hiddenKeys)) {
         return [];
     }
@@ -27,13 +27,13 @@ export function normalizeHiddenKeys(hiddenKeys: string[], definitionMap: Map<str
 /**
  * Normalize a saved navigation layout: dedup items, create folders, append missing definitions.
  *
- * @param {Array} layout - Raw layout from storage
- * @param {string[]} hiddenKeys - Keys that should be hidden
- * @param {Map} definitionMap - Map of all valid nav definition keys
- * @param {Array} allDefinitions - Array of all nav definitions (for appending missing)
- * @param {Function} t - I18n translation function
- * @param {Function} generateFolderId - Function to generate unique folder IDs
- * @returns {Array} Sanitized layout
+ * @param layout - Raw layout from storage
+ * @param hiddenKeys - Keys that should be hidden
+ * @param definitionMap - Map of all valid nav definition keys
+ * @param allDefinitions - any[] of all nav definitions (for appending missing)
+ * @param t - I18n translation function
+ * @param generateFolderId - Function to generate unique folder IDs
+ * @returns Sanitized layout
  */
 
 export function sanitizeLayout(
@@ -43,7 +43,7 @@ export function sanitizeLayout(
     allDefinitions: Array<any>,
     t: Function,
     generateFolderId: Function
-) {
+): any[] {
     const usedKeys = new Set();
     const normalizedHiddenKeys = normalizeHiddenKeys(hiddenKeys, definitionMap);
     const hiddenSet = new Set(normalizedHiddenKeys);
@@ -149,12 +149,12 @@ export function sanitizeLayout(
 /**
  * Find the first routable navigation key in a layout.
  *
- * @param {Array} layout - Navigation layout
- * @param {Map} definitionMap - Map of nav definitions
- * @returns {string | null} The route name of the first routable entry, or null
+ * @param layout - Navigation layout
+ * @param definitionMap - Map of nav definitions
+ * @returns The route name of the first routable entry, or null
  */
 
-export function getFirstNavRoute(layout: Array<any>, definitionMap: Map<string, any>) {
+export function getFirstNavRoute(layout: Array<any>, definitionMap: Map<string, any>): string | null {
     for (const entry of layout) {
         if (entry.type === 'item') {
             const definition = definitionMap.get(entry.key);
@@ -177,11 +177,10 @@ export function getFirstNavRoute(layout: Array<any>, definitionMap: Map<string, 
 /**
  * Check if a navigation entry has a notification indicator.
  *
- * @param {object} entry - Navigation entry object
- * @param {string[]} notifiedMenus - List of menu keys with notifications
- * @returns {boolean}
- */
-export function isEntryNotified(entry: object, notifiedMenus: string[]) {
+ * @param entry - Navigation entry object
+ * @param notifiedMenus - List of menu keys with notifications
+ * @returns  */
+export function isEntryNotified(entry: any, notifiedMenus: string[]): boolean {
     if (!entry) {
         return false;
     }

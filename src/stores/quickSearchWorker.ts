@@ -89,7 +89,11 @@ function removeWhitespace(a: string) {
     return a.replace(/\s/g, '');
 }
 
-function localeIncludes(str: string | any[], search: string, comparer: { compare: (arg0: string, arg1: string) => number; }) {
+function localeIncludes(
+    str: string | any[],
+    search: string,
+    comparer: { compare: (arg0: string, arg1: string) => number }
+) {
     if (search === '') return true;
     if (!str || !search) return false;
     const strObj = String(str);
@@ -110,7 +114,11 @@ function matchName(name: any, cleanQuery: any, comparer: any, normalizedName: an
     return localeIncludes(name, cleanQuery, comparer);
 }
 
-function isPrefixMatch(name: string, cleanQuery: string | any[], comparer: { compare: (arg0: any, arg1: any) => number; }) {
+function isPrefixMatch(
+    name: string,
+    cleanQuery: string | any[],
+    comparer: { compare: (arg0: any, arg1: any) => number }
+) {
     if (!name || !cleanQuery) return false;
     return comparer.compare(name.substring(0, cleanQuery.length), cleanQuery) === 0;
 }
@@ -128,7 +136,14 @@ let indexedFavWorlds: any = []; // { id, name, imageUrl }
  *
  * @param payload
  */
-function updateIndex(payload: { friends: any[]; avatars: any[]; worlds: any[]; groups: any[]; favAvatars: any[]; favWorlds: any[]; }) {
+function updateIndex(payload: {
+    friends: any[];
+    avatars: any[];
+    worlds: any[];
+    groups: any[];
+    favAvatars: any[];
+    favWorlds: any[];
+}) {
     if (payload.friends) {
         indexedFriends = payload.friends;
         for (const f of indexedFriends) {
@@ -211,7 +226,15 @@ function sortAndLimit(results: any, cleanQuery: any, comparer: any, limit: any) 
     return results;
 }
 
-function searchItems(cleanQuery: any, items: any, type: any, comparer: any, ownerKey: string | number, ownerId: any, limit = 10) {
+function searchItems(
+    cleanQuery: any,
+    items: any,
+    type: any,
+    comparer: any,
+    ownerKey: string | number,
+    ownerId: any,
+    limit = 10
+) {
     const results = [];
     for (const ref of items) {
         if (!ref || !ref.name) continue;
@@ -259,20 +282,11 @@ function handleSearch(payload: any) {
     const friends = searchFriends(query, cleanQuery, comparer);
     const ownAvatars = searchItems(cleanQuery, indexedAvatars, 'avatar', comparer, 'authorId', currentUserId);
 
-
-
-
     const favAvatars = searchItems(cleanQuery, indexedFavAvatars, 'avatar', comparer, null, null);
     const ownWorlds = searchItems(cleanQuery, indexedWorlds, 'world', comparer, 'authorId', currentUserId);
 
-
-
-
     const favWorlds = searchItems(cleanQuery, indexedFavWorlds, 'world', comparer, null, null);
     const ownGroups = searchItems(cleanQuery, indexedGroups, 'group', comparer, 'ownerId', currentUserId);
-
-
-
 
     const joinedGroups = searchItems(cleanQuery, indexedGroups, 'group', comparer, null, null);
 
@@ -313,3 +327,5 @@ self.addEventListener('message', (event) => {
             console.warn('[SearchWorker] Unknown message type:', type);
     }
 });
+
+export {};

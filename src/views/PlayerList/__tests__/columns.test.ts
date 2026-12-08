@@ -18,13 +18,10 @@ vi.mock('../../../plugins', () => ({
 }));
 
 vi.mock('../../../shared/utils', () => ({
-    openExternalLink: (...args: any[]) => mocks.openExternalLink(...args),
-    userImage: (...args: any[]) => mocks.userImage(...args),
+    openExternalLink: (link: string) => mocks.openExternalLink(link),
+    userImage: (user: any, isIcon?: boolean, resolution?: string) => mocks.userImage(user, isIcon, resolution),
 
-
-
-
-    getFaviconUrl: (...args: any[]) => mocks.getFaviconUrl(...args),
+    getFaviconUrl: (resource: string) => mocks.getFaviconUrl(resource),
     statusClass: () => 'status-online',
     languageClass: (lang: any) => `lang-${lang}`
 }));
@@ -52,7 +49,7 @@ function createElement(type: any, props: any, ...children: any[]) {
     };
 }
 
-function findNode(node: { children: any; }, predicate: { (n: any): boolean; (n: any): boolean; (arg0: any): any; }): any {
+function findNode(node: { children: any }, predicate: { (n: any): boolean; (n: any): boolean; (arg0: any): any }): any {
     if (!node) return null;
     if (Array.isArray(node)) {
         for (const item of node) {
@@ -87,9 +84,9 @@ function makeRow(overrides = {}) {
         ...overrides
     };
     return {
-    original,
-    getValue: (key: string | number) => (original as any)[key]
-};
+        original,
+        getValue: (key: string | number) => (original as any)[key]
+    };
 }
 
 describe('views/PlayerList/columns.jsx', () => {
@@ -113,13 +110,10 @@ describe('views/PlayerList/columns.jsx', () => {
         });
         const displayNameCol = cols.find((c) => c.id === 'displayName');
 
-
-
-
-
-        const result = displayNameCol.sortFn(
+        const result = (displayNameCol as any).sortFn(
             { original: { displayName: 'Alice' } },
-            { original: { displayName: 'Bob' } }
+            { original: { displayName: 'Bob' } },
+            'displayName'
         );
 
         expect(result).toBe(123);
@@ -141,11 +135,8 @@ describe('views/PlayerList/columns.jsx', () => {
         });
         const photonCol = cols.find((c) => c.id === 'photonId');
 
-
-
-
         const blockCell = photonCol.cell({ row });
-        findNode(blockCell, (n: { type: string; }) => n.type === 'button').props.onClick({
+        findNode(blockCell, (n: { type: string }) => n.type === 'button').props.onClick({
             stopPropagation: vi.fn()
         });
         expect(mocks.onBlockChatbox).toHaveBeenCalledWith(row.original.ref);
@@ -160,11 +151,8 @@ describe('views/PlayerList/columns.jsx', () => {
         });
         const photonBlocked = colsBlocked.find((c) => c.id === 'photonId');
 
-
-
-
         const unblockCell = photonBlocked.cell({ row });
-        findNode(unblockCell, (n: { type: string; }) => n.type === 'button').props.onClick({
+        findNode(unblockCell, (n: { type: string }) => n.type === 'button').props.onClick({
             stopPropagation: vi.fn()
         });
         expect(mocks.onUnblockChatbox).toHaveBeenCalledWith('usr_1');
@@ -183,10 +171,6 @@ describe('views/PlayerList/columns.jsx', () => {
         const master = { original: { isMaster: true } };
         const friend = { original: { isFriend: true } };
 
-
-
-
-
-        expect(iconCol.sortFn(master, friend, 'icon')).toBeGreaterThan(0);
+        expect((iconCol as any).sortFn(master, friend, 'icon')).toBeGreaterThan(0);
     });
 });

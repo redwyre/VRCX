@@ -32,13 +32,9 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -121,25 +117,22 @@ function mountComponent(overrides = {}) {
 
     const userStore = useUserStore(pinia);
 
-
-
-
-    userStore.$patch({
-    userDialog: {
-        id: 'usr_me',
-        ref: { id: 'usr_me' },
-        avatars: [...MOCK_AVATARS],
-        avatarSorting: 'name',
-        avatarReleaseStatus: 'all',
-        isAvatarsLoading: false,
-        isWorldsLoading: false,
-        ...overrides
-    },
-    currentUser: {
-        id: 'usr_me',
-        ...(overrides as any).currentUser
-    }
-});
+    (userStore as any).$patch({
+        userDialog: {
+            id: 'usr_me',
+            ref: { id: 'usr_me' },
+            avatars: [...MOCK_AVATARS],
+            avatarSorting: 'name',
+            avatarReleaseStatus: 'all',
+            isAvatarsLoading: false,
+            isWorldsLoading: false,
+            ...overrides
+        },
+        currentUser: {
+            id: 'usr_me',
+            ...(overrides as any).currentUser
+        }
+    });
 
     return mount(UserDialogAvatarsTab, {
         global: {

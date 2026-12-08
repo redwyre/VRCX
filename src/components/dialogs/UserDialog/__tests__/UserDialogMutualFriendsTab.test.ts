@@ -29,13 +29,9 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -90,10 +86,7 @@ vi.mock('../../../../services/request', () => ({
 
 import * as userCoordinatorModule from '../../../../coordinators/userCoordinator';
 vi.mock('../../../../coordinators/userCoordinator', async (importOriginal) => {
-    const actual = await importOriginal();
-
-
-
+    const actual = await importOriginal<any>();
 
     return { ...actual, showUserDialog: vi.fn() };
 });
@@ -135,24 +128,21 @@ function mountComponent(overrides = {}) {
 
     const userStore = useUserStore(pinia);
 
-
-
-
-    userStore.$patch({
-    userDialog: {
-        id: 'usr_target',
-        ref: { id: 'usr_target' },
-        mutualFriends: [...MOCK_MUTUAL_FRIENDS],
-        mutualFriendSorting: userDialogMutualFriendSortingOptions.alphabetical,
-        isMutualFriendsLoading: false,
-        ...overrides
-    },
-    currentUser: {
-        id: 'usr_me',
-        hasSharedConnectionsOptOut: false,
-        ...(overrides as any).currentUser
-    }
-});
+    (userStore as any).$patch({
+        userDialog: {
+            id: 'usr_target',
+            ref: { id: 'usr_target' },
+            mutualFriends: [...MOCK_MUTUAL_FRIENDS],
+            mutualFriendSorting: userDialogMutualFriendSortingOptions.alphabetical,
+            isMutualFriendsLoading: false,
+            ...overrides
+        },
+        currentUser: {
+            id: 'usr_me',
+            hasSharedConnectionsOptOut: false,
+            ...(overrides as any).currentUser
+        }
+    });
 
     return mount(UserDialogMutualFriendsTab, {
         global: {
@@ -229,10 +219,7 @@ describe('UserDialogMutualFriendsTab.vue', () => {
             const pinia = createTestingPinia({ stubActions: false });
             const userStore = useUserStore(pinia);
 
-
-
-
-            userStore.$patch({
+            (userStore as any).$patch({
                 userDialog: {
                     id: 'usr_target',
                     ref: { id: 'usr_target' },

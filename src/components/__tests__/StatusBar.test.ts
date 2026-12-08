@@ -82,12 +82,8 @@ vi.mock('../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -169,45 +165,45 @@ const stubs = {
  */
 function mountStatusBar(storeOverrides = {}) {
     return mount(StatusBar, {
-    global: {
-        plugins: [
-            i18n,
-            createTestingPinia({
-                stubActions: true,
-                initialState: {
-                    Game: {
-                        isGameRunning: false,
-                        isSteamVRRunning: false,
-                        lastSessionDurationMs: 0,
-                        lastOfflineAt: 0,
-                        ...(storeOverrides as any).Game
-                    },
-                    Vrcx: {
-                        proxyServer: '',
-                        appStartAt: Date.now(),
-                        ...(storeOverrides as any).Vrcx
-                    },
-                    VrcStatus: {
-                        lastStatus: '',
-                        lastStatusTime: null,
-                        lastStatusSummary: '',
-                        ...(storeOverrides as any).VrcStatus
-                    },
-                    User: {
-                        currentUser: {
-                            $online_for: Date.now()
+        global: {
+            plugins: [
+                i18n,
+                createTestingPinia({
+                    stubActions: true,
+                    initialState: {
+                        Game: {
+                            isGameRunning: false,
+                            isSteamVRRunning: false,
+                            lastSessionDurationMs: 0,
+                            lastOfflineAt: 0,
+                            ...(storeOverrides as any).Game
                         },
-                        ...(storeOverrides as any).User
-                    },
-                    GeneralSettings: {
-                        ...(storeOverrides as any).GeneralSettings
+                        Vrcx: {
+                            proxyServer: '',
+                            appStartAt: Date.now(),
+                            ...(storeOverrides as any).Vrcx
+                        },
+                        VrcStatus: {
+                            lastStatus: '',
+                            lastStatusTime: null,
+                            lastStatusSummary: '',
+                            ...(storeOverrides as any).VrcStatus
+                        },
+                        User: {
+                            currentUser: {
+                                $online_for: Date.now()
+                            },
+                            ...(storeOverrides as any).User
+                        },
+                        GeneralSettings: {
+                            ...(storeOverrides as any).GeneralSettings
+                        }
                     }
-                }
-            })
-        ],
-        stubs
-    }
-});
+                })
+            ],
+            stubs
+        }
+    });
 }
 
 describe('StatusBar.vue - Servers indicator', () => {

@@ -137,10 +137,10 @@ vi.mock('../../../stores', () => ({
 
 vi.mock('../../../services/config.js', () => ({
     default: {
-        getString: (...args: any[]) => mocks.configGetString(...args),
-        getBool: (...args: any[]) => mocks.configGetBool(...args),
-        setString: (...args: any[]) => mocks.configSetString(...args),
-        setBool: (...args: any[]) => mocks.configSetBool(...args)
+        getString: (key: string, defaultValue?: string) => mocks.configGetString(key, defaultValue),
+        getBool: (key: string, defaultValue?: boolean) => mocks.configGetBool(key, defaultValue),
+        setString: (key: string, value: string) => mocks.configSetString(key, value),
+        setBool: (key: string, value: boolean) => mocks.configSetBool(key, value)
     }
 }));
 
@@ -169,7 +169,7 @@ vi.mock('@tanstack/vue-virtual', () => ({
                     start: index * 64
                 })),
             getTotalSize: () => optionsRef.value.count * 64,
-            measure: (...args: any[]) => mocks.virtualMeasure(...args),
+            measure: (el: any) => mocks.virtualMeasure(el),
             measureElement: vi.fn()
         }
     })
@@ -436,8 +436,8 @@ describe('FriendsLocations.vue', () => {
         await flushSettings();
         mocks.virtualMeasure.mockClear();
 
-        wrapper.vm.searchTerm = 'alice';
-        wrapper.vm.activeSegment = 'offline';
+        (wrapper.vm as any).searchTerm = 'alice';
+        (wrapper.vm as any).activeSegment = 'offline';
         await nextTick();
         await nextTick();
 

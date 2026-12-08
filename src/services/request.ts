@@ -16,13 +16,13 @@ export let failedGetRequests = new Map();
 const t = i18n.global.t;
 
 /**
- * @param {string} endpoint
- * @param {RequestOptions} [options]
- * @returns {WebApiOptions} Init object ready for webApiService.execute
+ * @param endpoint
+ * @param [options]
+ * @returns Init object ready for webApiService.execute
  */
 
-export function buildRequestInit(endpoint: string, options?: RequestOptions) {
-    /** @type {WebApiOptions} */
+export function buildRequestInit(endpoint: string, options?: RequestOptions): WebApiOptions {
+    
 
     const init: WebApiOptions = {
         url: `${AppDebug.endpointDomain}/${endpoint}`,
@@ -55,10 +55,9 @@ export function buildRequestInit(endpoint: string, options?: RequestOptions) {
 /**
  * Parses a raw response: JSON-decodes response.data and detects API-level errors.
  *
- * @param {{ status: number; data?: string | object }} response
- * @returns {{ status: number; data?: any; hasApiError?: boolean; parseError?: boolean }}
- */
-export function parseResponse(response: any) {
+ * @param response
+ * @returns  */
+export function parseResponse(response: any): { status: number; data?: any; hasApiError?: boolean; parseError?: boolean } {
     if (!response.data) {
         return response;
     }
@@ -75,10 +74,9 @@ export function parseResponse(response: any) {
 
 /**
  * @template [T=any]
- * @param {string} endpoint
- * @param {RequestOptions} [options]
- * @returns {Promise<T>}
- */
+ * @param endpoint
+ * @param [options]
+ * @returns  */
 
 export function request<T = any>(endpoint: string, options?: RequestOptions) {
     const authStore = useAuthStore();
@@ -232,11 +230,10 @@ export function request<T = any>(endpoint: string, options?: RequestOptions) {
 }
 
 /**
- * @param {number} code
- * @param {string} [endpoint]
- * @returns {boolean}
- */
-export function shouldIgnoreError(code: number, endpoint?: string) {
+ * @param code
+ * @param [endpoint]
+ * @returns  */
+export function shouldIgnoreError(code: number, endpoint?: string): boolean {
     if (
         (code === 404 || code === -1) &&
         typeof endpoint === 'string' &&
@@ -265,12 +262,11 @@ export function shouldIgnoreError(code: number, endpoint?: string) {
 }
 
 /**
- * @param {number} code
- * @param {string | object} [error]
- * @param {string} [endpoint]
- * @returns {never}
- */
-export function $throw(code: number, error?: string | object, endpoint?: string) {
+ * @param code
+ * @param [error]
+ * @param [endpoint]
+ * @returns  */
+export function $throw(code: number, error?: string | object, endpoint?: string): never {
     let message = [];
     if (code > 0) {
         const status = statusCodes[code as keyof typeof statusCodes];
@@ -303,7 +299,7 @@ export function $throw(code: number, error?: string | object, endpoint?: string)
             position: 'bottom-left'
         });
     }
-    /** @type {any} */
+    
     const e: any = new Error(text);
     e.status = code;
     e.endpoint = endpoint;
@@ -324,27 +320,27 @@ export function $throw(code: number, error?: string | object, endpoint?: string)
  *     });
  *
  * @function processBulk
- * @param {object} options - Configuration options for bulk processing
- * @param {function} options.fn - The function to call for each batch request. Must return a result with a 'json'
+ * @param options - Configuration options for bulk processing
+ * @param options.fn - The function to call for each batch request. Must return a result with a 'json'
  *   property containing an array
- * @param {object} [options.params] - Parameters to pass to the function. Will be modified to include pagination
- * @param {number} [options.N] - Maximum number of items to fetch. -1 for unlimited, 0 for fetch until page size not met
- * @param {string} [options.limitParam] - The parameter name used for page size in the request
- * @param {function} [options.handle] - Callback function to handle each batch result
- * @param {function} [options.done] - Callback function called when processing is complete. Receives boolean indicating
+ * @param [options.params] - Parameters to pass to the function. Will be modified to include pagination
+ * @param [options.N] - Maximum number of items to fetch. -1 for unlimited, 0 for fetch until page size not met
+ * @param [options.limitParam] - The parameter name used for page size in the request
+ * @param [options.handle] - Callback function to handle each batch result
+ * @param [options.done] - Callback function called when processing is complete. Receives boolean indicating
  *   success
- * @returns {Promise<void>} Promise that resolves when bulk processing is complete
+ * @returns Promise that resolves when bulk processing is complete
  */
 export async function processBulk(options: {
     fn: (...args: any[]) => any;
-    params?: object;
+    params?: any;
     N?: number;
     limitParam?: string;
 
     handle?: (...args: any[]) => void;
 
     done?: (success: boolean) => void;
-}) {
+}): Promise<void> {
     const { fn, params: rawParams = {}, N = -1, limitParam = 'n', handle, done } = options;
 
     if (typeof fn !== 'function') {

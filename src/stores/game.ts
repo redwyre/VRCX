@@ -47,36 +47,36 @@ export const useGameStore = defineStore('Game', () => {
     init();
 
     /**
-     * @param {boolean} value Game running flag.
+     * @param value Game running flag.
      */
     function setIsGameRunning(value: boolean) {
         isGameRunning.value = value;
     }
 
     /**
-     * @param {boolean} value Whether game was launched in non-VR mode.
+     * @param value Whether game was launched in non-VR mode.
      */
     function setIsGameNoVR(value: boolean) {
         isGameNoVR.value = value;
     }
 
     /**
-     * @param {boolean} value SteamVR running flag.
+     * @param value SteamVR running flag.
      */
     function setIsSteamVRRunning(value: boolean) {
         isSteamVRRunning.value = value;
     }
 
     /**
-     * @param {boolean} value HMD AFK flag.
+     * @param value HMD AFK flag.
      */
     function setIsHmdAfk(value: boolean) {
         isHmdAfk.value = value;
     }
 
     /**
-     * @param {number} durationMs Session duration in milliseconds.
-     * @param {number} offlineTimestamp Timestamp when game stopped.
+     * @param durationMs Session duration in milliseconds.
+     * @param offlineTimestamp Timestamp when game stopped.
      */
     function setLastSession(durationMs: number, offlineTimestamp: number) {
         lastSessionDurationMs.value = durationMs;
@@ -84,7 +84,7 @@ export const useGameStore = defineStore('Game', () => {
     }
 
     /**
-     * @param {Date | null} value Last crashed time.
+     * @param value Last crashed time.
      */
     function setLastCrashedTime(value: Date | null) {
 
@@ -107,10 +107,10 @@ export const useGameStore = defineStore('Game', () => {
     }
 
     /**
-     * @param {string} key VRChat registry key.
-     * @returns {Promise<unknown>} Registry key value.
+     * @param key VRChat registry key.
+     * @returns Registry key value.
      */
-    async function getVRChatRegistryKey(key: string) {
+    async function getVRChatRegistryKey(key: string): Promise<unknown> {
         if (LINUX) {
             return (AppApi as any).GetVRChatRegistryKeyString(key);
         }

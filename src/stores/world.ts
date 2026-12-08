@@ -50,21 +50,21 @@ export const useWorldStore = defineStore('World', () => {
     );
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setWorldDialogLoading(value: boolean) {
         worldDialog.loading = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setWorldDialogVisible(value: boolean) {
         worldDialog.visible = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setWorldDialogIsFavorite(value: boolean) {
         worldDialog.isFavorite = value;

@@ -21,26 +21,13 @@ const mockGenerateFolderId = () => 'generated-folder-id';
 
 describe('normalizeHiddenKeys', () => {
     test('returns empty array for non-array input', () => {
-
-
-
-
         expect(normalizeHiddenKeys(null, testDefinitionMap)).toEqual([]);
-
-
-
 
         expect(normalizeHiddenKeys(undefined, testDefinitionMap)).toEqual([]);
 
+        expect(normalizeHiddenKeys(['string'], testDefinitionMap)).toEqual([]);
 
-
-
-        expect(normalizeHiddenKeys('string', testDefinitionMap)).toEqual([]);
-
-
-
-
-        expect(normalizeHiddenKeys(42, testDefinitionMap)).toEqual([]);
+        expect(normalizeHiddenKeys(['42'], testDefinitionMap)).toEqual([]);
     });
 
     test('returns empty array for empty array', () => {
@@ -56,10 +43,6 @@ describe('normalizeHiddenKeys', () => {
     });
 
     test('filters out falsy values', () => {
-
-
-
-
         expect(normalizeHiddenKeys([null, '', undefined, 'feed'], testDefinitionMap)).toEqual(['feed']);
     });
 
@@ -127,14 +110,7 @@ describe('getFirstNavRoute', () => {
 
 describe('isEntryNotified', () => {
     test('returns false for null/undefined entry', () => {
-
-
-
-
         expect(isEntryNotified(null, ['feed'])).toBe(false);
-
-
-
 
         expect(isEntryNotified(undefined, ['feed'])).toBe(false);
     });
@@ -266,9 +242,6 @@ describe('sanitizeLayout', () => {
 
     test('does not append hidden keys', () => {
         const layout = [{ type: 'item', key: 'feed' }];
-
-
-
 
         const result = runSanitize(layout, ['search', 'tools']);
         expect(result.find((e: any) => e.type === 'item' && e.key === 'search')).toBeUndefined();

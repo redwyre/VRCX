@@ -72,8 +72,8 @@ export const useFriendStore = defineStore('Friend', () => {
      * Tracks recomputes for the hottest friend-derived lists.
      * Guarded by AppDebug.debugRecompute so normal behavior stays unchanged.
      *
-     * @param {keyof typeof derivedDebugCounters} name
-     * @param {number} resultSize
+     * @param name
+     * @param resultSize
      */
     function trackDerivedDebug(name: keyof typeof derivedDebugCounters, resultSize: number) {
         derivedDebugCounters[name] += 1;
@@ -99,8 +99,7 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @returns {Record<string, number>}
-     */
+     * @returns      */
     function getDerivedDebugCounters() {
         const snapshot = { ...derivedDebugCounters };
         if (AppDebug.debugRecompute) {
@@ -138,17 +137,15 @@ export const useFriendStore = defineStore('Friend', () => {
     });
 
     /**
-     * @returns {(a: object, b: object) => number}
-     */
-    function getSortedFriendsComparator() {
+     * @returns      */
+    function getSortedFriendsComparator(): (a: any, b: any) => number {
         return getFriendsSortFunction(appearanceSettingsStore.sidebarSortMethods);
     }
 
     /**
-     * @param {string} id
-     * @returns {number}
-     */
-    function findSortedFriendIndex(id: string) {
+     * @param id
+     * @returns      */
+    function findSortedFriendIndex(id: string): number {
         return sortedFriends.value.findIndex((friend) => (friend as any).id === id);
     }
 
@@ -173,10 +170,9 @@ export const useFriendStore = defineStore('Friend', () => {
 
     /**
      * @template T
-     * @param {() => T} fn
-     * @returns {T}
-     */
-    function runInSortedFriendsBatch<T>(fn: () => T) {
+     * @param fn
+     * @returns      */
+    function runInSortedFriendsBatch<T>(fn: () => T): T {
         beginSortedFriendsBatch();
         try {
             return fn();
@@ -186,7 +182,7 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
     function removeSortedFriend(id: string) {
         if (sortedFriendsBatchDepth > 0) {
@@ -203,7 +199,7 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {object | string} input
+     * @param input
      */
     function reindexSortedFriend(input: object | string) {
         const ctx = typeof input === 'string' ? friends.get(input) : input;
@@ -432,7 +428,7 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
     function deleteFriend(id: string) {
         const ctx = friends.get(id);
@@ -448,7 +444,7 @@ export const useFriendStore = defineStore('Friend', () => {
      */
     function refreshFriendsStatus(ref: any) {
         return runInSortedFriendsBatch(() => {
-            let id;
+            let id: string;
             const map = new Map();
             for (id of ref.friends) {
                 map.set(id, 'offline');
@@ -484,8 +480,8 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {string} id
-     * @param {string | null} state_input
+     * @param id
+     * @param state_input
      */
 
     function addFriend(id: string, state_input: string | null = undefined) {
@@ -546,9 +542,8 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @returns {Promise< any []>}
-     */
-    async function refreshFriends() {
+     * @returns      */
+    async function refreshFriends(): Promise< any []> {
         isRefreshFriendsLoading.value = true;
         try {
             const onlineFriends = await bulkRefreshFriends({
@@ -572,10 +567,9 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {object} args
-     * @returns {Promise< any []>}
-     */
-    async function bulkRefreshFriends(args: object) {
+     * @param args
+     * @returns      */
+    async function bulkRefreshFriends(args: any): Promise< any []> {
         // API offset limit *was* 5000
         // it is now 7500
         const MAX_OFFSET = 7500;
@@ -647,10 +641,9 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {Array} friendsArray
-     * @returns {Promise< any >}
-     */
-    async function refetchBrokenFriends(friendsArray: Array<any>) {
+     * @param friendsArray
+     * @returns      */
+    async function refetchBrokenFriends(friendsArray: Array<any>): Promise< any > {
         // attempt to fix broken data from bulk friend fetch
         for (let i = 0; i < friendsArray.length; i++) {
             const friend = friendsArray[i];
@@ -691,10 +684,9 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {Array} friends
-     * @returns {Promise< any >}
-     */
-    async function refreshRemainingFriends(friends: Array<any>) {
+     * @param friends
+     * @returns      */
+    async function refreshRemainingFriends(friends: Array<any>): Promise< any > {
         const friendsSet = new Set(friends.map((x) => x.id));
         for (const userId of userStore.currentUser.friends) {
             if (!friendsSet.has(userId)) {
@@ -715,12 +707,11 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @returns {Promise<void>}
-     */
+     * @returns      */
     /**
      * @param forceUpdate
      */
-    function updateOnlineFriendCounter(forceUpdate = false) {
+    function updateOnlineFriendCounter(forceUpdate = false): void {
         const onlineFriendCounts = vipFriends.value.length + onlineFriends.value.length;
         if (onlineFriendCounts !== onlineFriendCount.value || forceUpdate) {
             (AppApi as any).ExecuteVrOverlayFunction('updateOnlineFriendCount', `${onlineFriendCounts}`);
@@ -809,8 +800,8 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {string} userId
-     * @param {string} lastSeen
+     * @param userId
+     * @param lastSeen
      */
     function updateFriendLastSeen(userId: string, lastSeen: string) {
         const ctx = friends.get(userId);
@@ -871,18 +862,17 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {string} id
+     * @param id
      */
 
     /**
-     * @param {object} ref
+     * @param ref
      */
 
     /**
-     * @param {object} currentUser
-     * @returns {Promise<void>}
-     */
-    async function initFriendLog(currentUser: object) {
+     * @param currentUser
+     * @returns      */
+    async function initFriendLog(currentUser: object): Promise<void> {
         refreshFriendsStatus(currentUser);
         const sqlValues: string | any[] = [];
         const friends = await refreshFriends();
@@ -905,10 +895,9 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {string} userId
-     * @returns {Promise<void>}
-     */
-    async function migrateFriendLog(userId: string) {
+     * @param userId
+     * @returns      */
+    async function migrateFriendLog(userId: string): Promise<void> {
         (VRCXStorage as any).Remove(`${userId}_friendLogUpdatedAt`);
         (VRCXStorage as any).Remove(`${userId}_friendLog`);
         friendLogTable.value.data = await (VRCXStorage as any).GetArray(`${userId}_friendLogTable`);
@@ -918,10 +907,9 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {object} currentUser
-     * @returns {Promise<void>}
-     */
-    async function getFriendLog(currentUser: object) {
+     * @param currentUser
+     * @returns      */
+    async function getFriendLog(currentUser: object): Promise<void> {
         let friend;
         state.friendNumber = await configRepository.getInt(`VRCX_friendNumber_${(currentUser as any).id}`, 0);
         const maxFriendLogNumber = await database.getMaxFriendLogNumber();
@@ -958,8 +946,8 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {number} friendNumber
-     * @param {string} userId
+     * @param friendNumber
+     * @param userId
      * @returns Void
      */
     function setFriendNumber(friendNumber: number, userId: string) {
@@ -1050,7 +1038,7 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     async function restoreFriendNumber() {
-        let message;
+        let message: string;
         let storedData = null;
         try {
             const data = await configRepository.getString(`VRCX_friendOrder_${userStore.currentUser.id}`);
@@ -1147,7 +1135,7 @@ export const useFriendStore = defineStore('Friend', () => {
      * @param backupUserIds
      */
     function parseFriendOrderBackup(friendLogTable: string | any[], created_at: string, backupUserIds: string | any[]) {
-        let i;
+        let i: number;
         const backupTable = [];
         for (i = 0; i < backupUserIds.length; i++) {
             const userId = backupUserIds[i];
@@ -1267,7 +1255,7 @@ export const useFriendStore = defineStore('Friend', () => {
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setIsRefreshFriendsLoading(value: boolean) {
         isRefreshFriendsLoading.value = value;

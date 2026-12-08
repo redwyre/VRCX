@@ -2,7 +2,7 @@ import { instanceRequest } from '../api';
 import { parseLocation } from '../shared/utils/locationParser';
 
 /**
- * @param {object} instance
+ * @param instance
  */
 function refreshInstancePlayerCount(instance: string) {
     const L = parseLocation(instance);

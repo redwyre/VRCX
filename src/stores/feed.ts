@@ -51,7 +51,7 @@ export const useFeedStore = defineStore('Feed', () => {
 
     init();
 
-    function feedSearch(row: object) {
+    function feedSearch(row: any) {
         const entry = row as Record<string, any>;
         const value = feedTable.value.search.trim().toUpperCase();
         if (!value) {
@@ -159,9 +159,9 @@ export const useFeedStore = defineStore('Feed', () => {
      * Appends a feed entry to the local table if it passes filters.
      * Does NOT trigger notifications or shared feed — that is the caller's responsibility.
      *
-     * @param {object} feed The feed entry to add.
+     * @param feed The feed entry to add.
      */
-    function addFeedEntry(feed: object) {
+    function addFeedEntry(feed: any) {
         if (feedTable.value.filter.length > 0 && !feedTable.value.filter.includes((feed as any).type)) {
             return;
         }

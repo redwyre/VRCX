@@ -22,10 +22,10 @@ const whatsNewReleases = Object.freeze({
 });
 
 /**
- * @param {string} version
- * @returns {string}
+ * @param version
+ * @returns
  */
-function normalizeReleaseVersion(version: string) {
+function normalizeReleaseVersion(version: string): string {
     const normalizedVersion = String(version || '')
         .replace(/^VRCX\s+/, '')
         .trim();
@@ -33,14 +33,14 @@ function normalizeReleaseVersion(version: string) {
 }
 
 /**
- * @param {string} version
- * @returns {{
- *     titleKey: string;
- *     subtitleKey: string;
- *     items: { key: string; icon: string; titleKey: string; descriptionKey: string }[];
- * } | null}
+ * @param version
+ * @returns
  */
-function getWhatsNewRelease(version: string) {
+function getWhatsNewRelease(version: string): {
+    titleKey: string;
+    subtitleKey: string;
+    items: { key: string; icon: string; titleKey: string; descriptionKey: string }[];
+} | null {
     const normalizedVersion = normalizeReleaseVersion(version);
     if (!normalizedVersion) {
         return null;
@@ -55,7 +55,7 @@ function getWhatsNewRelease(version: string) {
     return {
         titleKey: `${baseKey}.title`,
         subtitleKey: `${baseKey}.subtitle`,
-        items: release.items.map((item: { key: any; }) => ({
+        items: release.items.map((item: { key: string; icon: string }) => ({
             ...item,
             titleKey: `${baseKey}.items.${item.key}.title`,
             descriptionKey: `${baseKey}.items.${item.key}.description`
@@ -64,21 +64,18 @@ function getWhatsNewRelease(version: string) {
 }
 
 /**
- * @returns {{
- *     titleKey: string;
- *     subtitleKey: string;
- *     items: { key: string; icon: string; titleKey: string; descriptionKey: string }[];
- * } | null}
+ * @returns
  */
-function getLatestWhatsNewRelease() {
+function getLatestWhatsNewRelease(): {
+    titleKey: string;
+    subtitleKey: string;
+    items: { key: string; icon: string; titleKey: string; descriptionKey: string }[];
+} | null {
     const versions = Object.keys(whatsNewReleases);
     if (versions.length === 0) {
         return null;
     }
     const latestVersion = versions.sort().at(-1);
-
-
-
 
     return getWhatsNewRelease(latestVersion);
 }

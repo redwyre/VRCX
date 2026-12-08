@@ -1,18 +1,18 @@
 /**
- * @param {Array} group - Array of group instance refs
- * @returns {string} The groupId, or empty string
+ * @param group - any[] of group instance refs
+ * @returns The groupId, or empty string
  */
-export function getGroupId(group: Array<any>) {
+export function getGroupId(group: Array<any>): string {
     return group[0]?.group?.groupId || '';
 }
 
 /**
- * @param {Array} group - Array of group instance refs
- * @param {number} index - Index of the group in the list
- * @param {object} cfg - Collapsed state config object
- * @returns {object} Row object
+ * @param group - any[] of group instance refs
+ * @param index - Index of the group in the list
+ * @param cfg - Collapsed state config object
+ * @returns Row object
  */
-export function buildGroupHeaderRow(group: Array<any>, index: number, cfg: object) {
+export function buildGroupHeaderRow(group: Array<any>, index: number, cfg: any): any {
     const groupId = getGroupId(group);
     return {
     type: 'group-header',
@@ -26,13 +26,13 @@ export function buildGroupHeaderRow(group: Array<any>, index: number, cfg: objec
 }
 
 /**
- * @param {object} ref - Group instance ref object
- * @param {number} index - Index within the group
- * @param {string} groupId - Parent group ID
- * @param {boolean} isAgeGatedVisible - Whether age-gated instances should be visible
- * @returns {object} Row object
+ * @param ref - Group instance ref object
+ * @param index - Index within the group
+ * @param groupId - Parent group ID
+ * @param isAgeGatedVisible - Whether age-gated instances should be visible
+ * @returns Row object
  */
-export function buildGroupItemRow(ref: object, index: number, groupId: string, isAgeGatedVisible: boolean) {
+export function buildGroupItemRow(ref: any, index: number, groupId: string, isAgeGatedVisible: boolean): any {
     return {
     type: 'group-item',
     key: `group-item:${groupId}:${(ref as any)?.instance?.id ?? index}`,
@@ -47,10 +47,10 @@ export function buildGroupItemRow(ref: object, index: number, groupId: string, i
 }
 
 /**
- * @param {object} row - Row object with type property
- * @returns {number} Estimated height in pixels
+ * @param row - Row object with type property
+ * @returns Estimated height in pixels
  */
-export function estimateGroupRowSize(row: object) {
+export function estimateGroupRowSize(row: any): number {
     if (!row) return 44;
     if ((row as any).type === 'group-header') {
         return 30;

@@ -1,13 +1,12 @@
 import { parseLocation } from './location';
 
 /**
- * @param {string} location
- * @param {object} deps
- * @param {string} deps.currentUserId - Current user's id
- * @param {string} deps.lastLocationStr - Last location string from location store
- * @param {Map} deps.cachedInstances - Instance cache map
- * @returns {boolean}
- */
+ * @param location
+ * @param deps
+ * @param deps.currentUserId - Current user's id
+ * @param deps.lastLocationStr - Last location string from location store
+ * @param deps.cachedInstances - Instance cache map
+ * @returns  */
 function checkCanInvite(
     location: string,
     deps: {
@@ -16,7 +15,7 @@ function checkCanInvite(
 
         cachedInstances: Map<string, any>;
     }
-) {
+): boolean {
     if (!location) {
         return false;
     }
@@ -38,13 +37,12 @@ function checkCanInvite(
 }
 
 /**
- * @param {string} location
- * @param {object} deps
- * @param {string} deps.currentUserId - Current user's id
- * @param {Map} deps.cachedInstances - Instance cache map
- * @param {Map} deps.friends - Friends map
- * @returns {boolean}
- */
+ * @param location
+ * @param deps
+ * @param deps.currentUserId - Current user's id
+ * @param deps.cachedInstances - Instance cache map
+ * @param deps.friends - Friends map
+ * @returns  */
 function checkCanInviteSelf(
     location: string,
     deps: {
@@ -54,7 +52,7 @@ function checkCanInviteSelf(
 
         friends: Map<string, any>;
     }
-) {
+): boolean {
     if (!location) {
         return false;
     }

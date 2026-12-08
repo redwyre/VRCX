@@ -1,10 +1,9 @@
 import type { UnityPackage } from 'vrchat';
 
 /**
- * @param {unknown} unityPackages
- * @returns {{ isPC: boolean; isQuest: boolean; isIos: boolean }}
- */
-function getAvailablePlatforms(unityPackages: unknown) {
+ * @param unityPackages
+ * @returns  */
+function getAvailablePlatforms(unityPackages: unknown): { isPC: boolean; isQuest: boolean; isIos: boolean } {
     let isPC = false;
     let isQuest = false;
     let isIos = false;

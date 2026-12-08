@@ -31,7 +31,7 @@ const VRChatTotalCacheSize = ref('30');
 const VRChatCacheSizeLoading = ref(false);
 
 vi.mock('pinia', () => ({
-    storeToRefs: (store: { [x: string]: any; }) => {
+    storeToRefs: (store: { [x: string]: any }) => {
         const result = {};
         for (const key in store) {
             if (store[key] && typeof store[key] === 'object' && '__v_isRef' in store[key]) {
@@ -67,21 +67,14 @@ vi.mock('../../../../stores', () => ({
 }));
 
 vi.mock('../../../../shared/utils', () => ({
-    openExternalLink: (...args: any[]) => mocks.openExternalLink(...args),
+    openExternalLink: (link: string) => mocks.openExternalLink(link),
 
-
-
-
-    getVRChatResolution: (...args: any[]) => mocks.getVRChatResolution(...args)
+    getVRChatResolution: (res: string) => mocks.getVRChatResolution(res)
 }));
 
 vi.mock('../../../../shared/constants', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         VRChatCameraResolutions: [
             { name: '1920x1080 (1080p)', width: 1920, height: 1080 },
@@ -101,7 +94,7 @@ vi.mock('vue-sonner', () => ({
 }));
 
 vi.mock('../../../../coordinators/gameCoordinator', () => ({
-    runSweepVRChatCacheFlow: (...args: any[]) => mocks.sweepVRChatCache(...args)
+    runSweepVRChatCacheFlow: (arg?: any) => mocks.sweepVRChatCache(arg)
 }));
 
 // Set global mocks for CefSharp-injected APIs

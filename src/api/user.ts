@@ -248,7 +248,7 @@ const userReq = {
         });
     },
 
-    getSelfProfile(): Promise<{ json: Json<PublicProfile>; params: {} }> {
+    getSelfProfile(): Promise<{ json: Json<PublicProfile>; params: any }> {
         return request(`profile/${getCurrentUserId()}`, {
             method: 'GET',
             params: {

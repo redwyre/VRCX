@@ -74,7 +74,7 @@ vi.mock('../../stores/avatar', () => ({
 }));
 
 vi.mock('../avatarCoordinator', () => ({
-    addAvatarWearTime: (...args: any[]) => mocks.addAvatarWearTime(...args)
+    addAvatarWearTime: (avatarId: string) => mocks.addAvatarWearTime(avatarId)
 }));
 
 vi.mock('../../stores/gameLog', () => ({
@@ -100,7 +100,7 @@ vi.mock('../../stores/location', () => ({
 }));
 
 vi.mock('../locationCoordinator', () => ({
-    runLastLocationResetFlow: (...args: any[]) => mocks.runLastLocationResetFlow(...args)
+    runLastLocationResetFlow: (gameLogDate?: any) => mocks.runLastLocationResetFlow(gameLogDate)
 }));
 
 vi.mock('../../stores/modal', () => ({

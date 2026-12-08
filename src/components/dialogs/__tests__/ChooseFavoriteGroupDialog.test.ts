@@ -51,11 +51,7 @@ vi.mock('../../../stores', () => ({
     useUserStore: () => ({ isLocalUserVrcPlusSupporter: ref(true) })
 }));
 vi.mock('../../../api', () => ({
-
-
-
-
-    favoriteRequest: { addFavorite: (...a: any[]) => mocks.addFavorite(...a) }
+    favoriteRequest: { addFavorite: (..._a: any[]) => mocks.addFavorite() }
 }));
 vi.mock('@/components/ui/dialog', () => ({
     Dialog: { template: '<div><slot /></div>' },
@@ -90,9 +86,6 @@ describe('ChooseFavoriteGroupDialog.vue', () => {
             visible: true,
             type: 'friend',
             objectId: 'usr_1',
-
-
-
 
             currentGroup: {
                 key: 'group_1',

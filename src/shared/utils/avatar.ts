@@ -2,12 +2,12 @@ import { replaceBioSymbols } from './base/string';
 import type { UnityPackage } from 'vrchat';
 
 /**
- * @param {object} args
- * @param {Map} cachedAvatarNames
+ * @param args
+ * @param cachedAvatarNames
  * @returns
  */
 
-function storeAvatarImage(args: object, cachedAvatarNames: Map<string, any>) {
+function storeAvatarImage(args: any, cachedAvatarNames: Map<string, any>) {
     const refCreatedAt = (args as any).json.versions[0];
     const fileCreatedAt = refCreatedAt.created_at;
     const fileId = (args as any).params.fileId;
@@ -28,10 +28,9 @@ function storeAvatarImage(args: object, cachedAvatarNames: Map<string, any>) {
 }
 
 /**
- * @param {string} avatar
- * @returns {string | null}
- */
-function parseAvatarUrl(avatar: string) {
+ * @param avatar
+ * @returns  */
+function parseAvatarUrl(avatar: string): string | null {
     const url = new URL(avatar);
     const urlPath = url.pathname;
     if (urlPath.substring(5, 13) === '/avatar/') {
@@ -42,9 +41,8 @@ function parseAvatarUrl(avatar: string) {
 }
 
 /**
- * @param {unknown} unityPackages
- * @returns {Record<'pc' | 'android' | 'ios', Partial<UnityPackage>>}
- */
+ * @param unityPackages
+ * @returns  */
 function getPlatformInfo(unityPackages: unknown): Record<'pc' | 'android' | 'ios', Partial<UnityPackage>> {
     let pc: Partial<UnityPackage> = {};
     let android: Partial<UnityPackage> = {};
@@ -76,11 +74,10 @@ function getPlatformInfo(unityPackages: unknown): Record<'pc' | 'android' | 'ios
 }
 
 /**
- * @param {string} unitySortNumber
- * @param {string} [sdkUnityVersion]
- * @returns {boolean}
- */
-function compareUnityVersion(unitySortNumber: string | number, sdkUnityVersion?: string) {
+ * @param unitySortNumber
+ * @param [sdkUnityVersion]
+ * @returns  */
+function compareUnityVersion(unitySortNumber: string | number, sdkUnityVersion?: string): boolean {
     if (!sdkUnityVersion) {
         console.error('No sdkUnityVersion provided');
         return false;

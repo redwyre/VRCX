@@ -25,13 +25,13 @@ vi.mock('../../../../stores', () => ({
         sharedFeedFilters: mocks.sharedFeedFilters
     }),
     useSharedFeedStore: () => ({
-        loadSharedFeed: (...a: any[]) => mocks.loadSharedFeed(...a)
+        loadSharedFeed: () => mocks.loadSharedFeed()
     })
 }));
 
 vi.mock('../../../../services/config', () => ({
     default: {
-        setString: (...a: any[]) => mocks.setString(...a)
+        setString: (key: string, value: string) => mocks.setString(key, value)
     }
 }));
 

@@ -32,10 +32,10 @@ import { useVRCXUpdaterStore } from '../stores/vrcxUpdater';
 import webApiService from '../services/webapi';
 
 /**
- * @param {object} json
- * @returns {object} Ref
+ * @param json
+ * @returns Ref
  */
-export function applyAvatar(json: object) {
+export function applyAvatar(json: any): any {
     const avatarStore = useAvatarStore();
     const favoriteStore = useFavoriteStore();
 
@@ -73,7 +73,7 @@ export function applyAvatar(json: object) {
 }
 
 /**
- * @param {string} avatarId
+ * @param avatarId
  * @param options
  * @returns
  */
@@ -167,9 +167,8 @@ export function showAvatarDialog(avatarId: string, options = {}) {
 }
 
 /**
- * @returns {Promise<void>}
- */
-export async function getAvatarHistory() {
+ * @returns  */
+export async function getAvatarHistory(): Promise<void> {
     const avatarStore = useAvatarStore();
     const userStore = useUserStore();
 
@@ -185,7 +184,7 @@ export async function getAvatarHistory() {
 }
 
 /**
- * @param {string} avatarId
+ * @param avatarId
  */
 export function addAvatarToHistory(avatarId: string) {
     if (!avatarId) {
@@ -239,10 +238,9 @@ export function promptClearAvatarHistory() {
 }
 
 /**
- * @param {string} imageUrl
- * @returns {Promise<{ ownerId: string; avatarName: string; fileCreatedAt?: string }>}
- */
-export async function getAvatarName(imageUrl: string) {
+ * @param imageUrl
+ * @returns  */
+export async function getAvatarName(imageUrl: string): Promise<{ ownerId: string; avatarName: string; fileCreatedAt?: string }> {
     const avatarStore = useAvatarStore();
 
     const fileId = extractFileId(imageUrl);
@@ -615,7 +613,7 @@ export async function preloadOwnAvatars() {
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function removeAvatarFromCache(id: string) {
     const avatarStore = useAvatarStore();

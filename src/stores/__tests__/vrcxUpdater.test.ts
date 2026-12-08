@@ -23,7 +23,7 @@ vi.mock('../../shared/utils', () => ({
 
 
 
-    changeLogRemoveLinks: (...args: any[]) => mocks.changeLogRemoveLinks(...args)
+    changeLogRemoveLinks: (text: string) => mocks.changeLogRemoveLinks(text)
 }));
 
 vi.mock('vue-sonner', () => ({

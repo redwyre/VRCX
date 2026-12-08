@@ -54,7 +54,7 @@ export const useInviteStore = defineStore('Invite', () => {
     });
 
     /**
-     * @param {'message' | 'request' | 'response' | 'requestResponse'} mode
+     * @param mode
      */
     function refreshInviteMessageTableData(mode: 'message' | 'request' | 'response' | 'requestResponse') {
         inviteMessagesRequest

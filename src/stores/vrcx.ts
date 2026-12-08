@@ -67,7 +67,7 @@ export const useVrcxStore = defineStore('Vrcx', () => {
         toVersion: 0
     });
     const databaseReadyForAutoLogin = ref(false);
-    /** @type {(value?: unknown) => void} */
+    
     let resolveDatabaseInit: (value?: unknown) => void = () => {};
     const databaseInitComplete = new Promise((resolve) => {
         resolveDatabaseInit = resolve;
@@ -210,35 +210,35 @@ export const useVrcxStore = defineStore('Vrcx', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setProxyServer(value: string) {
         proxyServer.value = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setIpcEnabled(value: boolean) {
         ipcEnabled.value = value;
     }
 
     /**
-     * @param {number} value
+     * @param value
      */
     function setClearVRCXCacheFrequency(value: number) {
         clearVRCXCacheFrequency.value = value;
     }
 
     /**
-     * @param {number} value
+     * @param value
      */
     function setMaxTableSize(value: number) {
         maxTableSize.value = value;
     }
 
     /**
-     * @param {number} value
+     * @param value
      */
     function setSearchLimit(value: number) {
         searchLimit.value = value;
@@ -495,7 +495,7 @@ export const useVrcxStore = defineStore('Vrcx', () => {
      * This function is called by .NET(CefCustomDragHandler#CefCustomDragHandler) when a file is dragged over a drop
      * zone in the app window.
      *
-     * @param {string} filePath - The full path to the file being dragged into the window
+     * @param filePath - The full path to the file being dragged into the window
      */
     function dragEnterCef(filePath: string) {
         currentlyDroppingFile.value = filePath;
@@ -643,7 +643,7 @@ export const useVrcxStore = defineStore('Vrcx', () => {
      * @param name
      */
     async function backupVrcRegistry(name: string) {
-        let regJson;
+        let regJson: string;
         try {
             if (WINDOWS) {
                 regJson = await (AppApi as any).GetVRChatRegistry();

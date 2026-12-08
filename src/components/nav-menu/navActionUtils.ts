@@ -1,17 +1,17 @@
 /**
- * @param {object | null | undefined} entry
- * @returns {boolean}
+ * @param entry
+ * @returns 
  */
-export function isNavEntryActionable(entry: object | null | undefined) {
+export function isNavEntryActionable(entry: any | null | undefined): boolean {
     return Boolean((entry as any)?.routeName || (entry as any)?.action || (entry as any)?.path);
 }
 
 /**
- * @param {object} router
- * @param {string} routeName
- * @param {object | undefined} routeParams
+ * @param router
+ * @param routeName
+ * @param routeParams
  */
-export function navigateToRoute(router: object, routeName: string, routeParams: object | undefined = undefined) {
+export function navigateToRoute(router: any, routeName: string, routeParams: any | undefined = undefined) {
     if (!routeName) {
         return;
     }
@@ -25,13 +25,13 @@ export function navigateToRoute(router: object, routeName: string, routeParams: 
 }
 
 /**
- * @param {object | null | undefined} entry
- * @param {object} deps
- * @param {object} deps.router
- * @param {Function} deps.directAccessPaste
+ * @param entry
+ * @param deps
+ * @param deps.router
+ * @param deps.directAccessPaste
  */
-export function triggerNavEntryAction(entry: object | null | undefined, { router, directAccessPaste }: {
-    router: object;
+export function triggerNavEntryAction(entry: any | null | undefined, { router, directAccessPaste }: {
+    router: any;
     directAccessPaste: Function;
 }) {
     if (!entry) {

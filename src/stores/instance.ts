@@ -88,7 +88,6 @@ export const useInstanceStore = defineStore('Instance', () => {
         fileAnalysis: {} as VrcxFileAnalysis
     });
 
-    /** @type {Ref<any>} */
     const currentInstanceLocation: Ref<any> = ref({});
 
     const queuedInstances = reactive(new Map());
@@ -199,14 +198,14 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setPreviousInstancesInfoDialogVisible(value: boolean) {
         previousInstancesInfoDialog.value.visible = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setPreviousInstancesListDialogVisible(value: boolean) {
         previousInstancesListDialog.value.visible = value;
@@ -450,10 +449,10 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {object} json
-     * @returns {object} Ref
+     * @param json
+     * @returns Ref
      */
-    function applyInstance(json: object) {
+    function applyInstance(json: any): any {
         if (!(json as any)?.id) {
             return null;
         }
@@ -531,11 +530,11 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {string} worldId
-     * @param {any} options
-     * @returns {Promise<{ json: any; params } | null>}
+     * @param worldId
+     * @param options
+     * @returns
      */
-    async function createNewInstance(worldId: string = '', options?: any) {
+    async function createNewInstance(worldId: string = '', options?: any): Promise<{ json: any; params: any } | null> {
         let D = options;
 
         if (!D) {
@@ -818,7 +817,7 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {object} inputInstances
+     * @param inputInstances
      */
     function applyGroupDialogInstances(inputInstances?: Array<Record<string, any>>) {
         let ref;
@@ -990,7 +989,7 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {string} instanceId
+     * @param instanceId
      */
     function removeQueuedInstance(instanceId: string) {
         const ref = queuedInstances.get(instanceId);
@@ -1001,7 +1000,7 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {string} instanceId
+     * @param instanceId
      */
     function applyQueuedInstance(instanceId: string) {
         queuedInstances.forEach((ref) => {
@@ -1040,7 +1039,7 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {string} instanceId
+     * @param instanceId
      */
     function instanceQueueReady(instanceId: string) {
         const ref = queuedInstances.get(instanceId);
@@ -1077,12 +1076,12 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     /**
-     * @param {string} instanceId
-     * @param {number} position
-     * @param {number} queueSize
-     * @returns {Promise<void>}
+     * @param instanceId
+     * @param position
+     * @param queueSize
+     * @returns
      */
-    async function instanceQueueUpdate(instanceId: string, position: number, queueSize: number) {
+    async function instanceQueueUpdate(instanceId: string, position: number, queueSize: number): Promise<void> {
         let ref = queuedInstances.get(instanceId);
         if (typeof ref === 'undefined') {
             ref = {

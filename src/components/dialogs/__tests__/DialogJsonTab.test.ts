@@ -7,12 +7,8 @@ const { mockDownloadAndSaveJson } = vi.hoisted(() => ({
     mockDownloadAndSaveJson: vi.fn()
 }));
 vi.mock('../../../shared/utils', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         downloadAndSaveJson: mockDownloadAndSaveJson
     };
@@ -41,12 +37,8 @@ vi.mock('../../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),

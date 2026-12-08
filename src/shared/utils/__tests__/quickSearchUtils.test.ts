@@ -79,7 +79,7 @@ describe('searchFriends', () => {
      * @param memo
      * @param note
      */
-    function makeFriend(id: string, name: string, memo = '', note = '') {
+    function makeFriend(id: string, name: string, memo = '', note = ''): [string, any] {
         return [
             id,
             {

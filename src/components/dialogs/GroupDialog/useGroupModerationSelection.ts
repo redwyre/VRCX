@@ -1,17 +1,17 @@
 export function useGroupModerationSelection(groupMemberModeration: any) {
     /**
-     * @param {string} userId
-     * @param {object} user
+     * @param userId
+     * @param user
      */
-    function setSelectedUsers(userId: string, user: object) {
+    function setSelectedUsers(userId: string, user: any) {
         if (!user) return;
         groupMemberModeration.selectedUsers[userId] = user;
         groupMemberModeration.selectedUsersArray = Object.values(groupMemberModeration.selectedUsers);
     }
 
     /**
-     * @param {string | null} userId
-     * @param {boolean} isAll
+     * @param userId
+     * @param isAll
      */
     function deselectedUsers(userId: string | null, isAll: boolean = false) {
         if (isAll) {
@@ -37,9 +37,9 @@ export function useGroupModerationSelection(groupMemberModeration: any) {
     }
 
     /**
-     * @param {object} row
+     * @param row
      */
-    function onSelectionChange(row: object) {
+    function onSelectionChange(row: any) {
         if ((row as any).$selected && !groupMemberModeration.selectedUsers[(row as any).userId]) {
             setSelectedUsers((row as any).userId, row);
         } else if (!(row as any).$selected && groupMemberModeration.selectedUsers[(row as any).userId]) {
@@ -50,7 +50,7 @@ export function useGroupModerationSelection(groupMemberModeration: any) {
     /**
      * Deselect a user across all tables.
      *
-     * @param {string} [userId] - If omitted, deselects all rows in all tables
+     * @param [userId] - If omitted, deselects all rows in all tables
      */
     function deselectInTables(userId?: string) {
         const allTables = [
@@ -78,9 +78,9 @@ export function useGroupModerationSelection(groupMemberModeration: any) {
     }
 
     /**
-     * @param {object} user
+     * @param user
      */
-    function deleteSelectedUser(user: object) {
+    function deleteSelectedUser(user: any) {
         deselectedUsers((user as any).userId);
         deselectInTables((user as any).userId);
     }
@@ -93,7 +93,7 @@ export function useGroupModerationSelection(groupMemberModeration: any) {
     /**
      * Select all rows in a given table data array.
      *
-     * @param {Array} tableData
+     * @param tableData
      */
     function selectAll(tableData: Array<any>) {
         tableData.forEach((row) => {

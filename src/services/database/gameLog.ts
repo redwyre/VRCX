@@ -990,10 +990,10 @@ const gameLog = {
     /**
      * Lookup the game log database for a specific search term
      *
-     * @param {string} search The search term
-     * @param {Array} filters The filters to apply
-     * @param {Array} [vipList] The list of VIP users
-     * @returns {Promise<any[]>} The game log data
+     * @param search The search term
+     * @param filters The filters to apply
+     * @param [vipList] The list of VIP users
+     * @returns The game log data
      */
 
     async searchGameLogDatabase(
@@ -1001,7 +1001,7 @@ const gameLog = {
         filters: Array<any>,
         vipList?: Array<any>,
         maxEntries = dbVars.searchTableSize
-    ) {
+    ): Promise<any[]> {
         if (search.startsWith('wrld_') || search.startsWith('grp_')) {
             return this.getGameLogByLocation(search, filters, vipList);
         }
@@ -1387,10 +1387,9 @@ const gameLog = {
     },
 
     /**
-     * @param {string} location
-     * @returns {Promise<{ created_at: string; display_name: string; user_id: string; time: number }[]>}
-     */
-    async getPlayerDetailFromInstance(location: string) {
+     * @param location
+     * @returns      */
+    async getPlayerDetailFromInstance(location: string): Promise<{ created_at: string; display_name: string; user_id: string; time: number }[]> {
         const entries: { created_at: any; display_name: any; user_id: any; time: any }[] = [];
         await sqliteService.execute(
             (dbRow: any) => {
@@ -1459,11 +1458,10 @@ const gameLog = {
      * Each row has created_at (leave time) and time (duration in ms)
      * Session start = created_at - time, Session end = created_at
      *
-     * @param {number} [fromDays=0] - How many days back to start (0 = all time). Default is `0`
-     * @param {number} [toDays=0] - How many days back to stop (0 = now). Default is `0`
-     * @returns {Promise<{ created_at: string; time: number }[]>}
-     */
-    async getCurrentUserOnlineSessions(fromDays: number = 0, toDays: number = 0) {
+     * @param [fromDays=0] - How many days back to start (0 = all time). Default is `0`
+     * @param [toDays=0] - How many days back to stop (0 = now). Default is `0`
+     * @returns      */
+    async getCurrentUserOnlineSessions(fromDays: number = 0, toDays: number = 0): Promise<{ created_at: string; time: number }[]> {
         const data: { created_at: any; time: any }[] = [];
         const now = new Date();
         const params: { '@fromDate'?: string; '@toDate'?: string } = {};
@@ -1504,11 +1502,10 @@ const gameLog = {
     /**
      * Get current user's online sessions after a given timestamp (incremental).
      *
-     * @param {string} afterCreatedAt - Only return rows created after this timestamp
-     * @param {boolean} [inclusive=false] - If true, use >= instead of > to re-read the last record. Default is `false`
-     * @returns {Promise<{ created_at: string; time: number }[]>}
-     */
-    async getCurrentUserOnlineSessionsAfter(afterCreatedAt: string, inclusive: boolean = false) {
+     * @param afterCreatedAt - Only return rows created after this timestamp
+     * @param [inclusive=false] - If true, use >= instead of > to re-read the last record. Default is `false`
+     * @returns      */
+    async getCurrentUserOnlineSessionsAfter(afterCreatedAt: string, inclusive: boolean = false): Promise<{ created_at: string; time: number }[]> {
         const data: { created_at: any; time: any }[] = [];
         const op = inclusive ? '>=' : '>';
         await sqliteService.execute(
@@ -1526,18 +1523,17 @@ const gameLog = {
      * Get current user's top visited worlds from gamelog_location.
      * Groups by world_id and aggregates visit count and total time.
      *
-     * @param {number} [days] - Number of days to look back. Omit or 0 for all time.
-     * @param {number} [limit=5] - Maximum number of worlds to return. Default is `5`
-     * @param {'time' | 'count'} [sortBy='time'] - Sort by total time or visit count. Default is `'time'`
-     * @param {string} [excludeWorldId=''] - Optional world ID to exclude from results. Default is `''`
-     * @returns {Promise<{ worldId: string; worldName: string; visitCount: number; totalTime: number }[]>}
-     */
+     * @param [days] - Number of days to look back. Omit or 0 for all time.
+     * @param [limit=5] - Maximum number of worlds to return. Default is `5`
+     * @param [sortBy='time'] - Sort by total time or visit count. Default is `'time'`
+     * @param [excludeWorldId=''] - Optional world ID to exclude from results. Default is `''`
+     * @returns      */
     async getMyTopWorlds(
         days: number = 0,
         limit: number = 5,
         sortBy: 'time' | 'count' = 'time',
         excludeWorldId: string = ''
-    ) {
+    ): Promise<{ worldId: string; worldName: string; visitCount: number; totalTime: number }[]> {
         const results: { worldId: any; worldName: any; visitCount: any; totalTime: any }[] = [];
         const whereClause = days > 0 ? `AND created_at >= datetime('now', @daysOffset)` : '';
         const excludeClause = excludeWorldId ? 'AND world_id != @excludeWorldId' : '';
@@ -1594,8 +1590,8 @@ const gameLog = {
     },
 
     /**
-     * @param {string} startDate: Utc string of startOfDay
-     * @param {string} endDate: Utc string endOfDay
+     * @param startDate: Utc string of startOfDay
+     * @param endDate: Utc string endOfDay
      * @param startDate
      * @param endDate
      * @returns
@@ -1657,9 +1653,8 @@ const gameLog = {
     /**
      * Get the All Date of Instance Activity for the current user
      *
-     * @returns {Promise<string[]>}
-     */
-    async getDateOfInstanceActivity() {
+     * @returns      */
+    async getDateOfInstanceActivity(): Promise<string[]> {
         let result: any = [];
         await sqliteService.execute(
             (row: any) => {
@@ -1780,21 +1775,20 @@ const gameLog = {
     /**
      * Get Location segments paginated by cursor (id DESC).
      *
-     * @param {number | null} beforeId - Cursor: only return rows with id < beforeId. null = latest.
-     * @param {number} limit - How many segments to fetch.
-     * @returns {Promise<
-     *     {
-     *         id: number;
-     *         created_at: string;
-     *         location: string;
-     *         worldId: string;
-     *         worldName: string;
-     *         time: number;
-     *         groupName: string;
-     *     }[]
-     * >}
-     */
-    async getSessionsLocationSegments(beforeId: number | null, limit: number) {
+     * @param beforeId - Cursor: only return rows with id < beforeId. null = latest.
+     * @param limit - How many segments to fetch.
+     * @returns      */
+    async getSessionsLocationSegments(beforeId: number | null, limit: number): Promise<
+    {
+        id: number;
+        created_at: string;
+        location: string;
+        worldId: string;
+        worldName: string;
+        time: number;
+        groupName: string;
+    }[]
+> {
         const data: {
             id: any;
             created_at: any;
@@ -1836,12 +1830,11 @@ const gameLog = {
      * Get join/leave and video_play events for a set of location tags within a date range.
      * Excludes the current user's own join/leave.
      *
-     * @param {string[]} locationTags - Location values to match
-     * @param {string} afterDate - ISO date (inclusive lower bound)
-     * @param {string} beforeDate - ISO date (inclusive upper bound, with padding)
-     * @returns {Promise<object[]>}
-     */
-    async getSessionsEventsForSegments(locationTags: string[], afterDate: string, beforeDate: string) {
+     * @param locationTags - Location values to match
+     * @param afterDate - ISO date (inclusive lower bound)
+     * @param beforeDate - ISO date (inclusive upper bound, with padding)
+     * @returns      */
+    async getSessionsEventsForSegments(locationTags: string[], afterDate: string, beforeDate: string): Promise<any[]> {
         if (!locationTags || locationTags.length === 0) return [];
 
         const data: {
@@ -1921,11 +1914,10 @@ const gameLog = {
      * Get Location segments from a given date onwards (for anchor jumps).
      * Returns segments with created_at >= sinceDate, capped by limit, ordered id DESC.
      *
-     * @param {string} sinceDate - ISO date string
-     * @param {number} limit - Max segments to return
-     * @returns {Promise<object[]>}
-     */
-    async getSessionsLocationSegmentsByAnchor(sinceDate: string, limit: number) {
+     * @param sinceDate - ISO date string
+     * @param limit - Max segments to return
+     * @returns      */
+    async getSessionsLocationSegmentsByAnchor(sinceDate: string, limit: number): Promise<any[]> {
         const data: {
             id: any;
             created_at: any;

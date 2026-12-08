@@ -7,12 +7,12 @@ vi.mock('../../services/appConfig', () => ({
     AppDebug: {
         debugWebRequests: false
     },
-    logWebRequest: (...args: any[]) => mockLogWebRequest(...args),
+    logWebRequest: (tag: string, target: string | unknown[], ...rest: any[]) => mockLogWebRequest(tag, target, ...rest),
 
 
 
 
-    withQueryLog: (...args: any[]) => mockWithQueryLog(...args)
+    withQueryLog: (fn: () => Promise<any>) => mockWithQueryLog(fn)
 }));
 
 import {
@@ -160,7 +160,7 @@ describe('entity query cache helpers', () => {
     });
 
     test('patch and refetch invalidates only active queries for that key', async () => {
-        const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue();
+        const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries').mockResolvedValue(undefined);
 
         const queryKey = ['avatar', 'avtr_1'];
         await patchAndRefetchActiveQuery({

@@ -29,7 +29,7 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual: any = await importOriginal();
     const { ref } = require('vue');
     return {
 
@@ -141,9 +141,9 @@ const MOCK_GALLERY_IMAGES = {
 };
 
 /**
- * @param {object} overrides
+ * @param overrides
  */
-function mountComponent(overrides: object = {}) {
+function mountComponent(overrides: any = {}) {
     const pinia = createTestingPinia({
         stubActions: false
     });

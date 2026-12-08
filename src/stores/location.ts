@@ -13,13 +13,7 @@ export const useLocationStore = defineStore('Location', () => {
     const lastLocationDestinationTime = ref(0);
 
     /**
-     * @param {{
-     *     date: number | null;
-     *     location: string;
-     *     name: string;
-     *     playerList: Map<any, any>;
-     *     friendList: Map<any, any>;
-     * }} value
+     * @param value
      */
     function setLastLocation(value: { date: number | null; location: string; name: string; playerList: Map<any, any>; friendList: Map<any, any>; }) {
 
@@ -30,21 +24,21 @@ export const useLocationStore = defineStore('Location', () => {
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setLastLocationLocation(value: string) {
         lastLocation.value.location = value;
     }
 
     /**
-     * @param {string} value
+     * @param value
      */
     function setLastLocationDestination(value: string) {
         lastLocationDestination.value = value;
     }
 
     /**
-     * @param {number} value
+     * @param value
      */
     function setLastLocationDestinationTime(value: number) {
         lastLocationDestinationTime.value = value;

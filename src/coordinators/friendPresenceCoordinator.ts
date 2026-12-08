@@ -11,16 +11,16 @@ import { userRequest } from '../api';
 import { watchState } from '../services/watchState';
 
 /**
- * @param {object} ctx
- * @param {string} newState
- * @param {string} location
- * @param {number} $location_at
- * @param {object} [options] Test seams.
- * @param {function} [options.now] Timestamp provider.
- * @param {function} [options.nowIso] ISO timestamp provider.
+ * @param ctx
+ * @param newState
+ * @param location
+ * @param $location_at
+ * @param [options] Test seams.
+ * @param [options.now] Timestamp provider.
+ * @param [options.nowIso] ISO timestamp provider.
  */
 export async function runUpdateFriendDelayedCheckFlow(
-    ctx: object,
+    ctx: any,
     newState: string,
     location: string,
     $location_at: number,
@@ -128,11 +128,11 @@ export async function runUpdateFriendDelayedCheckFlow(
 /**
  * Handles immediate friend presence updates and pending-offline orchestration.
  *
- * @param {string} id Friend id.
- * @param {string | undefined} stateInput Optional incoming state.
- * @param {object} [options] Test seams.
- * @param {function} [options.now] Timestamp provider.
- * @param {function} [options.nowIso] ISO timestamp provider.
+ * @param id Friend id.
+ * @param stateInput Optional incoming state.
+ * @param [options] Test seams.
+ * @param [options.now] Timestamp provider.
+ * @param [options.nowIso] ISO timestamp provider.
  */
 export async function runUpdateFriendFlow(
     id: string,
@@ -260,9 +260,9 @@ export async function runUpdateFriendFlow(
 /**
  * Processes pending-offline entries and executes delayed transitions.
  *
- * @param {object} [options] Test seams.
- * @param {function} [options.now] Timestamp provider.
- * @param {function} [options.nowIso] ISO timestamp provider.
+ * @param [options] Test seams.
+ * @param [options.now] Timestamp provider.
+ * @param [options.nowIso] ISO timestamp provider.
  */
 export async function runPendingOfflineTickFlow({
     now = Date.now,

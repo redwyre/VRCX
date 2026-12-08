@@ -29,6 +29,15 @@ let webSocketClosedGracefully = true;
 
 const refreshOwnedItems = debounce(() => useUserStore().getAllProductPurchases(), 5000);
 
+// if getting circular dependency issues
+// let _refreshOwnedItems: (() => void) | null = null;
+// const refreshOwnedItems = () => {
+//     if (!_refreshOwnedItems) {
+//         _refreshOwnedItems = debounce(() => useUserStore().getAllProductPurchases(), 5000);
+//     }
+//     _refreshOwnedItems();
+// };
+
 /**
  * Reactive WebSocket state for status bar telemetry.
  * - connected: whether the WS is currently open
@@ -61,10 +70,10 @@ export function initWebsocket() {
 }
 
 /**
- * @param {string} token
- * @returns {void}
+ * @param token
+ * @returns
  */
-function connectWebSocket(token: string) {
+function connectWebSocket(token: string): void {
     const userStore = useUserStore();
     const notificationStore = useNotificationStore();
     const friendStore = useFriendStore();
@@ -110,13 +119,7 @@ function connectWebSocket(token: string) {
             toast.dismiss(AppDebug.errorNoty);
         }
 
-
-
-
         AppDebug.errorNoty = toast.error('WebSocket Error');
-
-
-
 
         socket.onclose(
             new CloseEvent('close', {
@@ -160,9 +163,9 @@ function connectWebSocket(token: string) {
 }
 
 /**
- * @returns {void}
+ * @returns
  */
-export function closeWebSocket() {
+export function closeWebSocket(): void {
     const socket = webSocket;
     if (socket === null) {
         return;
@@ -178,9 +181,9 @@ export function closeWebSocket() {
 }
 
 /**
- * @returns {void}
+ * @returns
  */
-export function reconnectWebSocket() {
+export function reconnectWebSocket(): void {
     if (!watchState.isLoggedIn || !watchState.isFriendsLoaded) {
         return;
     }
@@ -189,9 +192,9 @@ export function reconnectWebSocket() {
 }
 
 /**
- * @param {object} args
+ * @param args
  */
-function handlePipeline(args: object) {
+function handlePipeline(args: any) {
     const userStore = useUserStore();
 
     const galleryStore = useGalleryStore();
@@ -206,9 +209,6 @@ function handlePipeline(args: object) {
         if (AppDebug.errorNoty) {
             toast.dismiss(AppDebug.errorNoty);
         }
-
-
-
 
         AppDebug.errorNoty = toast.error(`WebSocket Error: ${err}`);
         return;

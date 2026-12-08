@@ -9,10 +9,9 @@ const THEME_COLOR_LIMITS = Object.freeze({
 });
 
 /**
- * @param {object} ctx
- * @returns {string | null}
- */
-function userOnlineForTimestamp(ctx: object) {
+ * @param ctx
+ * @returns  */
+function userOnlineForTimestamp(ctx: any): string | null {
     if ((ctx as any).ref.state === 'online' && (ctx as any).ref.$online_for) {
         return new Date((ctx as any).ref.$online_for).toJSON();
     } else if ((ctx as any).ref.state === 'active' && (ctx as any).ref.$active_for) {
@@ -24,7 +23,7 @@ function userOnlineForTimestamp(ctx: object) {
 }
 
 /**
- * @param {string} language
+ * @param language
  * @returns
  */
 function languageClass(language: string) {
@@ -39,8 +38,8 @@ function languageClass(language: string) {
 }
 
 /**
- * @param {string} userId
- * @param {boolean} isDarkMode
+ * @param userId
+ * @param isDarkMode
  * @returns
  */
 async function getNameColour(userId: string, isDarkMode: boolean) {
@@ -49,10 +48,9 @@ async function getNameColour(userId: string, isDarkMode: boolean) {
 }
 
 /**
- * @param {string} value
- * @returns {string | null}
- */
-function normalizeProfileHex(value: string) {
+ * @param value
+ * @returns  */
+function normalizeProfileHex(value: string): string | null {
     const hex = String(value || '')
         .trim()
         .replace(/^#/, '')
@@ -64,10 +62,9 @@ function normalizeProfileHex(value: string) {
 }
 
 /**
- * @param {string} hex
- * @returns {{ r: number; g: number; b: number } | null}
- */
-function hexToRgb(hex: string) {
+ * @param hex
+ * @returns  */
+function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
     const match = /^#?([0-9a-f]{6})$/i.exec(hex);
     if (!match) {
         return null;
@@ -81,10 +78,9 @@ function hexToRgb(hex: string) {
 }
 
 /**
- * @param {{ r: number; g: number; b: number }} rgb
- * @returns {string}
- */
-function rgbToHex(rgb: { r: number; g: number; b: number }) {
+ * @param rgb
+ * @returns  */
+function rgbToHex(rgb: { r: number; g: number; b: number }): string {
     const toHex = (value: number) => {
         const n = Math.max(0, Math.min(255, Math.round(value)));
         return n.toString(16).padStart(2, '0');
@@ -93,10 +89,9 @@ function rgbToHex(rgb: { r: number; g: number; b: number }) {
 }
 
 /**
- * @param {{ r: number; g: number; b: number }} rgb
- * @returns {number}
- */
-function getRelativeLuminance(rgb: { r: number; g: number; b: number }) {
+ * @param rgb
+ * @returns  */
+function getRelativeLuminance(rgb: { r: number; g: number; b: number }): number {
     const channel = (value: number) => {
         const normalized = value / 255;
         if (normalized <= 0.03928) {
@@ -111,12 +106,11 @@ function getRelativeLuminance(rgb: { r: number; g: number; b: number }) {
 }
 
 /**
- * @param {{ r: number; g: number; b: number }} from
- * @param {{ r: number; g: number; b: number }} to
- * @param {number} weight
- * @returns {{ r: number; g: number; b: number }}
- */
-function mixRgb(from: { r: number; g: number; b: number }, to: { r: number; g: number; b: number }, weight: number) {
+ * @param from
+ * @param to
+ * @param weight
+ * @returns  */
+function mixRgb(from: { r: number; g: number; b: number }, to: { r: number; g: number; b: number }, weight: number): { r: number; g: number; b: number } {
     return {
         r: from.r + (to.r - from.r) * weight,
         g: from.g + (to.g - from.g) * weight,
@@ -125,12 +119,11 @@ function mixRgb(from: { r: number; g: number; b: number }, to: { r: number; g: n
 }
 
 /**
- * @param {string} colorValue
- * @param {string} fallback
- * @param {boolean} isDarkMode
- * @returns {string}
- */
-function getReadableProfileThemeColor(colorValue: string, fallback: string, isDarkMode: boolean) {
+ * @param colorValue
+ * @param fallback
+ * @param isDarkMode
+ * @returns  */
+function getReadableProfileThemeColor(colorValue: string, fallback: string, isDarkMode: boolean): string {
     const normalized = normalizeProfileHex(colorValue);
     if (!normalized) {
         return fallback;
@@ -160,10 +153,9 @@ function getReadableProfileThemeColor(colorValue: string, fallback: string, isDa
 }
 
 /**
- * @param {string} colorValue
- * @returns {string}
- */
-function invertHexColor(colorValue: string) {
+ * @param colorValue
+ * @returns  */
+function invertHexColor(colorValue: string): string {
     const normalized = normalizeProfileHex(colorValue);
     if (!normalized) {
         return colorValue;
@@ -181,15 +173,15 @@ function invertHexColor(colorValue: string) {
 }
 
 /**
- * @param {object} user
- * @param {boolean} pendingOffline
- * @param {object} currentUser - Current user object from useUserStore
+ * @param user
+ * @param pendingOffline
+ * @param currentUser - Current user object from useUserStore
  * @returns
  */
 function userStatusClass(
-    user: object,
+    user: any,
     pendingOffline: boolean = false,
-    currentUser: object
+    currentUser: any
 ): Record<string, boolean> | null {
     const style = {
         'status-icon': true
@@ -282,10 +274,9 @@ function userStatusClass(
 }
 
 /**
- * @param {string} status
- * @returns {object}
- */
-function statusClass(status: string) {
+ * @param status
+ * @returns  */
+function statusClass(status: string): any {
     if (typeof status === 'undefined') {
         return null;
     }
@@ -311,12 +302,12 @@ function statusClass(status: string) {
 }
 
 /**
- * @param {object} user - User Ref Object
- * @param {boolean} isIcon - Is use for icon (about 40x40)
- * @param {string} resolution - Requested icon resolution (default 128),
- * @returns {string} - Img url
+ * @param user - User Ref Object
+ * @param isIcon - Is use for icon (about 40x40)
+ * @param resolution - Requested icon resolution (default 128),
+ * @returns - Img url
  */
-function userImage(user: object, isIcon: boolean = false, resolution: string = '128') {
+function userImage(user: any, isIcon: boolean = false, resolution: string = '128'): string {
     if (!user) {
         return '';
     }
@@ -345,10 +336,9 @@ function userImage(user: object, isIcon: boolean = false, resolution: string = '
 }
 
 /**
- * @param {object} user
- * @returns {string | any}
- */
-function userImageFull(user: object) {
+ * @param user
+ * @returns  */
+function userImageFull(user: any): string | any {
     if (!user) {
         return '';
     }
@@ -362,10 +352,9 @@ function userImageFull(user: object) {
 }
 
 /**
- * @param {string} user
- * @returns {any | string}
- */
-function parseUserUrl(user: string) {
+ * @param user
+ * @returns  */
+function parseUserUrl(user: string): any | string {
     const url = new URL(user);
     const urlPath = url.pathname;
     if (urlPath.substring(5, 11) === '/user/') {
@@ -377,17 +366,16 @@ function parseUserUrl(user: string) {
 /**
  * Find a user object from cachedUsers by displayName.
  *
- * @param {Map} cachedUsers
- * @param {string} displayName
- * @param {Map<string, Set<string>>} [cachedUserIdsByDisplayName]
- * @returns {object | undefined}
- */
+ * @param cachedUsers
+ * @param displayName
+ * @param [cachedUserIdsByDisplayName]
+ * @returns  */
 
 function findUserByDisplayName(
     cachedUsers: Map<string, any>,
     displayName: string,
     cachedUserIdsByDisplayName?: Map<string, Set<string>>
-) {
+): any | undefined {
     const indexedUserIds = cachedUserIdsByDisplayName?.get(displayName);
     if (indexedUserIds) {
         for (const userId of indexedUserIds) {

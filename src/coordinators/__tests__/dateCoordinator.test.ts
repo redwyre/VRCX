@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('../../stores', () => ({
-    useAppearanceSettingsStore: (...args: any[]) => mocks.useAppearanceSettingsStore(...args)
+    useAppearanceSettingsStore: () => mocks.useAppearanceSettingsStore()
 }));
 
 import { formatDateFilter } from '../dateCoordinator';

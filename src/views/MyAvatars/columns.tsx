@@ -282,7 +282,7 @@ export function getColumns({ onShowAvatarDialog, onContextMenuAction, currentAva
         },
         {
             id: 'pcPerf',
-            accessorFn: (row: { unityPackages: object }) =>
+            accessorFn: (row: { unityPackages: any }) =>
                 (getPlatformInfo(row.unityPackages)?.pc as any)?.performanceRating ?? '',
             header: ({ column }: any) =>
                 sortButton({
@@ -299,7 +299,7 @@ export function getColumns({ onShowAvatarDialog, onContextMenuAction, currentAva
         },
         {
             id: 'androidPerf',
-            accessorFn: (row: { unityPackages: object }) =>
+            accessorFn: (row: { unityPackages: any }) =>
                 (getPlatformInfo(row.unityPackages)?.android as any)?.performanceRating ?? '',
             header: ({ column }: any) =>
                 sortButton({
@@ -316,7 +316,7 @@ export function getColumns({ onShowAvatarDialog, onContextMenuAction, currentAva
         },
         {
             id: 'iosPerf',
-            accessorFn: (row: { unityPackages: object }) =>
+            accessorFn: (row: { unityPackages: any }) =>
                 (getPlatformInfo(row.unityPackages)?.ios as any)?.performanceRating ?? '',
             header: ({ column }: any) =>
                 sortButton({

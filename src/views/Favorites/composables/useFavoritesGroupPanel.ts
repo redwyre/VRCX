@@ -2,16 +2,15 @@ import { computed, ref } from 'vue';
 import type { Ref } from 'vue';
 
 /**
- * @param {object} options
- * @param {Ref<Array>} options.remoteGroups - Remote groups ref
- * @param {Ref<Array>} options.localGroups - Local groups ref (string keys)
- * @param {Ref<object>} options.localFavorites - Local favorites map { groupKey: items[] }
- * @param {Function} options.clearSelection - Callback to clear entity selection
- * @param {Array} [options.placeholders] - Placeholder groups when remote data not yet loaded
- * @param {boolean} [options.hasHistory] - Whether history group type is supported (Avatar only)
- * @param {Ref<Array>} [options.historyItems] - Items for history group
- * @returns {object}
- */
+ * @param options
+ * @param options.remoteGroups - Remote groups ref
+ * @param options.localGroups - Local groups ref (string keys)
+ * @param options.localFavorites - Local favorites map { groupKey: items[] }
+ * @param options.clearSelection - Callback to clear entity selection
+ * @param [options.placeholders] - Placeholder groups when remote data not yet loaded
+ * @param [options.hasHistory] - Whether history group type is supported (Avatar only)
+ * @param [options.historyItems] - Items for history group
+ * @returns  */
 export function useFavoritesGroupPanel(options: {
     remoteGroups: Ref<Array<any>>;
     localGroups: Ref<Array<any>>;
@@ -20,7 +19,7 @@ export function useFavoritesGroupPanel(options: {
     placeholders?: Array<any>;
     hasHistory?: boolean;
     historyItems?: Ref<Array<any>>;
-}) {
+}): any {
     const {
         remoteGroups,
         localGroups,
@@ -87,7 +86,7 @@ export function useFavoritesGroupPanel(options: {
      * @param options {object}
      * @param opts {object}
      */
-    function selectGroup(type: string, key: string, opts: object = {}) {
+    function selectGroup(type: string, key: string, opts: any = {}) {
         if ((selectedGroup.value as any)?.type === type && (selectedGroup.value as any)?.key === key) {
             return;
         }
@@ -102,17 +101,15 @@ export function useFavoritesGroupPanel(options: {
     /**
      * @param type {string}
      * @param key {string}
-     * @returns {boolean}
-     */
-    function isGroupActive(type: string, key: string) {
+     * @returns      */
+    function isGroupActive(type: string, key: string): boolean {
         return (selectedGroup.value as any)?.type === type && (selectedGroup.value as any)?.key === key;
     }
 
     /**
      * @param group {object}
-     * @returns {boolean}
-     */
-    function isGroupAvailable(group: object) {
+     * @returns      */
+    function isGroupAvailable(group: any): boolean {
         if (!group) {
             return false;
         }
@@ -132,9 +129,8 @@ export function useFavoritesGroupPanel(options: {
     }
 
     /**
-     * @returns {void}
-     */
-    function selectDefaultGroup() {
+     * @returns      */
+    function selectDefaultGroup(): void {
         if (!hasUserSelectedGroup.value && placeholders.length) {
             const remote =
                 remoteGroups.value.find((group) => group.count > 0) || remoteGroups.value[0] || placeholders[0];
@@ -162,9 +158,8 @@ export function useFavoritesGroupPanel(options: {
     }
 
     /**
-     * @returns {void}
-     */
-    function ensureSelectedGroup() {
+     * @returns      */
+    function ensureSelectedGroup(): void {
         if (selectedGroup.value && isGroupAvailable(selectedGroup.value)) {
             return;
         }

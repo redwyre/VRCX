@@ -6,13 +6,12 @@ import { i18n } from '../../plugins/i18n';
  * This is the single source of truth for notification message content,
  * used by desktop toast, XS overlay, OVRT overlay, and TTS.
  *
- * @param {object} noty - The notification object
- * @param {string} message - Pre-built invite/request message string
- * @param {string} [displayNameOverride] - Optional override for the display
+ * @param noty - The notification object
+ * @param message - Pre-built invite/request message string
+ * @param [displayNameOverride] - Optional override for the display
  *   name used in the title (e.g. a nickname from user memo for TTS).
- * @returns {{ title: string; body: string } | null}
- */
-export function getNotificationMessage(noty: object, message: string, displayNameOverride?: string) {
+ * @returns  */
+export function getNotificationMessage(noty: any, message: string, displayNameOverride?: string): { title: string; body: string } | null {
     const name = displayNameOverride || (noty as any).displayName;
     const sender = displayNameOverride || (noty as any).senderUsername;
     const t = i18n.global.t;
@@ -249,12 +248,11 @@ const CUSTOM_FORMAT_MESSAGES = {
  * Combines title and body into a single notification text string.
  * Handles per-type formatting differences for XS/OVRT overlays.
  *
- * @param {string} title
- * @param {string} body
- * @param {string} type - The notification type
- * @returns {string}
- */
-export function toNotificationText(title: string, body: string, type: string) {
+ * @param title
+ * @param body
+ * @param type - The notification type
+ * @returns  */
+export function toNotificationText(title: string, body: string, type: string): string {
     if (BODY_ONLY_TYPES.has(type)) {
         return body;
     }
@@ -273,10 +271,9 @@ export function toNotificationText(title: string, body: string, type: string) {
  * Does NOT perform display-name-based lookups - the caller should handle
  * that fallback when a cached user map is available.
  *
- * @param {object} noty
- * @returns {string}
- */
-export function getUserIdFromNoty(noty: object) {
+ * @param noty
+ * @returns  */
+export function getUserIdFromNoty(noty: any): string {
     if ((noty as any).userId) return (noty as any).userId;
     if ((noty as any).senderUserId) return (noty as any).senderUserId;
     if ((noty as any).sourceUserId) return (noty as any).sourceUserId;

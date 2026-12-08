@@ -27,8 +27,8 @@ import { useWorldStore } from '../stores/world';
 import { SortOption, UserId, OrderOption, Tag, ReleaseStatus, Platform } from 'vrchat';
 
 /**
- * @param {string} tag
- * @param {string} shortName
+ * @param tag
+ * @param shortName
  * @param options
  */
 
@@ -174,10 +174,10 @@ export function showWorldDialog(tag: string, shortName: string = null, options =
 }
 
 /**
- * @param {object} json
- * @returns {object} Ref
+ * @param json
+ * @returns Ref
  */
-export function applyWorld(json: object) {
+export function applyWorld(json: any): any {
     const worldStore = useWorldStore();
     const favoriteStore = useFavoriteStore();
     const instanceStore = useInstanceStore();
@@ -252,7 +252,7 @@ export async function preloadOwnWorlds() {
 }
 
 /**
- * @param {string} id
+ * @param id
  */
 export function removeWorldFromCache(id: string) {
     const worldStore = useWorldStore();

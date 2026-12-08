@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { useVrcxVueTable } from '../useVrcxVueTable';
 
 /**
- * @param {...any} ids
+ * @param ids
  */
 function makeColumns(...ids: any[]) {
     return ids.map((id) => ({ id, header: id, accessorKey: id }));

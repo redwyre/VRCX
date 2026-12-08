@@ -50,17 +50,27 @@ function createWorldDialog(overrides = {}) {
                     variant: 'standard',
                     created_at: '2024-05-20T00:00:00Z'
                 }
-            ]
+            ] as {
+                platform: string;
+                unityVersion?: string;
+                unitySortNumber?: number;
+                variant?: string;
+                created_at?: string;
+            }[]
         },
         ...overrides
     });
 }
 
 /**
- * @param {Object} overrides
- * @returns {{ t: Function; toast: { success: Function; error: Function }; sdkUnityVersion?: string }}
+ * @param overrides
+ * @returns
  */
-function createDeps(overrides: object = {}) {
+function createDeps(overrides: any = {}): {
+    t: Function;
+    toast: { success: Function; error: Function };
+    sdkUnityVersion?: string;
+} {
     return {
         t: vi.fn((key) => key),
         toast: {
@@ -178,10 +188,6 @@ describe('useWorldDialogInfo', () => {
         test('uses platform name directly for unknown platforms', () => {
             const worldDialog = createWorldDialog();
             worldDialog.value.ref.unityPackages = [
-
-
-
-
                 {
                     platform: 'ios',
                     unityVersion: '2022.3.6f1',
@@ -208,9 +214,6 @@ describe('useWorldDialogInfo', () => {
         test('returns null when no unityPackages', () => {
             const worldDialog = createWorldDialog();
 
-
-
-
             worldDialog.value.ref.unityPackages = undefined;
             const { worldDialogPlatformCreatedAt } = useWorldDialogInfo(worldDialog, createDeps());
 
@@ -220,10 +223,6 @@ describe('useWorldDialogInfo', () => {
         test('skips non-standard variants', () => {
             const worldDialog = createWorldDialog();
             worldDialog.value.ref.unityPackages = [
-
-
-
-
                 {
                     platform: 'standalonewindows',
                     variant: 'custom',

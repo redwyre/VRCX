@@ -290,7 +290,7 @@ const imageReq = {
         return request(`worlds/${params.id}`, {
             method: 'PUT',
             params
-        }).then((json: object) => {
+        }).then((json: any) => {
             return {
                 json,
                 params,

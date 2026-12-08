@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     searchText: require('vue').ref(''),
-    moreSearchUser: vi.fn(() => Promise.resolve())
+    moreSearchUser: vi.fn((_go: any, _params: any) => Promise.resolve())
 }));
 
 vi.mock('pinia', () => ({
@@ -15,7 +15,7 @@ vi.mock('../../../../stores', () => ({
 
 
 
-        moreSearchUser: (...args: any[]) => mocks.moreSearchUser(...args)
+        moreSearchUser: (go: any, params: any) => mocks.moreSearchUser(go, params)
     })
 }));
 

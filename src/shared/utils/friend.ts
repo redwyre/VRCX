@@ -9,7 +9,7 @@ import {
 } from './compare';
 
 /**
- * @param {string[]} sortMethods
+ * @param sortMethods
  * @returns
  */
 function getFriendsSortFunction(sortMethods: string[]) {
@@ -45,12 +45,12 @@ function getFriendsSortFunction(sortMethods: string[]) {
     sorts.push(compareByName);
 
     /**
-     * @param {object} a
-     * @param {object} b
-     * @returns {number}
+     * @param a
+     * @param b
+     * @returns
      */
-    return (a: object, b: object) => {
-        let res;
+    return (a: any, b: any): number => {
+        let res: number;
         for (const sort of sorts) {
             res = sort(a, b);
             if (res !== 0) {
@@ -62,11 +62,11 @@ function getFriendsSortFunction(sortMethods: string[]) {
 }
 
 /**
- * @param {string} a
- * @param {string} b
- * @returns {number}
+ * @param a
+ * @param b
+ * @returns
  */
-function sortStatus(a: string, b: string) {
+function sortStatus(a: string, b: string): number {
     switch (b) {
         case 'join me':
             switch (a) {
@@ -133,10 +133,10 @@ function sortStatus(a: string, b: string) {
 }
 
 /**
- * @param {object} friend
- * @returns {boolean}
+ * @param friend
+ * @returns
  */
-function isFriendOnline(friend: object) {
+function isFriendOnline(friend: any): boolean {
     if (typeof friend === 'undefined' || typeof (friend as any)?.ref === 'undefined') {
         return false;
     }

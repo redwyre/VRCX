@@ -3,9 +3,8 @@ import { database } from '../services/database';
 import { syncFriendSearchIndex } from './searchIndexCoordinator';
 
 /**
- * @returns {Promise<void>}
- */
-async function migrateMemos() {
+ * @returns  */
+async function migrateMemos(): Promise<void> {
     const json = JSON.parse(await (VRCXStorage as any).GetAll());
     for (const line in json) {
         if (line.substring(0, 8) === 'memo_usr') {
@@ -20,8 +19,8 @@ async function migrateMemos() {
 }
 
 /**
- * @param {string} userId
- * @param {string} memo
+ * @param userId
+ * @param memo
  */
 function applyUserMemo(userId: string, memo: string) {
     const userStore = useUserStore();
@@ -39,7 +38,7 @@ function applyUserMemo(userId: string, memo: string) {
 }
 
 /**
- * @param {string} userId
+ * @param userId
  * @returns
  */
 async function getUserMemo(userId: string) {
@@ -58,8 +57,8 @@ async function getUserMemo(userId: string) {
 }
 
 /**
- * @param {string} id
- * @param {string} memo
+ * @param id
+ * @param memo
  */
 async function saveUserMemo(id: string, memo: string) {
     const userStore = useUserStore();
@@ -79,9 +78,8 @@ async function saveUserMemo(id: string, memo: string) {
 }
 
 /**
- * @returns {Promise<void>}
- */
-async function getAllUserMemos() {
+ * @returns  */
+async function getAllUserMemos(): Promise<void> {
     const memos = await database.getAllUserMemos();
     memos.forEach((memo) => {
         applyUserMemo(memo.userId, memo.memo);
@@ -89,7 +87,7 @@ async function getAllUserMemos() {
 }
 
 /**
- * @param {string} worldId
+ * @param worldId
  * @returns
  */
 async function getWorldMemo(worldId: string) {

@@ -11,12 +11,12 @@ import type { VrcxCurrentUser } from '../types/vrcx';
 /**
  * Runs avatar transition side effects for current user updates.
  *
- * @param {object} args Avatar transition context.
- * @param {object} args.json Current user payload.
- * @param {object} args.ref Current user state reference.
- * @param {boolean} args.isLoggedIn Whether current user is already logged in.
- * @param {object} [options] Test seams.
- * @param {function} [options.now] Timestamp provider.
+ * @param args Avatar transition context.
+ * @param args.json Current user payload.
+ * @param args.ref Current user state reference.
+ * @param args.isLoggedIn Whether current user is already logged in.
+ * @param [options] Test seams.
+ * @param [options.now] Timestamp provider.
  */
 export function runAvatarSwapFlow(
     {
@@ -24,8 +24,8 @@ export function runAvatarSwapFlow(
         ref,
         isLoggedIn
     }: {
-        json: object;
-        ref: object;
+        json: any;
+        ref: any;
         isLoggedIn: boolean;
     },
     {
@@ -51,9 +51,9 @@ export function runAvatarSwapFlow(
 /**
  * Runs one-time side effects for first current-user hydration after login.
  *
- * @param {object} ref Current user state reference.
- * @param {object} [options] Test seams.
- * @param {function} [options.now] Timestamp provider.
+ * @param ref Current user state reference.
+ * @param [options] Test seams.
+ * @param [options.now] Timestamp provider.
  */
 export function runFirstLoginFlow(
     ref: VrcxCurrentUser,
@@ -78,9 +78,9 @@ export function runFirstLoginFlow(
 /**
  * Runs cross-store synchronization after current-user data is applied.
  *
- * @param {object} ref Current user state reference.
+ * @param ref Current user state reference.
  */
-export function runPostApplySyncFlow(ref: object) {
+export function runPostApplySyncFlow(ref: any) {
     const instanceStore = useInstanceStore();
 
     applyPresenceGroups(ref);
@@ -94,9 +94,9 @@ export function runPostApplySyncFlow(ref: object) {
 /**
  * Syncs home location derived state and visible dialog display name.
  *
- * @param {object} ref Current user state reference.
+ * @param ref Current user state reference.
  */
-export function runHomeLocationSyncFlow(ref: object) {
+export function runHomeLocationSyncFlow(ref: any) {
     const userStore = useUserStore();
 
     if ((ref as any).homeLocation === (ref as any).$homeLocation?.tag) {

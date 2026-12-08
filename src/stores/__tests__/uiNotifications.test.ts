@@ -19,12 +19,8 @@ vi.mock('../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -68,20 +64,16 @@ vi.mock('../../services/watchState', () => ({
     watchState: { isLoggedIn: false }
 }));
 vi.mock('vue-i18n', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const i18n = (actual as any).createI18n({
-    locale: 'en',
-    fallbackLocale: 'en',
-    legacy: false,
-    missingWarn: false,
-    fallbackWarn: false,
-    messages: { en }
-});
+        locale: 'en',
+        fallbackLocale: 'en',
+        legacy: false,
+        missingWarn: false,
+        fallbackWarn: false,
+        messages: { en }
+    });
     return {
-
-
-
-
         ...actual,
         useI18n: () => i18n.global
     };

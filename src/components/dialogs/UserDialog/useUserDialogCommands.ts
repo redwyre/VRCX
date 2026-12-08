@@ -16,35 +16,9 @@ import { recordRecentAction } from '../../../composables/useRecentActions';
  * Composable for UserDialog command dispatch.
  * Uses a command map pattern instead of if-else/switch-case chains.
  *
- * @param {Ref} userDialog - Reactive ref to the user dialog state
- * @param {object} deps - External dependencies
- * @param deps.t
- * @param deps.toast
- * @param deps.modalStore
- * @param deps.currentUser
- * @param deps.cachedUsers
- * @param deps.friendLogTable
- * @param deps.lastLocation
- * @param deps.lastLocationDestination
- * @param deps.inviteGroupDialog
- * @param deps.showUserDialog
- * @param deps.showFavoriteDialog
- * @param deps.showAvatarDialog
- * @param deps.showAvatarAuthorDialog
- * @param deps.showModerateGroupDialog
- * @param deps.showSendBoopDialog
- * @param deps.showModerationReportDialog
- * @param deps.showGalleryPage
- * @param deps.getFriendRequest
- * @param deps.handleFriendDelete
- * @param deps.applyPlayerModeration
- * @param deps.handlePlayerModerationDelete
- * @param deps.refreshInviteMessageTableData
- * @param deps.clearInviteImageUpload
- * @param deps.instanceStore
- * @param deps.useNotificationStore
- * @param deps.showEditProfileDialog
- * @returns {object} Command composable API
+ * @param userDialog - Reactive ref to the user dialog state
+ * @param deps - External dependencies
+ * @returns Command composable API
  */
 export function useUserDialogCommands(
     userDialog: Ref,
@@ -103,7 +77,7 @@ export function useUserDialogCommands(
         useNotificationStore: any;
         showEditProfileDialog: any;
     }
-) {
+): any {
     // --- Invite dialog state ---
     const sendInviteDialogVisible = ref(false);
     const sendInviteDialog = ref({
@@ -116,9 +90,9 @@ export function useUserDialogCommands(
     // --- Internal helpers ---
 
     /**
-     * @param {object} args
+     * @param args
      */
-    function handleSendFriendRequest(args: object) {
+    function handleSendFriendRequest(args: any) {
         const ref = cachedUsers.get((args as any).params.userId);
         if (typeof ref === 'undefined') {
             return;
@@ -144,9 +118,9 @@ export function useUserDialogCommands(
     }
 
     /**
-     * @param {object} args
+     * @param args
      */
-    function handleCancelFriendRequest(args: object) {
+    function handleCancelFriendRequest(args: any) {
         const ref = cachedUsers.get((args as any).params.userId);
         if (typeof ref === 'undefined') {
             return;
@@ -167,9 +141,9 @@ export function useUserDialogCommands(
     }
 
     /**
-     * @param {object} args
+     * @param args
      */
-    function handleSendPlayerModeration(args: object) {
+    function handleSendPlayerModeration(args: any) {
         const ref = applyPlayerModeration((args as any).json);
         const D = userDialog.value;
         if (D.visible === false || (ref.targetUserId !== D.id && ref.sourceUserId !== currentUser.value.id)) {
@@ -188,8 +162,8 @@ export function useUserDialogCommands(
     }
 
     /**
-     * @param {string} userId
-     * @param {number} type
+     * @param userId
+     * @param type
      */
     function setPlayerModeration(userId: string, type: number) {
         const D = userDialog.value;
@@ -212,10 +186,10 @@ export function useUserDialogCommands(
     }
 
     /**
-     * @param {object} params
-     * @param {string} userId
+     * @param params
+     * @param userId
      */
-    function showSendInviteDialogFn(params: object, userId: string) {
+    function showSendInviteDialogFn(params: any, userId: string) {
         sendInviteDialog.value = {
             params,
             userId,
@@ -227,10 +201,10 @@ export function useUserDialogCommands(
     }
 
     /**
-     * @param {object} params
-     * @param {string} userId
+     * @param params
+     * @param userId
      */
-    function showSendInviteRequestDialogFn(params: object, userId: string) {
+    function showSendInviteRequestDialogFn(params: any, userId: string) {
         sendInviteDialog.value = {
             params,
             userId,
@@ -641,16 +615,16 @@ export function useUserDialogCommands(
      * Register component-level callbacks for string-type commands.
      * These are simple dialog openers that stay in the component.
      *
-     * @param {object} callbacks
+     * @param callbacks
      */
-    function registerCallbacks(callbacks: object) {
+    function registerCallbacks(callbacks: any) {
         componentCallbacks = callbacks;
     }
 
     /**
      * Dispatch a user dialog command.
      *
-     * @param {string} command
+     * @param command
      */
     function userDialogCommand(command: string) {
         const D = userDialog.value;

@@ -19,12 +19,8 @@ vi.mock('../../plugins/router', () => ({
     initRouter: vi.fn()
 }));
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -68,20 +64,16 @@ vi.mock('../../services/watchState', () => ({
     watchState: { isLoggedIn: false }
 }));
 vi.mock('vue-i18n', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const i18n = (actual as any).createI18n({
-    locale: 'en',
-    fallbackLocale: 'en',
-    legacy: false,
-    missingWarn: false,
-    fallbackWarn: false,
-    messages: { en }
-});
+        locale: 'en',
+        fallbackLocale: 'en',
+        legacy: false,
+        missingWarn: false,
+        fallbackWarn: false,
+        messages: { en }
+    });
     return {
-
-
-
-
         ...actual,
         useI18n: () => i18n.global
     };
@@ -130,13 +122,13 @@ vi.mock('../settings/appearance', () => ({
 function makeApiMock() {
     return {
         instanceRequest: {
-            getInstanceFromShortName: (...args: any[]) => mockGetInstanceFromShortName(...args)
+            getInstanceFromShortName: (params: { shortName: string }) => mockGetInstanceFromShortName(params)
         },
         userRequest: {
             getUsers: vi.fn().mockResolvedValue({ json: [] })
         },
         groupRequest: {
-            groupStrictsearch: (...args: any[]) => mockGroupStrictsearch(...args)
+            groupStrictsearch: (params: { query: string }) => mockGroupStrictsearch(params)
         },
         queryRequest: {},
         miscRequest: {}
@@ -146,19 +138,19 @@ vi.mock('../../api', () => makeApiMock());
 vi.mock('../../api/', () => makeApiMock());
 
 vi.mock('../../coordinators/userCoordinator', () => ({
-    showUserDialog: (...args: any[]) => mockShowUserDialog(...args),
+    showUserDialog: (userId: string) => mockShowUserDialog(userId),
     lookupUser: vi.fn(),
     applyUser: vi.fn()
 }));
 vi.mock('../../coordinators/avatarCoordinator', () => ({
-    showAvatarDialog: (...args: any[]) => mockShowAvatarDialog(...args),
+    showAvatarDialog: (avatarId: string, options?: any) => mockShowAvatarDialog(avatarId, options),
     getAvatarName: vi.fn()
 }));
 vi.mock('../../coordinators/groupCoordinator', () => ({
-    showGroupDialog: (...args: any[]) => mockShowGroupDialog(...args)
+    showGroupDialog: (groupId?: string, options?: any) => mockShowGroupDialog(groupId, options)
 }));
 vi.mock('../../coordinators/worldCoordinator', () => ({
-    showWorldDialog: (...args: any[]) => mockShowWorldDialog(...args)
+    showWorldDialog: (tag: string, shortName?: any, options?: any) => mockShowWorldDialog(tag, shortName, options)
 }));
 
 vi.mock('vue-sonner', () => ({
@@ -175,7 +167,76 @@ import { Instance } from 'vrchat';
 import { Json } from '../../types';
 
 describe('useSearchStore', () => {
-    let store: Store<"Search", Pick<{ searchText: Ref<string, string>; searchUserResults: Ref<any[], any[]>; stringComparer: ComputedRef<Intl.Collator>; friendsListSearch: Ref<string, string>; clearSearch: () => void; searchUserByDisplayName: (displayName: any) => Promise<void>; moreSearchUser: (go: any, params: any) => Promise<void>; directAccessParse: (input: any) => boolean; directAccessPaste: () => Promise<void>; directAccessWorld: (textBoxInput: any) => boolean | Promise<{ json: Json<Instance>; params: any; }>; verifyShortName: (location: string, shortName: string) => Promise<{ json: Json<Instance>; params: any; }>; setSearchText: (value: string) => void; }, "searchText" | "searchUserResults" | "friendsListSearch">, Pick<{ searchText: Ref<string, string>; searchUserResults: Ref<any[], any[]>; stringComparer: ComputedRef<Intl.Collator>; friendsListSearch: Ref<string, string>; clearSearch: () => void; searchUserByDisplayName: (displayName: any) => Promise<void>; moreSearchUser: (go: any, params: any) => Promise<void>; directAccessParse: (input: any) => boolean; directAccessPaste: () => Promise<void>; directAccessWorld: (textBoxInput: any) => boolean | Promise<{ json: Json<Instance>; params: any; }>; verifyShortName: (location: string, shortName: string) => Promise<{ json: Json<Instance>; params: any; }>; setSearchText: (value: string) => void; }, "stringComparer">, Pick<{ searchText: Ref<string, string>; searchUserResults: Ref<any[], any[]>; stringComparer: ComputedRef<Intl.Collator>; friendsListSearch: Ref<string, string>; clearSearch: () => void; searchUserByDisplayName: (displayName: any) => Promise<void>; moreSearchUser: (go: any, params: any) => Promise<void>; directAccessParse: (input: any) => boolean; directAccessPaste: () => Promise<void>; directAccessWorld: (textBoxInput: any) => boolean | Promise<{ json: Json<Instance>; params: any; }>; verifyShortName: (location: string, shortName: string) => Promise<{ json: Json<Instance>; params: any; }>; setSearchText: (value: string) => void; }, "directAccessParse" | "directAccessWorld" | "clearSearch" | "searchUserByDisplayName" | "moreSearchUser" | "directAccessPaste" | "verifyShortName" | "setSearchText">>;
+    let store: Store<
+        'Search',
+        Pick<
+            {
+                searchText: Ref<string, string>;
+                searchUserResults: Ref<any[], any[]>;
+                stringComparer: ComputedRef<Intl.Collator>;
+                friendsListSearch: Ref<string, string>;
+                clearSearch: () => void;
+                searchUserByDisplayName: (displayName: any) => Promise<void>;
+                moreSearchUser: (go: any, params: any) => Promise<void>;
+                directAccessParse: (input: any) => boolean;
+                directAccessPaste: () => Promise<void>;
+                directAccessWorld: (textBoxInput: any) => boolean | Promise<{ json: Json<Instance>; params: any }>;
+                verifyShortName: (
+                    location: string,
+                    shortName: string
+                ) => Promise<{ json: Json<Instance>; params: any }>;
+                setSearchText: (value: string) => void;
+            },
+            'searchText' | 'searchUserResults' | 'friendsListSearch'
+        >,
+        Pick<
+            {
+                searchText: Ref<string, string>;
+                searchUserResults: Ref<any[], any[]>;
+                stringComparer: ComputedRef<Intl.Collator>;
+                friendsListSearch: Ref<string, string>;
+                clearSearch: () => void;
+                searchUserByDisplayName: (displayName: any) => Promise<void>;
+                moreSearchUser: (go: any, params: any) => Promise<void>;
+                directAccessParse: (input: any) => boolean;
+                directAccessPaste: () => Promise<void>;
+                directAccessWorld: (textBoxInput: any) => boolean | Promise<{ json: Json<Instance>; params: any }>;
+                verifyShortName: (
+                    location: string,
+                    shortName: string
+                ) => Promise<{ json: Json<Instance>; params: any }>;
+                setSearchText: (value: string) => void;
+            },
+            'stringComparer'
+        >,
+        Pick<
+            {
+                searchText: Ref<string, string>;
+                searchUserResults: Ref<any[], any[]>;
+                stringComparer: ComputedRef<Intl.Collator>;
+                friendsListSearch: Ref<string, string>;
+                clearSearch: () => void;
+                searchUserByDisplayName: (displayName: any) => Promise<void>;
+                moreSearchUser: (go: any, params: any) => Promise<void>;
+                directAccessParse: (input: any) => boolean;
+                directAccessPaste: () => Promise<void>;
+                directAccessWorld: (textBoxInput: any) => boolean | Promise<{ json: Json<Instance>; params: any }>;
+                verifyShortName: (
+                    location: string,
+                    shortName: string
+                ) => Promise<{ json: Json<Instance>; params: any }>;
+                setSearchText: (value: string) => void;
+            },
+            | 'directAccessParse'
+            | 'directAccessWorld'
+            | 'clearSearch'
+            | 'searchUserByDisplayName'
+            | 'moreSearchUser'
+            | 'directAccessPaste'
+            | 'verifyShortName'
+            | 'setSearchText'
+        >
+    >;
 
     beforeEach(() => {
         setActivePinia(createPinia());

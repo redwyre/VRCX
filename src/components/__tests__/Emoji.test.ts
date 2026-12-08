@@ -15,26 +15,15 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../stores', () => ({
     useGalleryStore: () => ({
-
-
-
-
-        getCachedEmoji: (...args: any[]) => mocks.getCachedEmoji(...args),
+        getCachedEmoji: (..._args: any[]) => mocks.getCachedEmoji(),
         emojiTable: mocks.emojiTable
     })
 }));
 
 vi.mock('../../shared/utils', () => ({
+    extractFileId: (..._args: any[]) => mocks.extractFileId(),
 
-
-
-
-    extractFileId: (...args: any[]) => mocks.extractFileId(...args),
-
-
-
-
-    generateEmojiStyle: (...args: any[]) => mocks.generateEmojiStyle(...args)
+    generateEmojiStyle: (..._args: any[]) => mocks.generateEmojiStyle()
 }));
 
 vi.mock('../ui/avatar', () => ({
@@ -68,10 +57,6 @@ describe('Emoji.vue', () => {
     });
 
     it('renders animated div when emoji has frames in table', async () => {
-
-
-
-
         mocks.emojiTable.push({
             id: 'file_1',
             frames: 4,

@@ -15,13 +15,13 @@ import * as workerTimers from 'worker-timers';
 /**
  * Composable for managing group member loading, searching, sorting, and filtering.
  *
- * @param {Ref} groupDialog - Reactive ref to the group dialog state
- * @param {object} deps - External dependencies
- * @param {Ref} deps.currentUser - Reactive ref to the current user
- * @param {Function} deps.applyGroupMember - Function to apply group member data
- * @param {Function} deps.handleGroupMember - Function to handle group member updates
- * @param {Function} deps.t - I18n translation function
- * @returns {object} Members composable API
+ * @param groupDialog - Reactive ref to the group dialog state
+ * @param deps - External dependencies
+ * @param deps.currentUser - Reactive ref to the current user
+ * @param deps.applyGroupMember - Function to apply group member data
+ * @param deps.handleGroupMember - Function to handle group member updates
+ * @param deps.t - I18n translation function
+ * @returns Members composable API
  */
 export function useGroupMembers(
     groupDialog: Ref,
@@ -36,7 +36,7 @@ export function useGroupMembers(
         handleGroupMember: Function;
         t: Function;
     }
-) {
+): any {
     const isGroupMembersDone = ref(false);
     const isGroupMembersLoading = ref(false);
 
@@ -252,8 +252,8 @@ export function useGroupMembers(
     }
 
     /**
-     * @param {object} [options]
-     * @param {boolean} [options.preserveSearch] - Keep the active member search when loading more members
+     * @param [options]
+     * @param [options.preserveSearch] - Keep the active member search when loading more members
      */
     async function loadMoreGroupMembers(
         options: {
@@ -325,9 +325,9 @@ export function useGroupMembers(
     }
 
     /**
-     * @param {object} sortOrder
+     * @param sortOrder
      */
-    async function setGroupMemberSortOrder(sortOrder: object) {
+    async function setGroupMemberSortOrder(sortOrder: any) {
         const D = groupDialog.value;
         if (D.memberSortOrder?.value === (sortOrder as any)?.value) {
             return;
@@ -337,9 +337,9 @@ export function useGroupMembers(
     }
 
     /**
-     * @param {object} filter
+     * @param filter
      */
-    async function setGroupMemberFilter(filter: object) {
+    async function setGroupMemberFilter(filter: any) {
         const D = groupDialog.value;
         if (D.memberFilter === filter) {
             return;

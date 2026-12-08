@@ -4,24 +4,24 @@ import { getNotificationMessage, toNotificationText } from '../../shared/utils/n
 /**
  * Creates the overlay dispatch functions for the Notification store.
  *
- * @param {object} deps
- * @param {Function} deps.getUserIdFromNoty
- * @param {object} deps.queryRequest
- * @param {object} deps.notificationsSettingsStore
- * @param {object} deps.advancedSettingsStore
- * @returns {object} The overlay dispatch functions
+ * @param deps
+ * @param deps.getUserIdFromNoty
+ * @param deps.queryRequest
+ * @param deps.notificationsSettingsStore
+ * @param deps.advancedSettingsStore
+ * @returns The overlay dispatch functions
  */
 export function createOverlayDispatch({ getUserIdFromNoty, queryRequest, notificationsSettingsStore, advancedSettingsStore }: {
     getUserIdFromNoty: Function;
-    queryRequest: object;
-    notificationsSettingsStore: object;
-    advancedSettingsStore: object;
-}) {
+    queryRequest: any;
+    notificationsSettingsStore: any;
+    advancedSettingsStore: any;
+}): any {
     /**
-     * @param {object} noty
+     * @param noty
      * @returns
      */
-    async function notySaveImage(noty: object) {
+    async function notySaveImage(noty: any) {
         const imageUrl = await notyGetImage(noty);
         let fileId = extractFileId(imageUrl);
         let fileVersion = extractFileVersion(imageUrl);
@@ -52,7 +52,7 @@ export function createOverlayDispatch({ getUserIdFromNoty, queryRequest, notific
      * @param message
      * @param image
      */
-    function displayDesktopToast(noty: object, message: string, image: string) {
+    function displayDesktopToast(noty: any, message: string, image: string) {
         const result = getNotificationMessage(noty, message);
         if (result) {
             desktopNotification(result.title, result.body, image);
@@ -60,9 +60,9 @@ export function createOverlayDispatch({ getUserIdFromNoty, queryRequest, notific
     }
 
     /**
-     * @param {string} noty
-     * @param {string} message
-     * @param {string} imageFile
+     * @param noty
+     * @param message
+     * @param imageFile
      */
     function displayOverlayNotification(noty: string, message: string, imageFile: string) {
         let image = '';
@@ -73,9 +73,9 @@ export function createOverlayDispatch({ getUserIdFromNoty, queryRequest, notific
     }
 
     /**
-     * @param {any} noty
-     * @param {string} message
-     * @param {string} image
+     * @param noty
+     * @param message
+     * @param image
      */
     function displayXSNotification(noty: any, message: string, image: string) {
         const result = getNotificationMessage(noty, message);
@@ -103,10 +103,10 @@ export function createOverlayDispatch({ getUserIdFromNoty, queryRequest, notific
     }
 
     /**
-     * @param {object} noty
+     * @param noty
      * @returns
      */
-    async function notyGetImage(noty: object) {
+    async function notyGetImage(noty: any) {
         let imageUrl = '';
         const userId = getUserIdFromNoty(noty);
 
@@ -147,9 +147,9 @@ export function createOverlayDispatch({ getUserIdFromNoty, queryRequest, notific
     }
 
     /**
-     * @param {string} displayName
-     * @param {string} message
-     * @param {string} image
+     * @param displayName
+     * @param message
+     * @param image
      */
     function desktopNotification(displayName: string, message: string, image: string) {
         if (WINDOWS) {

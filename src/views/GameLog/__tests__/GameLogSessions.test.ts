@@ -52,12 +52,12 @@ vi.mock('../../../stores', () => ({
         sessionsEventFilterSelection,
         sessionsEventFilterTypes,
         sessionsDateRangeMaxDays,
-        toggleSessionsVipFilter: (...args: any[]) => mocks.toggleSessionsVipFilter(...args),
-        handleSessionsEventFilterChange: (...args: any[]) => mocks.handleSessionsEventFilterChange(...args),
-        setSessionsSearch: (...args: any[]) => mocks.setSessionsSearch(...args),
-        setSessionsDateRange: (...args: any[]) => mocks.setSessionsDateRange(...args),
-        clearSessionsDateRange: (...args: any[]) => mocks.clearSessionsDateRange(...args),
-        loadMoreSessionsSegments: (...args: any[]) => mocks.loadMoreSessionsSegments(...args)
+        toggleSessionsVipFilter: () => mocks.toggleSessionsVipFilter(),
+        handleSessionsEventFilterChange: (value: string[]) => mocks.handleSessionsEventFilterChange(value),
+        setSessionsSearch: (value: string) => mocks.setSessionsSearch(value),
+        setSessionsDateRange: (from: string, to: string) => mocks.setSessionsDateRange(from, to),
+        clearSessionsDateRange: () => mocks.clearSessionsDateRange(),
+        loadMoreSessionsSegments: () => mocks.loadMoreSessionsSegments()
     }),
     useAppearanceSettingsStore: () => ({
         weekStartsOn
@@ -177,7 +177,7 @@ describe('GameLogSessions.vue', () => {
 
 
 
-        global.IntersectionObserver = class {
+        (global as any).IntersectionObserver = class {
             disconnect() {}
             observe() {}
         };

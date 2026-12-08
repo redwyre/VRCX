@@ -31,20 +31,23 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
-    ...actual,
-    storeToRefs: (store: {
-        [s: string]: unknown;
-    } | ArrayLike<unknown>) => Object.fromEntries(Object.entries(store).map(([key, value]) => [
-        key,
-        key === 'instanceJoinHistory' ? value : ((value as any)?.value ?? value)
-    ]))
-};
+        ...actual,
+        storeToRefs: (
+            store:
+                | {
+                      [s: string]: unknown;
+                  }
+                | ArrayLike<unknown>
+        ) =>
+            Object.fromEntries(
+                Object.entries(store).map(([key, value]) => [
+                    key,
+                    key === 'instanceJoinHistory' ? value : ((value as any)?.value ?? value)
+                ])
+            )
+    };
 });
 
 vi.mock('vue-i18n', () => ({
@@ -74,11 +77,7 @@ vi.mock('../../stores', () => ({
         applyInstance: (...args: any[]) => mocks.applyInstance(...args)
     }),
     useModalStore: () => ({
-
-
-
-
-        confirm: (...args: any[]) => mocks.modalConfirm(...args)
+        confirm: (..._args: any[]) => mocks.modalConfirm()
     }),
     useLaunchStore: () => ({
         isOpeningInstance: mocks.isOpeningInstance,
@@ -92,46 +91,24 @@ vi.mock('../../stores', () => ({
 
 vi.mock('../../composables/useInviteChecks', () => ({
     useInviteChecks: () => ({
-
-
-
-
-        checkCanInviteSelf: (...args: any[]) => mocks.checkCanInviteSelf(...args)
+        checkCanInviteSelf: (..._args: any[]) => mocks.checkCanInviteSelf()
     })
 }));
 
 vi.mock('../../shared/utils', () => ({
+    parseLocation: (..._args: any[]) => mocks.parseLocation(),
 
+    hasGroupPermission: (..._args: any[]) => mocks.hasGroupPermission(),
 
-
-
-    parseLocation: (...args: any[]) => mocks.parseLocation(...args),
-
-
-
-
-    hasGroupPermission: (...args: any[]) => mocks.hasGroupPermission(...args),
-
-
-
-
-    formatDateFilter: (...args: any[]) => mocks.formatDateFilter(...args)
+    formatDateFilter: (..._args: any[]) => mocks.formatDateFilter()
 }));
 
 vi.mock('../../api', () => ({
     instanceRequest: {
-
-
-
-
-        selfInvite: (...args: any[]) => mocks.selfInvite(...args)
+        selfInvite: (..._args: any[]) => mocks.selfInvite()
     },
     miscRequest: {
-
-
-
-
-        closeInstance: (...args: any[]) => mocks.closeInstance(...args)
+        closeInstance: (..._args: any[]) => mocks.closeInstance()
     }
 }));
 

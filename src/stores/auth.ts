@@ -67,7 +67,7 @@ export const useAuthStore = defineStore('Auth', () => {
 
     const twoFactorAuthDialogVisible = ref(false);
 
-    /** @type {Ref<any>} */
+    
     const cachedConfig: Ref<any> = ref({});
 
     // fallback defaults
@@ -179,9 +179,8 @@ export const useAuthStore = defineStore('Auth', () => {
     /**
      * Automatically logs in the last user after the app is mounted.
      *
-     * @returns {Promise<void>}
-     */
-    async function autoLoginAfterMounted() {
+     * @returns      */
+    async function autoLoginAfterMounted(): Promise<void> {
         const canAutoLogin = await vrcxStore.waitForDatabaseInit();
         if (!canAutoLogin) {
             console.warn(
@@ -256,19 +255,18 @@ export const useAuthStore = defineStore('Auth', () => {
     }
 
     /**
-     * @param {{ username?: string; password?: string; endpoint?: string; websocket?: string }} [params]
-     * @returns {string}
-     */
+     * @param [params]
+     * @returns      */
     function buildLoginNetworkIssueAttemptFingerprint(
         params: { username?: string; password?: string; endpoint?: string; websocket?: string } = {}
-    ) {
+    ): string {
         return [params.username ?? '', params.password ?? '', params.endpoint ?? '', params.websocket ?? ''].join(
             '\u0000'
         );
     }
 
     /**
-     * @param {{ username?: string; password?: string; endpoint?: string; websocket?: string }} params
+     * @param params
      */
     function resetLoginNetworkIssueHintStateIfCredentialsChanged(params: {
         username?: string;
@@ -287,10 +285,9 @@ export const useAuthStore = defineStore('Auth', () => {
     }
 
     /**
-     * @param {Error & { status?: number; endpoint?: string }} err
-     * @returns {boolean}
-     */
-    function shouldCountLoginFailureForNetworkHint(err: Error & { status?: number; endpoint?: string }) {
+     * @param err
+     * @returns      */
+    function shouldCountLoginFailureForNetworkHint(err: Error & { status?: number; endpoint?: string }): boolean {
         if (!err || err.endpoint !== 'auth/user') {
             return false;
         }
@@ -913,17 +910,9 @@ export const useAuthStore = defineStore('Auth', () => {
     }
 
     /**
-     * @param {{
-     *     username: string;
-     *     password: string;
-     *     endpoint: string;
-     *     websocket: string;
-     *     saveCredentials?: any;
-     *     cipher?: string;
-     * }} params
+     * @param params
      *   credential to login
-     * @returns {Promise<{ origin: boolean; json: any }>}
-     */
+     * @returns      */
     function authLogin(params: {
         username: string;
         password: string;
@@ -931,7 +920,7 @@ export const useAuthStore = defineStore('Auth', () => {
         websocket: string;
         saveCredentials?: any;
         cipher?: string;
-    }) {
+    }): Promise<{ origin: boolean; json: any }> {
         let { username, password, endpoint, websocket, saveCredentials, cipher } = params;
         const auth = btoa(`${encodeURIComponent(username)}:${encodeURIComponent(password)}`);
         if (saveCredentials) {
@@ -1027,14 +1016,14 @@ export const useAuthStore = defineStore('Auth', () => {
     }
 
     /**
-     * @param {object} value Latest config payload.
+     * @param value Latest config payload.
      */
-    function setCachedConfig(value: object) {
+    function setCachedConfig(value: any) {
         cachedConfig.value = value;
     }
 
     /**
-     * @param {boolean} value Auto-login attempt flag.
+     * @param value Auto-login attempt flag.
      */
     function setAttemptingAutoLogin(value: boolean) {
         attemptingAutoLogin.value = value;

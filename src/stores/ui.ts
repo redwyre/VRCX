@@ -210,15 +210,14 @@ export const useUiStore = defineStore('Ui', () => {
     }
 
     /**
-     * @param {object} data
-     * @param {string} data.type
-     * @param {string} data.id
-     * @param {string} [data.tag]
-     * @param {string} [data.shortName]
-     * @param {string} [data.label]
-     * @returns {boolean}
-     */
-    function openDialog(data: { type: string; id: string; tag?: string; shortName?: string; label?: string }) {
+     * @param data
+     * @param data.type
+     * @param data.id
+     * @param [data.tag]
+     * @param [data.shortName]
+     * @param [data.label]
+     * @returns      */
+    function openDialog(data: { type: string; id: string; tag?: string; shortName?: string; label?: string }): boolean {
         const { type } = data;
         const userStore = useUserStore();
         const worldStore = useWorldStore();

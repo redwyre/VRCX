@@ -117,16 +117,16 @@ export const useChartsStore = defineStore('Charts', () => {
     /**
      * Shared helper: fetch mutual friends for a single userId.
      *
-     * @param {string} userId
-     * @param {object} [options]
-     * @param {{ wait(): Promise<void> }} [options.rateLimiter]
-     * @param {() => boolean} [options.isCancelled]
-     * @returns {Promise<Array>} Collected mutual friend entries
+     * @param userId
+     * @param [options]
+     * @param [options.rateLimiter]
+     * @param [options.isCancelled]
+     * @returns Collected mutual friend entries
      */
     async function fetchMutualFriendsForUser(userId: string, options: {
     rateLimiter?: { wait(): Promise<void>; };
     isCancelled?: () => boolean;
-} = {}) {
+} = {}): Promise<any[]> {
         const { rateLimiter, isCancelled = () => false } = options;
         const collected = [];
         let offset = 0;
@@ -169,10 +169,9 @@ export const useChartsStore = defineStore('Charts', () => {
     /**
      * Fetch mutual friends for a single friend, independent of the full graph fetch.
      *
-     * @param {string} friendId
-     * @returns {Promise<{ success: boolean; mutuals: Array; optedOut: boolean }>}
-     */
-    async function fetchSingleFriendMutuals(friendId: string) {
+     * @param friendId
+     * @returns      */
+    async function fetchSingleFriendMutuals(friendId: string): Promise<{ success: boolean; mutuals: any[]; optedOut: boolean }> {
         if (!friendId || isOptOut.value) {
             return { success: false, mutuals: [], optedOut: false };
         }

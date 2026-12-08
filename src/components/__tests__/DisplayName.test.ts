@@ -8,11 +8,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../api', () => ({
     queryRequest: {
-
-
-
-
-        fetch: (...args: any[]) => mocks.fetch(...args)
+        fetch: (..._args: any[]) => mocks.fetch()
     }
 }));
 

@@ -226,14 +226,14 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
     initAdvancedSettings();
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setEnablePrimaryPasswordConfigRepository(value: boolean) {
         configRepository.setBool('enablePrimaryPassword', value);
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setEnablePrimaryPassword(value: boolean) {
         enablePrimaryPassword.value = value;
@@ -268,7 +268,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
         configRepository.setBool('VRCX_saveInstanceStickers', saveInstanceStickers.value);
     }
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setAvatarRemoteDatabase(value: boolean) {
         avatarRemoteDatabase.value = value;
@@ -310,7 +310,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
         await configRepository.setBool('VRCX_translationAPI', translationApi.value);
     }
     /**
-     * @param {string} value
+     * @param value
      */
     async function setYouTubeApiKey(value: string) {
         youTubeApiKey.value = value;
@@ -373,7 +373,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
             }
         }
 
-        /** @type {Record<string, string>} */
+        
         const headers: Record<string, string> = {};
         const keyToUse = (overrides as any).key ?? translationApiKey.value;
         if (keyToUse) {
@@ -443,7 +443,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
     }
 
     /**
-     * @param {number | null} days - Number of days to keep. Null means delete all.
+     * @param days - Number of days to keep. Null means delete all.
      */
     async function purgeAvatarFeedData(days: number | null) {
         let cutoffDate = null;
@@ -480,7 +480,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
      * Reads config directly from configRepository to avoid race condition
      * with initAdvancedSettings not having completed yet.
      *
-     * @param {string} userId - Current user ID for per-user cleanup tracking.
+     * @param userId - Current user ID for per-user cleanup tracking.
      */
     async function runAvatarAutoCleanup(userId: string) {
         const cleanupSetting = await configRepository.getString('VRCX_avatarAutoCleanup', 'Off');
@@ -651,7 +651,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
     }
 
     /**
-     * @param {string} videoId
+     * @param videoId
      */
     async function lookupYouTubeVideo(videoId: string) {
         if (!youTubeApiKey.value) {

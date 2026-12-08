@@ -204,10 +204,9 @@ export const useGroupStore = defineStore('Group', () => {
     );
 
     /**
-     * @param {{ groupId: string }} params
-     * @returns {Promise<{ posts: any; params }>}
-     */
-    async function getAllGroupPosts(params: { groupId: string }) {
+     * @param params
+     * @returns      */
+    async function getAllGroupPosts(params: { groupId: string }): Promise<{ posts: any; params }> {
         const n = 100;
         const posts = [];
         let offset = 0;
@@ -302,9 +301,9 @@ export const useGroupStore = defineStore('Group', () => {
     }
 
     /**
-     * @param {object} args
+     * @param args
      */
-    function handleGroupPost(args: object) {
+    function handleGroupPost(args: any) {
         const D = groupDialog.value;
         if (D.id !== (args as any).params.groupId) {
             return;
@@ -338,7 +337,7 @@ export const useGroupStore = defineStore('Group', () => {
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setGroupDialogVisible(value: boolean) {
         groupDialog.value.visible = value;
@@ -355,35 +354,35 @@ export const useGroupStore = defineStore('Group', () => {
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setGroupMemberModerationVisible(value: boolean) {
         groupMemberModeration.value.visible = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setGroupRolesDialogVisible(value: boolean) {
         groupRolesDialog.value.visible = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setCurrentUserGroupsInit(value: boolean) {
         currentUserGroupsInit.value = value;
     }
 
     /**
-     * @param {Array} value
+     * @param value
      */
     function setInGameGroupOrder(value: Array<any>) {
         inGameGroupOrder.value = value;
     }
 
     /**
-     * @param {Array} value
+     * @param value
      */
     function setGroupInstances(value: Array<any>) {
         groupInstances.value = value;
@@ -434,9 +433,9 @@ export const useGroupStore = defineStore('Group', () => {
     }
 
     /**
-     * @param {object} group
+     * @param group
      */
-    function showEditGroupDialog(group: object) {
+    function showEditGroupDialog(group: any) {
         resetGroupEditDialog();
         groupEditDialog.value = {
             visible: true,
@@ -501,9 +500,9 @@ export const useGroupStore = defineStore('Group', () => {
     }
 
     /**
-     * @param {object} group
+     * @param group
      */
-    function showCreateGroupEventDialog(group: object) {
+    function showCreateGroupEventDialog(group: any) {
         resetGroupEventEditDialog();
         groupEventEditDialog.value = {
             ...groupEventEditDialog.value,
@@ -514,10 +513,10 @@ export const useGroupStore = defineStore('Group', () => {
     }
 
     /**
-     * @param {object} event
-     * @param {object} group
+     * @param event
+     * @param group
      */
-    function showEditGroupEventDialog(event: object, group: object) {
+    function showEditGroupEventDialog(event: any, group: any) {
         resetGroupEventEditDialog();
         groupEventEditDialog.value = {
             visible: true,

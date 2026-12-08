@@ -1,26 +1,26 @@
 /**
- * @param {string} s
- * @returns {string}
+ * @param s
+ * @returns 
  */
-function extractFileId(s: string) {
+function extractFileId(s: string): string {
     const match = String(s).match(/file_[0-9A-Za-z-]+/);
     return match ? match[0] : '';
 }
 
 /**
- * @param {string} s
- * @returns {string}
+ * @param s
+ * @returns 
  */
-function extractFileVersion(s: string) {
+function extractFileVersion(s: string): string {
     const match = /(?:\/file_[0-9A-Za-z-]+\/)([0-9]+)/gi.exec(s);
     return match ? match[1] : '';
 }
 
 /**
- * @param {string} url
- * @returns {string}
+ * @param url
+ * @returns 
  */
-function extractVariantVersion(url: string) {
+function extractVariantVersion(url: string): string {
     if (!url) {
         return '0';
     }

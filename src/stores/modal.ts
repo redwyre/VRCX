@@ -86,11 +86,11 @@ export const useModalStore = defineStore('Modal', () => {
     const otpDismissible = ref(true);
     const otpMode = ref('totp'); // 'totp' | 'emailOtp' | 'otp'
 
-    /** @type {{ resolve: ((result: ConfirmResult) => void) | null } | null} */
+    
     let pending: { resolve: ((result: ConfirmResult) => void) | null } | null = null;
-    /** @type {{ resolve: ((result: PromptResult) => void) | null } | null} */
+    
     let pendingPrompt: { resolve: ((result: PromptResult) => void) | null } | null = null;
-    /** @type {{ resolve: ((result: PromptResult) => void) | null } | null} */
+    
     let pendingOtp: { resolve: ((result: PromptResult) => void) | null } | null = null;
 
     function closeDialog() {
@@ -102,7 +102,7 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'ok' | 'cancel' | 'dismiss' | 'replaced'} reason
+     * @param reason
      */
     function finish(reason: 'ok' | 'cancel' | 'dismiss' | 'replaced') {
         const resolve = pending?.resolve;
@@ -112,7 +112,7 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'ok' | 'cancel' | 'dismiss' | 'replaced'} reason
+     * @param reason
      */
     function finishWithoutClosing(reason: 'ok' | 'cancel' | 'dismiss' | 'replaced') {
         const resolve = pending?.resolve;
@@ -121,8 +121,8 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'ok' | 'cancel' | 'dismiss' | 'replaced'} reason
-     * @param {string} value
+     * @param reason
+     * @param value
      */
     function finishPrompt(reason: 'ok' | 'cancel' | 'dismiss' | 'replaced', value: string) {
         const resolve = pendingPrompt?.resolve;
@@ -132,8 +132,8 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'ok' | 'cancel' | 'dismiss' | 'replaced'} reason
-     * @param {string} value
+     * @param reason
+     * @param value
      */
     function finishPromptWithoutClosing(reason: 'ok' | 'cancel' | 'dismiss' | 'replaced', value: string) {
         const resolve = pendingPrompt?.resolve;
@@ -142,8 +142,8 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'confirm' | 'alert'} mode
-     * @param {any} options
+     * @param mode
+     * @param options
      */
     function openBase(mode: 'confirm' | 'alert', options: any) {
         if (pending) {
@@ -176,10 +176,9 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {PromptOptions} options
-     * @returns {Promise<PromptResult>}
-     */
-    function openPrompt(options: PromptOptions) {
+     * @param options
+     * @returns      */
+    function openPrompt(options: PromptOptions): Promise<PromptResult> {
         if (pendingPrompt) {
             finishPromptWithoutClosing('replaced', promptInputValue.value);
         }
@@ -209,30 +208,27 @@ export const useModalStore = defineStore('Modal', () => {
     /**
      * Confirm: always resolve({ok, reason})
      *
-     * @param {ConfirmOptions} options
-     * @returns {Promise<ConfirmResult>}
-     */
-    function confirm(options: ConfirmOptions) {
+     * @param options
+     * @returns      */
+    function confirm(options: ConfirmOptions): Promise<ConfirmResult> {
         return openBase('confirm', options);
     }
 
     /**
      * Alert: always resolve({ok:true, reason:'ok'}) when closed
      *
-     * @param {AlertOptions} options
-     * @returns {Promise<ConfirmResult>}
-     */
-    function alert(options: AlertOptions) {
+     * @param options
+     * @returns      */
+    function alert(options: AlertOptions): Promise<ConfirmResult> {
         return openBase('alert', options);
     }
 
     /**
      * Prompt: always resolve({ok, reason, value})
      *
-     * @param {PromptOptions} options
-     * @returns {Promise<PromptResult>}
-     */
-    function prompt(options: PromptOptions) {
+     * @param options
+     * @returns      */
+    function prompt(options: PromptOptions): Promise<PromptResult> {
         return openPrompt(options);
     }
 
@@ -297,8 +293,8 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'ok' | 'cancel' | 'dismiss' | 'replaced'} reason
-     * @param {string} value
+     * @param reason
+     * @param value
      */
     function finishOtp(reason: 'ok' | 'cancel' | 'dismiss' | 'replaced', value: string) {
         const resolve = pendingOtp?.resolve;
@@ -308,8 +304,8 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {'ok' | 'cancel' | 'dismiss' | 'replaced'} reason
-     * @param {string} value
+     * @param reason
+     * @param value
      */
     function finishOtpWithoutClosing(reason: 'ok' | 'cancel' | 'dismiss' | 'replaced', value: string) {
         const resolve = pendingOtp?.resolve;
@@ -318,10 +314,9 @@ export const useModalStore = defineStore('Modal', () => {
     }
 
     /**
-     * @param {OtpPromptOptions} options
-     * @returns {Promise<PromptResult>}
-     */
-    function openOtp(options: OtpPromptOptions) {
+     * @param options
+     * @returns      */
+    function openOtp(options: OtpPromptOptions): Promise<PromptResult> {
         if (pendingOtp) {
             finishOtpWithoutClosing('replaced', '');
         }
@@ -344,10 +339,9 @@ export const useModalStore = defineStore('Modal', () => {
     /**
      * OtpPrompt: always resolve({ok, reason, value})
      *
-     * @param {OtpPromptOptions} options
-     * @returns {Promise<PromptResult>}
-     */
-    function otpPrompt(options: OtpPromptOptions) {
+     * @param options
+     * @returns      */
+    function otpPrompt(options: OtpPromptOptions): Promise<PromptResult> {
         return openOtp(options);
     }
 

@@ -119,7 +119,7 @@ function hasCompleteEntityData(data: any) {
 }
 
 /**
- * @param {{ queryKey: unknown[]; nextData: any }} options
+ * @param options
  */
 export function patchQueryDataWithRecency({ queryKey, nextData }: { queryKey: unknown[]; nextData: any; }) {
     queryClient.setQueryData(queryKey, (currentData) => {
@@ -131,15 +131,9 @@ export function patchQueryDataWithRecency({ queryKey, nextData }: { queryKey: un
 }
 
 /**
- * @param {{
- *     queryKey: unknown[];
- *     policy: { staleTime: number; gcTime: number; retry: number; refetchOnWindowFocus: boolean };
- *     queryFn: () => Promise<any>;
- *     label?: string;
- * }} options
- * @returns {Promise<{ data: any; cache: boolean }>}
- */
-export async function fetchWithEntityPolicy({ queryKey, policy, queryFn, label }: { queryKey: unknown[]; policy: { staleTime: number; gcTime: number; retry: number; refetchOnWindowFocus: boolean; }; queryFn: () => Promise<any>; label?: string; }) {
+ * @param options
+ * @returns  */
+export async function fetchWithEntityPolicy({ queryKey, policy, queryFn, label }: { queryKey: unknown[]; policy: { staleTime: number; gcTime: number; retry: number; refetchOnWindowFocus: boolean; }; queryFn: () => Promise<any>; label?: string; }): Promise<{ data: any; cache: boolean }> {
     const queryState = queryClient.getQueryState(queryKey);
     const isFresh =
         Boolean(queryState?.dataUpdatedAt) &&
@@ -169,10 +163,9 @@ export async function fetchWithEntityPolicy({ queryKey, policy, queryFn, label }
 }
 
 /**
- * @param {unknown[]} queryKey
- * @returns {Promise<void>}
- */
-export async function refetchActiveEntityQuery(queryKey: unknown[]) {
+ * @param queryKey
+ * @returns  */
+export async function refetchActiveEntityQuery(queryKey: unknown[]): Promise<void> {
     await queryClient.invalidateQueries({
         queryKey,
         exact: true,
@@ -181,18 +174,17 @@ export async function refetchActiveEntityQuery(queryKey: unknown[]) {
 }
 
 /**
- * @param {{ queryKey: unknown[]; nextData: any }} options
- * @returns {Promise<void>}
- */
-export async function patchAndRefetchActiveQuery({ queryKey, nextData }: { queryKey: unknown[]; nextData: any; }) {
+ * @param options
+ * @returns  */
+export async function patchAndRefetchActiveQuery({ queryKey, nextData }: { queryKey: unknown[]; nextData: any; }): Promise<void> {
     patchQueryDataWithRecency({ queryKey, nextData });
     await refetchActiveEntityQuery(queryKey);
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function patchUserFromEvent(ref: object) {
+export function patchUserFromEvent(ref: any) {
     if (!(ref as any)?.id) return;
     const queryKey = queryKeys.user((ref as any).id);
     const existing = queryClient.getQueryData(queryKey);
@@ -209,9 +201,9 @@ export function patchUserFromEvent(ref: object) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function patchAvatarFromEvent(ref: object) {
+export function patchAvatarFromEvent(ref: any) {
     if (!(ref as any)?.id) return;
     const queryKey = queryKeys.avatar((ref as any).id);
     const existing = queryClient.getQueryData(queryKey);
@@ -228,9 +220,9 @@ export function patchAvatarFromEvent(ref: object) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function patchWorldFromEvent(ref: object) {
+export function patchWorldFromEvent(ref: any) {
     if (!(ref as any)?.id) return;
     const queryKey = queryKeys.world((ref as any).id);
     const existing = queryClient.getQueryData(queryKey);
@@ -247,9 +239,9 @@ export function patchWorldFromEvent(ref: object) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function patchGroupFromEvent(ref: object) {
+export function patchGroupFromEvent(ref: any) {
     if (!(ref as any)?.id) return;
 
     const nextData = {

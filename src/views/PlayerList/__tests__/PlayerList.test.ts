@@ -22,12 +22,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         storeToRefs: (store: any) => store
     };
@@ -47,7 +43,7 @@ vi.mock('../../../stores', () => ({
     usePhotonStore: () => ({
         photonLoggingEnabled: mocks.photonLoggingEnabled,
         chatboxUserBlacklist: mocks.chatboxUserBlacklist,
-        saveChatboxUserBlacklist: (...args: any[]) => mocks.saveChatboxUserBlacklist(...args),
+        saveChatboxUserBlacklist: () => mocks.saveChatboxUserBlacklist(),
         photonEventTable: ref({ data: [], pageSize: 10 }),
         photonEventTablePrevious: ref({ data: [], pageSize: 10 }),
         photonEventTableTypeFilter: ref([]),
@@ -60,7 +56,7 @@ vi.mock('../../../stores', () => ({
         currentUser: mocks.currentUser
     }),
     useWorldStore: () => ({
-        showWorldDialog: (...args: any[]) => mocks.showWorldDialog(...args)
+        showWorldDialog: (tag: string, shortName?: any, options?: any) => mocks.showWorldDialog(tag, shortName, options)
     }),
     useLocationStore: () => ({
         lastLocation: mocks.lastLocation
@@ -69,10 +65,10 @@ vi.mock('../../../stores', () => ({
         currentInstanceLocation: mocks.currentInstanceLocation,
         currentInstanceWorld: mocks.currentInstanceWorld,
         currentInstanceUsersData: mocks.currentInstanceUsersData,
-        getCurrentInstanceUserList: (...args: any[]) => mocks.getCurrentInstanceUserList(...args)
+        getCurrentInstanceUserList: () => mocks.getCurrentInstanceUserList()
     }),
     useGalleryStore: () => ({
-        showFullscreenImageDialog: (...args: any[]) => mocks.showFullscreenImageDialog(...args)
+        showFullscreenImageDialog: (imageUrl: string, fileName?: string) => mocks.showFullscreenImageDialog(imageUrl, fileName)
     }),
     useSearchStore: () => ({
         stringComparer: { value: (a: string, b: any) => a.localeCompare(b) }
@@ -89,23 +85,20 @@ vi.mock('../../../stores', () => ({
 }));
 
 vi.mock('../../../coordinators/userCoordinator', () => ({
-    showUserDialog: (...args: any[]) => mocks.showUserDialog(...args),
-    lookupUser: (...args: any[]) => mocks.lookupUser(...args)
+    showUserDialog: (userId: string) => mocks.showUserDialog(userId),
+    lookupUser: (ref: { userId?: string; displayName?: string }) => mocks.lookupUser(ref)
 }));
 
 vi.mock('../../../lib/table/useVrcxVueTable', () => ({
     useVrcxVueTable: () => ({
         table: {
-            setOptions: (...args: any[]) => mocks.tableSetOptions(...args),
+            setOptions: (options: any) => mocks.tableSetOptions(options),
             getColumn: (id: string) =>
                 id === 'photonId'
                     ? {
-                          toggleVisibility: (...args: any[]) => mocks.photonColumnToggleVisibility(...args)
+                          toggleVisibility: (column: any, visible?: boolean) => mocks.photonColumnToggleVisibility(column, visible)
                       }
                     : null,
-
-
-
 
             getRowModel: () => ({ rows: mocks.currentInstanceUsersData.value })
         }
@@ -163,9 +156,6 @@ vi.mock('lucide-vue-next', async (importOriginal) => {
     const actual = await importOriginal();
     const stubs = {};
 
-
-
-
     for (const key of Object.keys(actual)) {
         (stubs as any)[key] = { template: '<span />' };
     }
@@ -176,24 +166,11 @@ import PlayerList from '../PlayerList.vue';
 
 describe('PlayerList.vue', () => {
     beforeEach(() => {
-
-
-
-
         mocks.randomUserColours = ref(false);
-
-
-
 
         mocks.photonLoggingEnabled = ref(false);
 
-
-
-
         mocks.chatboxUserBlacklist = ref(new Map([['usr_blocked', 'Blocked User']]));
-
-
-
 
         mocks.lastLocation = ref({
             playerList: new Set(),
@@ -201,13 +178,7 @@ describe('PlayerList.vue', () => {
             date: null
         });
 
-
-
-
         mocks.currentInstanceLocation = ref({});
-
-
-
 
         mocks.currentInstanceWorld = ref({
             ref: {
@@ -226,13 +197,7 @@ describe('PlayerList.vue', () => {
             isIos: false
         });
 
-
-
-
         mocks.currentInstanceUsersData = ref([]);
-
-
-
 
         mocks.currentUser = ref({
             id: 'usr_me',
@@ -294,10 +259,6 @@ describe('PlayerList.vue', () => {
         });
         mocks.photonColumnToggleVisibility.mockClear();
 
-
-
-
-
         mocks.photonLoggingEnabled.value = true;
         await nextTick();
 
@@ -315,7 +276,7 @@ describe('PlayerList.vue', () => {
         });
 
         expect(wrapper.get('[data-testid="chatbox-dialog"]').attributes('data-visible')).toBe('false');
-        wrapper.vm.showChatboxBlacklistDialog();
+        (wrapper.vm as any).showChatboxBlacklistDialog();
         await nextTick();
 
         expect(wrapper.get('[data-testid="chatbox-dialog"]').attributes('data-visible')).toBe('true');
@@ -332,10 +293,6 @@ describe('PlayerList.vue', () => {
         });
 
         await wrapper.get('[data-testid="emit-delete-chatbox"]').trigger('click');
-
-
-
-
 
         expect(mocks.chatboxUserBlacklist.value.has('usr_blocked')).toBe(false);
         expect(mocks.saveChatboxUserBlacklist).toHaveBeenCalledTimes(1);

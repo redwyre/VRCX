@@ -11,22 +11,22 @@ import * as workerTimers from 'worker-timers';
  * Composable for group moderation data fetching, member management,
  * searching, sorting and filtering.
  *
- * @param {object} deps
- * @param {Ref} deps.groupMemberModeration - Store ref
- * @param {Ref} deps.currentUser - Store ref
- * @param {Function} deps.applyGroupMember - Store action
- * @param {Function} deps.handleGroupMember - Store action
- * @param {object} deps.tables - Reactive table data objects
- * @param {object} deps.tables.members
- * @param {object} deps.tables.bans
- * @param {object} deps.tables.invites
- * @param {object} deps.tables.joinRequests
- * @param {object} deps.tables.blocked
- * @param {object} deps.tables.logs
- * @param {object} deps.selection - From useGroupModerationSelection
- * @param {object} deps.selection.selectedUsers
- * @param {Function} deps.selection.setSelectedUsers
- * @param {object} deps.groupRequest - API module
+ * @param deps
+ * @param deps.groupMemberModeration - Store ref
+ * @param deps.currentUser - Store ref
+ * @param deps.applyGroupMember - Store action
+ * @param deps.handleGroupMember - Store action
+ * @param deps.tables - Reactive table data objects
+ * @param deps.tables.members
+ * @param deps.tables.bans
+ * @param deps.tables.invites
+ * @param deps.tables.joinRequests
+ * @param deps.tables.blocked
+ * @param deps.tables.logs
+ * @param deps.selection - From useGroupModerationSelection
+ * @param deps.selection.selectedUsers
+ * @param deps.selection.setSelectedUsers
+ * @param deps.groupRequest - API module
  */
 export function useGroupModerationData(deps: {
     groupMemberModeration: Ref;
@@ -34,18 +34,18 @@ export function useGroupModerationData(deps: {
     applyGroupMember: Function;
     handleGroupMember: Function;
     tables: {
-        members: object;
-        bans: object;
-        invites: object;
-        joinRequests: object;
-        blocked: object;
-        logs: object;
+        members: any;
+        bans: any;
+        invites: any;
+        joinRequests: any;
+        blocked: any;
+        logs: any;
     };
     selection: {
-        selectedUsers: object;
+        selectedUsers: any;
         setSelectedUsers: Function;
     };
-    groupRequest: object;
+    groupRequest: any;
 }) {
     const { groupMemberModeration, currentUser, applyGroupMember, handleGroupMember, tables, selection, groupRequest } =
         deps;
@@ -115,8 +115,8 @@ export function useGroupModerationData(deps: {
     }
 
     /**
-     * @param {object} [options]
-     * @param {boolean} [options.preserveSearch] - Keep the active member search when loading more members
+     * @param [options]
+     * @param [options.preserveSearch] - Keep the active member search when loading more members
      */
     async function loadMoreGroupMembers(
         options: {
@@ -562,7 +562,7 @@ export function useGroupModerationData(deps: {
     async function selectGroupMemberUserId(userIdInput: any) {
         if (!userIdInput) return;
         const regexUserId = /usr_[0-9A-Fa-f]{8}-([0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}/g;
-        let match;
+        let match: unknown[];
         const userIdList = new Set();
         while ((match = regexUserId.exec(userIdInput)) !== null) {
             userIdList.add(match[0]);

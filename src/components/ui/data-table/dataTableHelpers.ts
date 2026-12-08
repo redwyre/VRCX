@@ -4,18 +4,16 @@
  */
 
 /**
- * @param {object} col - TanStack column instance
- * @returns {boolean}
- */
-export function isSpacer(col: object) {
+ * @param col - TanStack column instance
+ * @returns  */
+export function isSpacer(col: any): boolean {
     return (col as any)?.id === '__spacer';
 }
 
 /**
- * @param {object} col - TanStack column instance
- * @returns {boolean}
- */
-export function isStretch(col: object) {
+ * @param col - TanStack column instance
+ * @returns  */
+export function isStretch(col: any): boolean {
     return !!(col as any)?.columnDef?.meta?.stretch;
 }
 
@@ -23,10 +21,9 @@ export function isStretch(col: object) {
  * Resolves a column's display label for the visibility menu.
  * Supports both string and function labels (for lazy i18n).
  *
- * @param {object} col - TanStack column instance
- * @returns {string}
- */
-export function resolveHeaderLabel(col: object) {
+ * @param col - TanStack column instance
+ * @returns  */
+export function resolveHeaderLabel(col: any): string {
     const label = (col as any)?.columnDef?.meta?.label;
     if (typeof label === 'function') return label();
     return label ?? (col as any)?.id ?? '';
@@ -35,10 +32,9 @@ export function resolveHeaderLabel(col: object) {
 /**
  * Filters columns to determine which are toggleable in the visibility menu.
  *
- * @param {Array} cols - Array of TanStack column instances
- * @returns {Array}
- */
-export function getToggleableColumns(cols: Array<any>) {
+ * @param cols - any[] of TanStack column instances
+ * @returns  */
+export function getToggleableColumns(cols: Array<any>): any[] {
     if (!Array.isArray(cols)) return [];
     return cols.filter((col) => {
         if (isSpacer(col)) return false;
@@ -51,10 +47,9 @@ export function getToggleableColumns(cols: Array<any>) {
 /**
  * Computes the style object for a column's <col> element.
  *
- * @param {object} col - TanStack column instance
- * @returns {object | null}
- */
-export function getColStyle(col: object) {
+ * @param col - TanStack column instance
+ * @returns  */
+export function getColStyle(col: any): any | null {
     if (isSpacer(col)) return { width: '0px' };
     if (isStretch(col)) return null;
 
@@ -66,12 +61,11 @@ export function getColStyle(col: object) {
 /**
  * Determines if a header can be reordered via drag-and-drop.
  *
- * @param {object} header - TanStack header instance
- * @param {function} getPinnedState - Function to check if column is pinned
- * @returns {boolean}
- */
+ * @param header - TanStack header instance
+ * @param getPinnedState - Function to check if column is pinned
+ * @returns  */
 
-export function isReorderable(header: object, getPinnedState: Function) {
+export function isReorderable(header: any, getPinnedState: Function): boolean {
     const col = (header as any)?.column;
     if (!col) return false;
     if (isSpacer(col)) return false;

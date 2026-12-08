@@ -35,11 +35,10 @@ function formatTimeUnit(value: number, unit: string) {
 }
 
 /**
- * @param {number} sec
- * @param {boolean} isNeedSeconds
- * @returns {string}
- */
-function timeToText(sec: number, isNeedSeconds: boolean = false) {
+ * @param sec
+ * @param isNeedSeconds
+ * @returns  */
+function timeToText(sec: number, isNeedSeconds: boolean = false): string {
     let n = Number(sec);
     if (isNaN(n)) {
         return escapeTag(String(sec));
@@ -77,7 +76,7 @@ function timeAgo(datetime: any) {
     if (!datetime) {
         return '—';
     }
-    let n;
+    let n: number;
     if (typeof datetime === 'number') {
         n = Date.now() - datetime;
     } else {
@@ -141,10 +140,9 @@ function timeAgo(datetime: any) {
 }
 
 /**
- * @param {number} duration
- * @returns {string}
- */
-function formatSeconds(duration: number) {
+ * @param duration
+ * @returns  */
+function formatSeconds(duration: number): string {
     const pad = function (num: number, size: number) {
             return `000${num}`.slice(size * -1);
         },
@@ -160,10 +158,9 @@ function formatSeconds(duration: number) {
 }
 
 /**
- * @param {number} bytes
- * @returns {string}
- */
-function formatFileSize(bytes: number) {
+ * @param bytes
+ * @returns  */
+function formatFileSize(bytes: number): string {
     const units = ['KB', 'MB', 'GB'];
     let value = bytes / 1024;
     let unitIndex = 0;
@@ -177,10 +174,9 @@ function formatFileSize(bytes: number) {
 }
 
 /**
- * @param {string} duration
- * @returns {number}
- */
-function convertYoutubeTime(duration: string) {
+ * @param duration
+ * @returns  */
+function convertYoutubeTime(duration: string): number {
     let a = duration.match(/\d+/g);
     if (duration.indexOf('M') >= 0 && duration.indexOf('H') === -1 && duration.indexOf('S') === -1) {
 

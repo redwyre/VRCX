@@ -25,7 +25,7 @@ import { watchState } from '../services/watchState';
 import configRepository from '../services/config';
 
 import * as workerTimers from 'worker-timers';
-import type { GroupMyMember, UpdateGroupMemberRequest } from 'vrchat';
+import type { GroupId, GroupMemberId, GroupMyMember, GroupPermissions, UpdateGroupMemberRequest, UserId } from 'vrchat';
 import type { Json, VrcxGroup } from '../types/vrcx';
 
 /**
@@ -51,10 +51,9 @@ function applyGroupLanguage(ref: { $languages?: any; languages?: any }) {
 }
 
 /**
- * @param {object} json
- * @returns {VrcxGroup}
- */
-export function applyGroup(json: object) {
+ * @param json
+ * @returns  */
+export function applyGroup(json: any): VrcxGroup {
     const groupStore = useGroupStore();
     let ref = groupStore.cachedGroups.get((json as any).id);
     sanitizeEntityJson(json, ['rules', 'name', 'description']);
@@ -131,10 +130,9 @@ export function applyGroup(json: object) {
 }
 
 /**
- * @param {object} json
- * @returns {any}
- */
-export function applyGroupMember(json: object) {
+ * @param json
+ * @returns  */
+export function applyGroupMember(json: any): any {
     const userStore = useUserStore();
     const groupStore = useGroupStore();
     let ref;
@@ -156,7 +154,7 @@ export function applyGroupMember(json: object) {
     if ((json as any)?.userId === userStore.currentUser.id) {
         ref = groupStore.cachedGroups.get((json as any).groupId);
         if (typeof ref !== 'undefined') {
-            /** @type {Json<GroupMyMember>} */
+            
 
             const groupMember: Json<GroupMyMember> = {
                 ...ref.myMember,
@@ -217,12 +215,11 @@ function groupChange(ref: any, message: any) {
 }
 
 /**
- * @param {object} ref
- * @param {string} oldUserId
- * @param {string} newUserId
- * @returns {Promise<void>}
- */
-async function groupOwnerChange(ref: object, oldUserId: string, newUserId: string) {
+ * @param ref
+ * @param oldUserId
+ * @param newUserId
+ * @returns  */
+async function groupOwnerChange(ref: any, oldUserId: string, newUserId: string): Promise<void> {
     const oldUser = await queryRequest.fetch('user.dialog', {
         userId: oldUserId
     });
@@ -236,14 +233,14 @@ async function groupOwnerChange(ref: object, oldUserId: string, newUserId: strin
 }
 
 /**
- * @param {object} ref
- * @param {Array} oldRoles
- * @param {Array} newRoles
- * @param {Array} oldRoleIds
- * @param {Array} newRoleIds
+ * @param ref
+ * @param oldRoles
+ * @param newRoles
+ * @param oldRoleIds
+ * @param newRoleIds
  */
 function groupRoleChange(
-    ref: object,
+    ref: any,
     oldRoles: Array<any>,
     newRoles: Array<any>,
     oldRoleIds: Array<any>,
@@ -416,9 +413,8 @@ export function showGroupMemberModerationDialog(groupId: string, userId = '') {
 
 /**
  * @param groupId
- * @returns {Promise<void>}
- */
-export async function loadGroupRolesDialogRoles(groupId: string) {
+ * @returns  */
+export async function loadGroupRolesDialogRoles(groupId: string): Promise<void> {
     const groupStore = useGroupStore();
     const D = groupStore.groupRolesDialog;
     D.loading = true;
@@ -445,17 +441,16 @@ export async function loadGroupRolesDialogRoles(groupId: string) {
 }
 
 /**
- * @param {object} groupRef
- * @returns {boolean}
- */
-function canEditGroupRoles(groupRef: object) {
+ * @param groupRef
+ * @returns  */
+function canEditGroupRoles(groupRef: any): boolean {
     return (
         hasGroupPermission(groupRef, 'group-roles-manage') || hasGroupPermission(groupRef, 'group-default-role-manage')
     );
 }
 
 /**
- * @param {Array} roles
+ * @param roles
  */
 function setGroupRolesDialogRoles(roles: Array<any>) {
     const groupStore = useGroupStore();
@@ -465,10 +460,10 @@ function setGroupRolesDialogRoles(roles: Array<any>) {
 }
 
 /**
- * @param {string} groupId
- * @returns {Promise<void>} Jank to load group permission list from another group
+ * @param groupId
+ * @returns Jank to load group permission list from another group
  */
-async function loadViewOnlyGroupPermissions(groupId: string) {
+async function loadViewOnlyGroupPermissions(groupId: string): Promise<void> {
     const groupStore = useGroupStore();
     const D = groupStore.groupRolesDialog;
     const managedGroup = Array.from(groupStore.currentUserGroups.values()).find((group) =>
@@ -579,10 +574,9 @@ export function getGroupDialogCalendar(groupId: any) {
 
 /**
  * @param groupId
- * @param {object} [existingRef]
- * @returns {Promise<object>}
- */
-export function getGroupDialogGroup(groupId: any, existingRef?: object) {
+ * @param [existingRef]
+ * @returns  */
+export function getGroupDialogGroup(groupId: any, existingRef?: any): Promise<object> {
     const groupStore = useGroupStore();
     const instanceStore = useInstanceStore();
     const D = groupStore.groupDialog;
@@ -598,7 +592,7 @@ export function getGroupDialogGroup(groupId: any, existingRef?: object) {
         .catch((err) => {
             throw err;
         })
-        .then((result) => {
+        .then((result: { ref: any; args: any }) => {
             const ref = result.ref;
             if (D.id === ref.id) {
                 D.loading = false;
@@ -652,9 +646,9 @@ export function getGroupDialogGroup(groupId: any, existingRef?: object) {
 }
 
 /**
- * @param {object} ref
+ * @param ref
  */
-export function applyPresenceGroups(ref: object) {
+export function applyPresenceGroups(ref: any) {
     const groupStore = useGroupStore();
     if (!groupStore.currentUserGroupsInit) {
         // wait for init before diffing
@@ -684,7 +678,7 @@ export function applyPresenceGroups(ref: object) {
 }
 
 /**
- * @param {string} groupId
+ * @param groupId
  */
 export function onGroupJoined(groupId: string) {
     const groupStore = useGroupStore();
@@ -709,7 +703,7 @@ export function onGroupJoined(groupId: string) {
 }
 
 /**
- * @param {string} groupId
+ * @param groupId
  */
 export async function onGroupLeft(groupId: string) {
     const groupStore = useGroupStore();
@@ -866,11 +860,10 @@ export async function updateInGameGroupOrder() {
 }
 
 /**
- * @param {object} group
- * @param {string} userId
- * @returns {boolean}
- */
-export function isSoleGroupOwner(group: object, userId: string) {
+ * @param group
+ * @param userId
+ * @returns  */
+export function isSoleGroupOwner(group: any, userId: string): boolean {
     return (
         (group as any)?.ownerId === userId &&
         typeof (group as any).memberCount === 'number' &&
@@ -1068,7 +1061,7 @@ export function handleGroupMemberProps(args: {
     }
     let member;
     if (groupStore.groupDialog.id === args.json.groupId) {
-        let i;
+        let i: number;
         for (i = 0; i < groupStore.groupDialog.members.length; ++i) {
             member = groupStore.groupDialog.members[i];
             if ((member as any).userId === args.json.userId) {

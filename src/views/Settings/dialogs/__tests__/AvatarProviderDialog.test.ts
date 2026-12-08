@@ -8,12 +8,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('pinia', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     return {
-
-
-
-
         ...actual,
         storeToRefs: (store: any) => store
     };
@@ -29,8 +25,8 @@ vi.mock('vue-i18n', () => ({
 vi.mock('../../../../stores', () => ({
     useAvatarProviderStore: () => ({
         avatarRemoteDatabaseProviderList: mocks.avatarRemoteDatabaseProviderList,
-        saveAvatarProviderList: (...args: any[]) => mocks.saveAvatarProviderList(...args),
-        removeAvatarProvider: (...args: any[]) => mocks.removeAvatarProvider(...args)
+        saveAvatarProviderList: () => mocks.saveAvatarProviderList(),
+        removeAvatarProvider: (url: string) => mocks.removeAvatarProvider(url)
     })
 }));
 

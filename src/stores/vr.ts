@@ -109,29 +109,6 @@ export const useVrStore = defineStore('Vr', () => {
             notificationTheme = 'sunset';
         }
 
-        // TODO(ts-migrate): Declare it as a type of its own; references to it are annotated
-        // with any.
-        // @typedef VrConfigVarsPayload stays a comment because the file already declares that
-        // name
-        /**
-         * @typedef {object} VrConfigVarsPayload
-         * @property {boolean} overlayNotifications
-         * @property {boolean} hideDevicesFromFeed
-         * @property {boolean} vrOverlayCpuUsage
-         * @property {boolean} minimalFeed
-         * @property {string} notificationPosition
-         * @property {number} notificationTimeout
-         * @property {number} photonOverlayMessageTimeout
-         * @property {string} notificationTheme
-         * @property {boolean} backgroundEnabled
-         * @property {boolean} dtHour12
-         * @property {boolean} pcUptimeOnFeed
-         * @property {string} appLanguage
-         * @property {number} notificationOpacity
-         * @property {boolean} isWristDisabled
-         */
-
-        /** @type {VrConfigVarsPayload} */
         const VRConfigVars: VrConfigVarsPayload = {
             overlayNotifications: notificationsSettingsStore.overlayNotifications,
             hideDevicesFromFeed: wristOverlaySettingsStore.hideDevicesFromFeed,
@@ -149,7 +126,7 @@ export const useVrStore = defineStore('Vr', () => {
             isWristDisabled: wristOverlaySettingsStore.overlayWrist === false
         };
 
-        /** @type {string} */
+        
         const json: string = JSON.stringify(VRConfigVars);
         (AppApi as any).ExecuteVrOverlayFunction('configUpdate', json);
     }
@@ -185,7 +162,13 @@ export const useVrStore = defineStore('Vr', () => {
             };
         }
 
-        (AppApi as any).SetVR(newState.active, newState.hmdOverlay, newState.wristOverlay, newState.menuButton, newState.overlayHand);
+        (AppApi as any).SetVR(
+            newState.active,
+            newState.hmdOverlay,
+            newState.wristOverlay,
+            newState.menuButton,
+            newState.overlayHand
+        );
         if (!newState.active) {
             gameStore.setIsHmdAfk(false);
         }

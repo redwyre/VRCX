@@ -452,7 +452,7 @@ export const usePhotonStore = defineStore('Photon', () => {
     }
 
     /**
-     * @param {number} value
+     * @param value
      */
     function setPhotonLastEvent7List(value: number) {
         photonLastEvent7List.value = value;
@@ -508,7 +508,7 @@ export const usePhotonStore = defineStore('Photon', () => {
                 return 0;
             });
             if (timeoutHudOverlay.value) {
-                let filteredHudTimeout;
+                let filteredHudTimeout: { userId: string; }[];
                 if (timeoutHudOverlayFilter.value === 'VIP' || timeoutHudOverlayFilter.value === 'Friends') {
                     filteredHudTimeout = [];
                     hudTimeout.forEach((item: { userId: string }) => {
@@ -1084,7 +1084,7 @@ export const usePhotonStore = defineStore('Photon', () => {
         }
         if (eventData.EventType === 14) {
             let type = 'Event';
-            let text;
+            let text: string;
             if (eventData.EventName === 'ChangeVisibility') {
                 if (eventData.Data[0] === true) {
                     text = 'EnableCamera';

@@ -130,10 +130,10 @@ export async function tryLoadPlayerList() {
  * Core game log entry processor. Dispatches game log events to the
  * appropriate stores based on type.
  *
- * @param {object} gameLog
- * @param {string} location
+ * @param gameLog
+ * @param location
  */
-export async function addGameLogEntry(gameLog: object, location: string) {
+export async function addGameLogEntry(gameLog: any, location: string) {
     const gameLogStore = useGameLogStore();
     const locationStore = useLocationStore();
     const instanceStore = useInstanceStore();
@@ -448,7 +448,7 @@ export async function addGameLogEntry(gameLog: object, location: string) {
 let youtubeBotErrorPrompted = false;
 
 /**
- * @param {string} videoError
+ * @param videoError
  */
 async function checkYoutubeBotError(videoError: string) {
     if (youtubeBotErrorPrompted || !videoError.includes('Sign in to confirm')) {
@@ -476,7 +476,7 @@ async function checkYoutubeBotError(videoError: string) {
  * Parses raw game log JSON and delegates to addGameLogEntry.
  * Called from C# / updateLoop.
  *
- * @param {string} json
+ * @param json
  */
 export async function addGameLogEvent(json: string) {
     const locationStore = useLocationStore();
@@ -505,7 +505,7 @@ export async function getGameLogTable() {
 /**
  * Fetches all game log entries since dateTill and processes them.
  *
- * @param {string} dateTill
+ * @param dateTill
  */
 async function updateGameLog(dateTill: string) {
     await gameLogService.setDateTill(dateTill);

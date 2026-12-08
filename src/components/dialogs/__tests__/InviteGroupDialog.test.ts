@@ -42,43 +42,23 @@ vi.mock('../../../stores', () => ({
         currentUserGroups: ref(new Map()),
         inviteGroupDialog: mocks.inviteDialog,
 
-
-
-
-        applyGroup: (...a: any[]) => mocks.applyGroup(...a)
+        applyGroup: (g: any) => mocks.applyGroup(g)
     }),
 
-
-
-
-    useModalStore: () => ({ confirm: (...a: any[]) => mocks.confirm(...a) })
+    useModalStore: () => ({ confirm: (..._a: any[]) => mocks.confirm() })
 }));
 vi.mock('../../../api', () => ({
     groupRequest: {
+        sendGroupInvite: (..._a: any[]) => mocks.sendGroupInvite(),
 
-
-
-
-        sendGroupInvite: (...a: any[]) => mocks.sendGroupInvite(...a),
-
-
-
-
-        getGroup: (...a: any[]) => mocks.getGroup(...a)
+        getGroup: (..._a: any[]) => mocks.getGroup()
     },
 
-
-
-
-    queryRequest: { fetch: (...a: any[]) => mocks.fetch(...a) }
+    queryRequest: { fetch: (..._a: any[]) => mocks.fetch() }
 }));
 vi.mock('../../../services/config', () => ({
     default: {
-
-
-
-
-        getString: (...a: any[]) => mocks.getString(...a),
+        getString: (..._a: any[]) => mocks.getString(),
         setString: (...a: any[]) => mocks.setString(...a)
     }
 }));

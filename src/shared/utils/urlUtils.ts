@@ -1,8 +1,8 @@
 /**
- * @param {string} resource
- * @returns {string}
+ * @param resource
+ * @returns 
  */
-function getFaviconUrl(resource: string) {
+function getFaviconUrl(resource: string): string {
     if (!resource) {
         return '';
     }
@@ -16,10 +16,10 @@ function getFaviconUrl(resource: string) {
 }
 
 /**
- * @param {string} url
- * @returns {string}
+ * @param url
+ * @returns 
  */
-function replaceVrcPackageUrl(url: string) {
+function replaceVrcPackageUrl(url: string): string {
     if (!url) {
         return '';
     }

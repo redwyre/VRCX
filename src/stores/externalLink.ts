@@ -10,7 +10,7 @@ export const useExternalLinkStore = defineStore('ExternalLink', () => {
     /**
      * Shows the external-link confirmation for the supplied URL.
      *
-     * @param {string} link
+     * @param link
      */
     function showExternalLinkDialog(link: string) {
         externalLinkDialog.value = {

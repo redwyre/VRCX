@@ -1,8 +1,8 @@
 /**
- * @param {object} print
+ * @param print
  * @returns
  */
-function getPrintFileName(print: object) {
+function getPrintFileName(print: any) {
     const authorName = (print as any).authorName;
     // fileDate format: 2024-11-03_16-14-25.757
     const createdAt = getPrintLocalDate(print);
@@ -12,10 +12,10 @@ function getPrintFileName(print: object) {
 }
 
 /**
- * @param {object} print
+ * @param print
  * @returns
  */
-function getPrintLocalDate(print: object) {
+function getPrintLocalDate(print: any) {
     if ((print as any).createdAt) {
         const createdAt = new Date((print as any).createdAt);
         // cursed convert to local time
@@ -33,9 +33,9 @@ function getPrintLocalDate(print: object) {
 }
 
 /**
- * @param {object} emoji
+ * @param emoji
  */
-function getEmojiFileName(emoji: object) {
+function getEmojiFileName(emoji: any) {
     if ((emoji as any).frames) {
         const loopStyle = (emoji as any).loopStyle || 'linear';
         return `${(emoji as any).name}_${(emoji as any).animationStyle}animationStyle_${(emoji as any).frames}frames_${(emoji as any).framesOverTime}fps_${loopStyle}loopStyle.png`;
@@ -45,10 +45,10 @@ function getEmojiFileName(emoji: object) {
 }
 
 /**
- * @param {string} url
- * @param {number} fps
- * @param {number} frameCount
- * @param {string} loopStyle
+ * @param url
+ * @param fps
+ * @param frameCount
+ * @param loopStyle
  * @param size
  */
 function generateEmojiStyle(url: string, fps: number, frameCount: number, loopStyle: string, size: number) {

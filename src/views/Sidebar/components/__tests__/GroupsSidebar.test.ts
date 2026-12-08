@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
     },
     sortGroupInstancesByInGame: (a: { group: { name: string; }; }[], b: { group: { name: any; }; }[]) => a[0].group.name.localeCompare(b[0].group.name),
     showLaunchDialog: vi.fn(),
-    checkCanInviteSelf: vi.fn(() => true),
+    checkCanInviteSelf: vi.fn((_location: any) => true),
     selfInvite: vi.fn().mockResolvedValue({}),
     showGroupDialog: vi.fn(),
     toastSuccess: vi.fn()
@@ -57,7 +57,7 @@ vi.mock('../../../../stores', () => ({
         groupInstances: mocks.groupInstances
     }),
     useLaunchStore: () => ({
-        showLaunchDialog: (...a: any[]) => mocks.showLaunchDialog(...a)
+        showLaunchDialog: (tag: string, shortName?: string) => mocks.showLaunchDialog(tag, shortName)
     })
 }));
 
@@ -67,7 +67,7 @@ vi.mock('../../../../composables/useInviteChecks', () => ({
 
 
 
-        checkCanInviteSelf: (...a: any[]) => mocks.checkCanInviteSelf(...a)
+        checkCanInviteSelf: (location: string) => mocks.checkCanInviteSelf(location)
     })
 }));
 
@@ -81,18 +81,18 @@ vi.mock('../../../../shared/utils', () => ({
 }));
 
 vi.mock('../../../../coordinators/groupCoordinator', () => ({
-    showGroupDialog: (...a: any[]) => mocks.showGroupDialog(...a)
+    showGroupDialog: (groupId?: string, options?: any) => mocks.showGroupDialog(groupId, options)
 }));
 
 vi.mock('../../../../api', () => ({
     instanceRequest: {
-        selfInvite: (...a: any[]) => mocks.selfInvite(...a)
+        selfInvite: (instance: any) => mocks.selfInvite(instance)
     }
 }));
 
 vi.mock('vue-sonner', () => ({
     toast: {
-        success: (...a: any[]) => mocks.toastSuccess(...a)
+        success: (message: any) => mocks.toastSuccess(message)
     }
 }));
 

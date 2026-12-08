@@ -2,10 +2,9 @@
  * Convert an audit log type string to a human-readable name.
  * e.g. 'group.member.ban' → 'Member Ban'
  *
- * @param {string} auditLogType
- * @returns {string}
- */
-export function getAuditLogTypeName(auditLogType: string) {
+ * @param auditLogType
+ * @returns  */
+export function getAuditLogTypeName(auditLogType: string): string {
     if (!auditLogType) return '';
     return auditLogType
         .replace('group.', '')
@@ -16,11 +15,10 @@ export function getAuditLogTypeName(auditLogType: string) {
 /**
  * Resolve an array of role IDs to a comma-separated string of role names.
  *
- * @param {string[]} roleIds
- * @param {{ id: string; name: string }[]} roles - Available roles
- * @returns {string}
- */
-export function resolveRoleNames(roleIds: string[], roles: { id?: string; name?: string }[]) {
+ * @param roleIds
+ * @param roles - Available roles
+ * @returns  */
+export function resolveRoleNames(roleIds: string[], roles: { id?: string; name?: string }[]): string {
     const ids = Array.isArray(roleIds) ? roleIds : [];
     const roleList = Array.isArray(roles) ? roles : [];
     const names = [];

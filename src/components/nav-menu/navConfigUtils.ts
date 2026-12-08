@@ -42,19 +42,18 @@ export function buildNavDefinitionsForLayout(
 }
 
 /**
- * @param {any} repository
- * @param {any} fallbackLayout
- * @param {object} config
- * @param {string} config.configKey
- * @param {(key: string) => boolean} config.filterHiddenKey
- * @returns {Promise<{ layout: any; hiddenKeys: any[] }>}
- */
+ * @param repository
+ * @param fallbackLayout
+ * @param config
+ * @param config.configKey
+ * @param config.filterHiddenKey
+ * @returns  */
 export async function loadStoredNavConfig(
     repository: any, fallbackLayout: any, { configKey = NAV_CONFIG_KEY, filterHiddenKey = (_key) => true }: {
     configKey: string;
     filterHiddenKey: (key: string) => boolean;
 }
-) {
+): Promise<{ layout: any; hiddenKeys: any[] }> {
     let layout = fallbackLayout;
     let hiddenKeys: any = [];
 

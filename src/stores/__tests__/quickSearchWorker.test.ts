@@ -2,11 +2,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 function setupWorkerHarness() {
     const sent: any = [];
-    let handler: ((arg0: { data: any; }) => any) | null = null;
-
-
-
-
+    let handler: ((arg0: { data: any }) => any) | null = null;
 
     globalThis.self = {
         addEventListener: vi.fn((event, cb) => {
@@ -15,7 +11,7 @@ function setupWorkerHarness() {
         postMessage: vi.fn((payload) => {
             sent.push(payload);
         })
-    };
+    } as any;
 
     return {
         sent,

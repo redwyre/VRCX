@@ -5,15 +5,15 @@ import type { ComputedRef, Ref } from 'vue';
  * Composable for filtering group calendar events into past and upcoming,
  * and updating follow state on individual events.
  *
- * @param {Ref} groupDialog - Reactive ref to the group dialog state
- * @returns {{
- *     pastCalenderEvents: ComputedRef<Array>;
- *     upcomingCalenderEvents: ComputedRef<Array>;
- *     updateFollowingCalendarData: (event: Object) => void;
- * }}
+ * @param groupDialog - Reactive ref to the group dialog state
+ * @returns
  */
-export function useGroupCalendarEvents(groupDialog: Ref) {
-    const pastCalenderEvents = computed(() => {
+export function useGroupCalendarEvents(groupDialog: Ref): {
+    pastCalenderEvents: ComputedRef<any[]>;
+    upcomingCalenderEvents: ComputedRef<any[]>;
+    updateFollowingCalendarData: (event: any) => void;
+} {
+    const pastCalenderEvents = computed((): any[] => {
         if (!groupDialog.value.calendar) {
             return [];
         }
@@ -36,7 +36,7 @@ export function useGroupCalendarEvents(groupDialog: Ref) {
             .reverse();
     });
 
-    const upcomingCalenderEvents = computed(() => {
+    const upcomingCalenderEvents = computed((): any[] => {
         if (!groupDialog.value.calendar) {
             return [];
         }
@@ -60,9 +60,9 @@ export function useGroupCalendarEvents(groupDialog: Ref) {
     });
 
     /**
-     * @param {object} event
+     * @param event
      */
-    function updateFollowingCalendarData(event: object) {
+    function updateFollowingCalendarData(event: any): void {
         const calendar = groupDialog.value.calendar;
         for (let i = 0; i < calendar.length; i++) {
             if (calendar[i].id === (event as any).id) {

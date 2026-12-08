@@ -6,14 +6,14 @@ import { database } from '../../../services/database';
 /**
  * Composable for WorldDialogInfoTab computed properties and actions.
  *
- * @param {Ref} worldDialog - Reactive ref to the world dialog state
- * @param {object} deps - External dependencies
- * @param {Function} deps.t - I18n translation function
- * @param {object} deps.toast - Toast notification functions
- * @param {Function} deps.toast.success - Toast success notification function
- * @param {Function} deps.toast.error - Toast error notification function
- * @param {string} [deps.sdkUnityVersion]
- * @returns {object} Info composable API
+ * @param worldDialog - Reactive ref to the world dialog state
+ * @param deps - External dependencies
+ * @param deps.t - I18n translation function
+ * @param deps.toast - Toast notification functions
+ * @param deps.toast.success - Toast success notification function
+ * @param deps.toast.error - Toast error notification function
+ * @param [deps.sdkUnityVersion]
+ * @returns Info composable API
  */
 export function useWorldDialogInfo(
     worldDialog: Ref,
@@ -29,7 +29,7 @@ export function useWorldDialogInfo(
         };
         sdkUnityVersion?: string;
     }
-) {
+): any {
     const { memo, onWorldMemoChange } = useWorldMemo(worldDialog);
 
     const isTimeInLabVisible = computed(() => {
@@ -165,10 +165,10 @@ export function useWorldDialogInfo(
 }
 
 /**
- * @param {Ref} worldDialog - Reactive ref to the world dialog state
- * @returns {object} Memo composable API
+ * @param worldDialog - Reactive ref to the world dialog state
+ * @returns Memo composable API
  */
-export function useWorldMemo(worldDialog: Ref) {
+export function useWorldMemo(worldDialog: Ref): any {
     const memo = computed({
         get() {
             return worldDialog.value.memo;

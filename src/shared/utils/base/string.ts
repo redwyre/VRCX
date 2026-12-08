@@ -1,17 +1,15 @@
 /**
- * @param {string} tag
- * @returns {string}
- */
-function escapeTag(tag: string) {
+ * @param tag
+ * @returns  */
+function escapeTag(tag: string): string {
     const s = String(tag);
     return s.replace(/["&'<>]/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
 /**
- * @param {object} obj
- * @returns {object}
- */
-function escapeTagRecursive(obj: object) {
+ * @param obj
+ * @returns  */
+function escapeTagRecursive(obj: any): any {
     if (typeof obj === 'string') {
         return escapeTag(obj);
     }
@@ -24,10 +22,9 @@ function escapeTagRecursive(obj: object) {
 }
 
 /**
- * @param {string} text
- * @returns {string}
- */
-function textToHex(text: string) {
+ * @param text
+ * @returns  */
+function textToHex(text: string): string {
     const s = String(text);
     return s
         .split('')
@@ -36,10 +33,9 @@ function textToHex(text: string) {
 }
 
 /**
- * @param {number} num
- * @returns {string}
- */
-function commaNumber(num: number) {
+ * @param num
+ * @returns  */
+function commaNumber(num: number): string {
     if (!num) {
         return '0';
     }
@@ -52,12 +48,11 @@ function commaNumber(num: number) {
 }
 
 /**
- * @param {string} str
- * @param {string} search
- * @param {object} comparer
- * @returns {boolean}
- */
-function localeIncludes(str: string, search: string, comparer: object) {
+ * @param str
+ * @param search
+ * @param comparer
+ * @returns  */
+function localeIncludes(str: string, search: string, comparer: any): boolean {
     // These checks are stolen from https://stackoverflow.com/a/69623589/11030436
     if (search === '') {
         return true;
@@ -86,18 +81,16 @@ function localeIncludes(str: string, search: string, comparer: object) {
 }
 
 /**
- * @param {string} text
- * @returns {string}
- */
-function changeLogRemoveLinks(text: string) {
+ * @param text
+ * @returns  */
+function changeLogRemoveLinks(text: string): string {
     return text.replace(/([^!])\[[^\]]+\]\([^)]+\)/g, '$1');
 }
 
 /**
- * @param {string} text
- * @returns {string}
- */
-function replaceBioSymbols(text: string) {
+ * @param text
+ * @returns  */
+function replaceBioSymbols(text: string): string {
     if (typeof text !== 'string') {
         return '';
     }
@@ -139,10 +132,9 @@ function replaceBioSymbols(text: string) {
 }
 
 /**
- * @param {string} text
- * @returns {string}
- */
-function removeEmojis(text: string) {
+ * @param text
+ * @returns  */
+function removeEmojis(text: string): string {
     if (!text) {
         return '';
     }

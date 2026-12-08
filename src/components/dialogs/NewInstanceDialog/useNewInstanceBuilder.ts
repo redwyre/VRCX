@@ -14,7 +14,7 @@ import type { VrcxGroup } from '@/types/vrcx';
  * Instance builder composable for NewInstanceDialog.
  * Manages instance state, config persistence, and build logic for Normal/Legacy tabs.
  *
- * @param {Ref<string>} locationTagRef - Reactive location tag from props
+ * @param locationTagRef - Reactive location tag from props
  */
 export function useNewInstanceBuilder(locationTagRef: Ref<string>) {
     const { cachedGroups } = useGroupStore();
@@ -123,9 +123,9 @@ export function useNewInstanceBuilder(locationTagRef: Ref<string>) {
     // --- Group role loading (shared between buildInstance & buildLegacyInstance) ---
 
     /**
-     * @param {object} D - NewInstanceDialog.value
+     * @param D - NewInstanceDialog.value
      */
-    function refreshGroupRoles(D: object) {
+    function refreshGroupRoles(D: any) {
         if ((D as any).groupId && (D as any).groupId !== (D as any).lastSelectedGroupId) {
             (D as any).roleIds = [];
             const ref = cachedGroups.get((D as any).groupId);

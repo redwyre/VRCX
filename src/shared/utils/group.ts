@@ -2,11 +2,10 @@ import { parseLocation } from './location';
 import { queryRequest } from '../../api';
 
 /**
- * @param {object} ref
- * @param {string} permission
- * @returns {boolean}
- */
-function hasGroupPermission(ref: object, permission: string) {
+ * @param ref
+ * @param permission
+ * @returns  */
+function hasGroupPermission(ref: any, permission: string): boolean {
     if (
         ref &&
     (ref as any).myMember &&
@@ -19,10 +18,9 @@ function hasGroupPermission(ref: object, permission: string) {
 }
 
 /**
- * @param {object} group
- * @returns {boolean}
- */
-function hasGroupModerationPermission(group: object) {
+ * @param group
+ * @returns  */
+function hasGroupModerationPermission(group: any): boolean {
     return (
         hasGroupPermission(group, 'group-invites-manage') ||
         hasGroupPermission(group, 'group-moderates-manage') ||
@@ -40,10 +38,9 @@ function hasGroupModerationPermission(group: object) {
 }
 
 /**
- * @param {string} data
- * @returns {Promise<string>}
- */
-async function getGroupName(data: string) {
+ * @param data
+ * @returns  */
+async function getGroupName(data: string): Promise<string> {
     if (!data) {
         return '';
     }
@@ -76,12 +73,12 @@ async function getGroupName(data: string) {
  * The server-side search index can lag behind recent member joins, so members
  * visible in the loaded list may be missing from API search results.
  *
- * @param {Array} results - API search results
- * @param {Array} members - Locally loaded group members
- * @param {string} search - Current search query
- * @returns {Array} Merged, deduplicated results
+ * @param results - API search results
+ * @param members - Locally loaded group members
+ * @param search - Current search query
+ * @returns Merged, deduplicated results
  */
-function mergeGroupMemberSearchResults(results: Array<any>, members: Array<any>, search: string) {
+function mergeGroupMemberSearchResults(results: Array<any>, members: Array<any>, search: string): any[] {
     const merged = [...results];
     const seenUserIds = new Set(merged.map((member) => member.userId));
     const query = search.toLowerCase();

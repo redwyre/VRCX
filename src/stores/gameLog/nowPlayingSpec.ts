@@ -3,15 +3,14 @@ import type { Ref } from 'vue';
 /**
  * Consumer for the "Now Playing" log spec: https://protv.dev/guides/nowplaying
  *
- * @param {object} deps
- * @param {Ref} deps.nowPlaying
- * @param {Function} deps.setNowPlaying
- * @param {Function} deps.clearNowPlaying
- * @param {Function} deps.startNowPlayingTicker
- * @param {Function} deps.updateNowPlayingVideoName
- * @param {Function} deps.addGameLogVideo
- * @returns {object}
- */
+ * @param deps
+ * @param deps.nowPlaying
+ * @param deps.setNowPlaying
+ * @param deps.clearNowPlaying
+ * @param deps.startNowPlayingTicker
+ * @param deps.updateNowPlayingVideoName
+ * @param deps.addGameLogVideo
+ * @returns  */
 export function createNowPlayingSpecHandler({
     nowPlaying,
     setNowPlaying,
@@ -26,7 +25,7 @@ export function createNowPlayingSpecHandler({
     startNowPlayingTicker: Function;
     updateNowPlayingVideoName: Function;
     addGameLogVideo: Function;
-}) {
+}): any {
     const producers = new Map();
     let followedId = '';
     let changeSequence = 0;
@@ -62,7 +61,7 @@ export function createNowPlayingSpecHandler({
     }
 
     function getYouTubeVideoId(url: string | URL) {
-        let parsed;
+        let parsed: URL;
         try {
             parsed = new URL(url);
         } catch {

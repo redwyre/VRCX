@@ -80,7 +80,7 @@ const loginReq = {
 
     getDeviceStatus(params: {
         deviceCode: string;
-    }): Promise<{ json: { user?: object }; params: { deviceCode: string } }> {
+    }): Promise<{ json: { user?: any }; params: { deviceCode: string } }> {
         return request('auth/device/status', {
             method: 'POST',
             params

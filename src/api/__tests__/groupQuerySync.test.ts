@@ -2,23 +2,16 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mockRequest = vi.fn();
 
-
-
-
-const mockInvalidateQueries = vi.fn().mockResolvedValue();
-const mockApplyGroup = vi.fn((json) => json);
+const mockInvalidateQueries = vi.fn().mockResolvedValue(undefined);
+const mockApplyGroup = vi.fn((...args: any[]) => args[0]);
 
 vi.mock('../../services/request', () => ({
-    request: (...args: any[]) => mockRequest(...args)
+    request: (endpoint: string, options?: any) => mockRequest(endpoint, options)
 }));
 
 vi.mock('../../stores', () => ({
     useGroupStore: () => ({
-
-
-
-
-        applyGroup: (...args: any[]) => mockApplyGroup(...args)
+        applyGroup: (json: any) => mockApplyGroup(json)
     }),
     useUserStore: () => ({
         currentUser: { id: 'usr_me' }
@@ -27,7 +20,7 @@ vi.mock('../../stores', () => ({
 
 vi.mock('../../queries', () => ({
     queryClient: {
-        invalidateQueries: (...args: any[]) => mockInvalidateQueries(...args)
+        invalidateQueries: (filters?: any, options?: any) => mockInvalidateQueries(filters, options)
     },
     entityQueryPolicies: {
         user: {},

@@ -12,10 +12,7 @@ describe('createRateLimiter', () => {
             intervalMs: 1000
         });
 
-
-
-
-        const result = await limiter.schedule(() => 42);
+        const result = await limiter.schedule<number>(async () => 42);
         expect(result).toBe(42);
     });
 
@@ -25,10 +22,7 @@ describe('createRateLimiter', () => {
             intervalMs: 1000
         });
 
-
-
-
-        const result = await limiter.schedule(() => new Promise((r) => setTimeout(() => r('async'), 10)));
+        const result = await limiter.schedule<string>(async () => new Promise((r) => setTimeout(() => r('async'), 10)));
         expect(result).toBe('async');
     });
 
@@ -39,11 +33,7 @@ describe('createRateLimiter', () => {
         });
         const results = [];
         for (let i = 0; i < 3; i++) {
-
-
-
-
-            results.push(await limiter.schedule(() => i));
+            results.push(await limiter.schedule(async () => i));
         }
         expect(results).toEqual([0, 1, 2]);
     });
@@ -54,18 +44,11 @@ describe('createRateLimiter', () => {
             intervalMs: 50
         });
 
-
-
-
-
-        await limiter.schedule(() => 'first');
+        await limiter.schedule(async () => 'first');
         limiter.clear();
         // After clear, should be able to schedule immediately
 
-
-
-
-        const result = await limiter.schedule(() => 'second');
+        const result = await limiter.schedule(async () => 'second');
         expect(result).toBe('second');
     });
 

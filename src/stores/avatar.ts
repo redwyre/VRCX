@@ -60,31 +60,30 @@ export const useAvatarStore = defineStore('Avatar', () => {
     );
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setAvatarDialogLoading(value: boolean) {
         avatarDialog.value.loading = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setAvatarDialogVisible(value: boolean) {
         avatarDialog.value.visible = value;
     }
 
     /**
-     * @param {boolean} value
+     * @param value
      */
     function setAvatarDialogIsFavorite(value: boolean) {
         avatarDialog.value.isFavorite = value;
     }
 
     /**
-     * @param {string} avatarId
-     * @returns {Promise<{ id: string; url: string }[]>}
-     */
-    async function getAvatarGallery(avatarId: string) {
+     * @param avatarId
+     * @returns      */
+    async function getAvatarGallery(avatarId: string): Promise<{ id: string; url: string }[]> {
         const D = avatarDialog.value;
         const args = await queryRequest.fetch('avatarGallery.force', { avatarId }).finally(() => {
             D.galleryLoading = false;
@@ -121,10 +120,10 @@ export const useAvatarStore = defineStore('Avatar', () => {
     }
 
     /**
-     * @param {object} json
-     * @returns {object} Ref
+     * @param json
+     * @returns Ref
      */
-    function applyAvatarModeration(json: object) {
+    function applyAvatarModeration(json: any): any {
         // fix inconsistent Unix time response
         if (typeof (json as any).created === 'number') {
             (json as any).created = new Date((json as any).created).toJSON();
@@ -180,14 +179,14 @@ export const useAvatarStore = defineStore('Avatar', () => {
     }
 
     /**
-     * @param {Array} value
+     * @param value
      */
     function setAvatarHistory(value: Array<any>) {
         avatarHistory.value = value;
     }
 
     /**
-     * @param {any} value
+     * @param value
      */
     function setLoadingToastId(value: any) {
         loadingToastId.value = value;

@@ -130,7 +130,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
     }
 
     /**
-     * @param {string} [tab]
+     * @param [tab]
      */
     function showGalleryPage(tab?: string) {
         galleryDialogVisible.value = true;
@@ -282,8 +282,8 @@ export const useGalleryStore = defineStore('Gallery', () => {
     }
 
     /**
-     * @param {Error} error
-     * @param {string} itemType
+     * @param error
+     * @param itemType
      */
     function handleFileSaveError(error: Error, itemType: string) {
         if (error?.message?.includes('Could not find file')) {
@@ -424,7 +424,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
     async function getInventory() {
         inventoryTable.value = [];
         advancedSettingsStore.currentUserInventory.clear();
-        /** @type {GetInventory['query']} */
+        
         const params: GetInventory['query'] = {
             n: 100,
             offset: 0,

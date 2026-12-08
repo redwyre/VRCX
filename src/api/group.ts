@@ -127,7 +127,7 @@ const groupReq = {
             params: {
                 includeRoles: params.includeRoles || false
             }
-        }).then((json: object) => {
+        }).then((json: any) => {
             const args = {
                 json,
                 params,
@@ -1076,9 +1076,8 @@ const groupReq = {
     // }
 
     // /**
-    // * @param {{ groupId: string }} params
-    // * @return { Promise<{json: any, params}> }
-    // */
+    // * @param params
+    // * @return     // */
     // API.getGroupAnnouncement = function (params) {
     //     return request(`groups/${params.groupId}/announcement`, {
     //         method: 'GET'

@@ -1,10 +1,9 @@
 import { nextTick, ref } from 'vue';
 
 /**
- * @param {{ createGroup?: Function; selectGroup?: Function }} options
- * @returns {object}
- */
-export function useFavoritesLocalGroups(options: { createGroup?: Function; selectGroup?: Function; } = {}) {
+ * @param options
+ * @returns  */
+export function useFavoritesLocalGroups(options: { createGroup?: Function; selectGroup?: Function; } = {}): any {
     const { createGroup, selectGroup = () => true } = options;
 
     const isCreatingLocalGroup = ref(false);
@@ -12,9 +11,8 @@ export function useFavoritesLocalGroups(options: { createGroup?: Function; selec
     const newLocalGroupInput = ref(null);
 
     /**
-     * @returns {void}
-     */
-    function startLocalGroupCreation() {
+     * @returns      */
+    function startLocalGroupCreation(): void {
         if (isCreatingLocalGroup.value) {
             return;
         }
@@ -27,17 +25,15 @@ export function useFavoritesLocalGroups(options: { createGroup?: Function; selec
     }
 
     /**
-     * @returns {void}
-     */
-    function cancelLocalGroupCreation() {
+     * @returns      */
+    function cancelLocalGroupCreation(): void {
         isCreatingLocalGroup.value = false;
         newLocalGroupName.value = '';
     }
 
     /**
-     * @returns {void}
-     */
-    function handleLocalGroupCreationConfirm() {
+     * @returns      */
+    function handleLocalGroupCreationConfirm(): void {
         const name = newLocalGroupName.value.trim();
         if (!name) {
             cancelLocalGroupCreation();

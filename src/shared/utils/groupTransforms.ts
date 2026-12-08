@@ -3,9 +3,8 @@ import type { VrcxGroup } from '@/types/vrcx';
 /**
  * Create a default group ref object.
  *
- * @param {Partial<VrcxGroup>} json - API response to merge
- * @returns {VrcxGroup}
- */
+ * @param json - API response to merge
+ * @returns  */
 
 export function createDefaultGroupRef(json: Partial<VrcxGroup>): VrcxGroup {
     return {

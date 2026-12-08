@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import fs from 'node:fs';
 
 import { defineConfig, loadEnv } from 'vite';
-import type { Plugin, UserConfig } from 'vite';
+import type { ConfigEnv, Plugin, UserConfig } from 'vite';
 import { browserslistToTargets } from 'lightningcss';
 import type { PreRenderedAsset } from 'rolldown';
 
@@ -20,8 +20,6 @@ import { languageCodes } from './localization/locales';
  *
  * Chrome 144 picks woff2 from the multi-format @font-face src list and
  * never requests the other formats, so deleting them is safe.
- *
- * @returns {Plugin}
  */
 function remixiconWoff2Only(): Plugin {
     return {
@@ -37,7 +35,7 @@ function remixiconWoff2Only(): Plugin {
 }
 
 /**
- * @param {string | undefined} assetId
+ * @param assetId
  */
 function getAssetLanguage(assetId: string | undefined) {
     if (!assetId) return null;
@@ -63,7 +61,7 @@ function getAssetLanguage(assetId: string | undefined) {
 }
 
 /**
- * @param {string} moduleId
+ * @param moduleId
  */
 function getManualChunk(moduleId: string) {
     const basename = moduleId.split('/').pop();
@@ -76,14 +74,14 @@ function getManualChunk(moduleId: string) {
 const defaultAssetName = '[name][extname]';
 
 /**
- * @param {string} name
+ * @param name
  */
 function isFont(name: string) {
     return /\.(woff2?|ttf|otf|eot)$/.test(name);
 }
 
 /**
- * @param {PreRenderedAsset} assetInfo
+ * @param assetInfo
  */
 function getAssetFilename({ name }: PreRenderedAsset) {
     const language = getAssetLanguage(name);
@@ -93,11 +91,7 @@ function getAssetFilename({ name }: PreRenderedAsset) {
     return 'assets/i18n/[name][extname]';
 }
 
-/**
- * @param ConfigEnv ConfigEnv
- * @returns {UserConfig}
- */
-export default defineConfig(({ mode }): UserConfig => {
+export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     const { SENTRY_AUTH_TOKEN: sentryAuthToken } = loadEnv(mode, process.cwd(), '');
 
     const buildAndUploadSourceMaps = !!sentryAuthToken;
@@ -106,7 +100,6 @@ export default defineConfig(({ mode }): UserConfig => {
 
     const nightly = mode === 'development' || version.split('-').at(-1)?.length === 7;
 
-    /** @type {UserConfig} */
     return {
         base: '',
         plugins: [

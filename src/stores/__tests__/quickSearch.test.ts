@@ -45,16 +45,16 @@ const showWorldDialog = vi.fn();
 const showGroupDialog = vi.fn();
 
 vi.mock('../../coordinators/userCoordinator', () => ({
-    showUserDialog: (...args: any[]) => showUserDialog(...args)
+    showUserDialog: (userId: string) => showUserDialog(userId)
 }));
 vi.mock('../../coordinators/avatarCoordinator', () => ({
-    showAvatarDialog: (...args: any[]) => showAvatarDialog(...args)
+    showAvatarDialog: (avatarId: string, options?: any) => showAvatarDialog(avatarId, options)
 }));
 vi.mock('../../coordinators/worldCoordinator', () => ({
-    showWorldDialog: (...args: any[]) => showWorldDialog(...args)
+    showWorldDialog: (tag: string, shortName?: any, options?: any) => showWorldDialog(tag, shortName, options)
 }));
 vi.mock('../../coordinators/groupCoordinator', () => ({
-    showGroupDialog: (...args: any[]) => showGroupDialog(...args)
+    showGroupDialog: (groupId?: string, options?: any) => showGroupDialog(groupId, options)
 }));
 
 import { useQuickSearchStore } from '../quickSearch';

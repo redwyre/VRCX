@@ -312,8 +312,8 @@ export const useActivityStore = defineStore('Activity', () => {
     }
 
     /**
-     * @param {string} userId
-     * @param {{ rangeDays?: number; limit?: number; sortBy?: 'time' | 'count'; excludeWorldId?: string }} options
+     * @param userId
+     * @param options
      */
     async function loadTopWorlds(
         userId: string,
@@ -375,13 +375,7 @@ export const useActivityStore = defineStore('Activity', () => {
     }
 
     /**
-     * @param {{
-     *     userId: string;
-     *     rangeDays?: number;
-     *     limit?: number;
-     *     sortBy?: 'time' | 'count';
-     *     excludeWorldId?: string;
-     * }} options
+     * @param options
      */
     async function loadTopWorldsView({
         userId,
@@ -482,9 +476,8 @@ export const useActivityStore = defineStore('Activity', () => {
     }
 
     /**
-     * @returns {Promise<{ date: string; totalMs: number }[]>}
-     */
-    async function getDailySummary(userId: any) {
+     * @returns      */
+    async function getDailySummary(userId: any): Promise<{ date: string; totalMs: number }[]> {
         const snapshot = await hydrateSnapshot(userId, true);
         if (snapshot.sessions.length === 0) {
             return [];

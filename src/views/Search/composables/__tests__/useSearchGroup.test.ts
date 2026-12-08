@@ -20,12 +20,12 @@ vi.mock('../../../../shared/utils', () => ({
 
 
 
-    replaceBioSymbols: (...args: any[]) => mocks.replaceBioSymbols(...args)
+    replaceBioSymbols: (text: any) => mocks.replaceBioSymbols(text)
 }));
 
 vi.mock('../../../../api', () => ({
     groupRequest: {
-        groupSearch: (...args: any[]) => mocks.groupSearch(...args)
+        groupSearch: (params: any) => mocks.groupSearch(params)
     }
 }));
 

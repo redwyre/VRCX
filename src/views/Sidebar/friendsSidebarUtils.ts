@@ -1,13 +1,13 @@
 /**
- * @param {object} opts
- * @param {string} opts.key - Unique key
- * @param {string} opts.label - Display label
- * @param {number | null} [opts.count] - Item count
- * @param {boolean} [opts.expanded] - Whether section is expanded
- * @param {string | null} [opts.headerPadding] - CSS padding
- * @param {number | null} [opts.paddingBottom] - Bottom padding in px
- * @param {Function | null} [opts.onClick] - Click handler
- * @returns {object} Row object
+ * @param opts
+ * @param opts.key - Unique key
+ * @param opts.label - Display label
+ * @param [opts.count] - Item count
+ * @param [opts.expanded] - Whether section is expanded
+ * @param [opts.headerPadding] - CSS padding
+ * @param [opts.paddingBottom] - Bottom padding in px
+ * @param [opts.onClick] - Click handler
+ * @returns Row object
  */
 export function buildToggleRow({ key, label, count = null, expanded = true, headerPadding = null, paddingBottom = null, onClick = null }: {
     key: string;
@@ -17,7 +17,7 @@ export function buildToggleRow({ key, label, count = null, expanded = true, head
     headerPadding?: any;
     paddingBottom?: number | null;
     onClick?: Function | null;
-}) {
+}): any {
     return {
         type: 'toggle-header',
         key,
@@ -31,19 +31,19 @@ export function buildToggleRow({ key, label, count = null, expanded = true, head
 }
 
 /**
- * @param {object} friend - Friend data object
- * @param {string} key - Unique key
- * @param {object} [options] - Additional options
- * @param {boolean} [options.isGroupByInstance] - Whether grouped by instance
- * @param {number} [options.paddingBottom] - Bottom padding
- * @param {object} [options.itemStyle] - Additional style
- * @returns {object} Row object
+ * @param friend - Friend data object
+ * @param key - Unique key
+ * @param [options] - Additional options
+ * @param [options.isGroupByInstance] - Whether grouped by instance
+ * @param [options.paddingBottom] - Bottom padding
+ * @param [options.itemStyle] - Additional style
+ * @returns Row object
  */
-export function buildFriendRow(friend: object, key: string, options: {
+export function buildFriendRow(friend: any, key: string, options: {
     isGroupByInstance?: boolean;
     paddingBottom?: number;
-    itemStyle?: object;
-} = {}) {
+    itemStyle?: any;
+} = {}): any {
     return {
         type: 'friend-item',
         key,
@@ -55,12 +55,12 @@ export function buildFriendRow(friend: object, key: string, options: {
 }
 
 /**
- * @param {string} location - Instance location string
- * @param {number} count - Number of friends in instance
- * @param {string} key - Unique key
- * @returns {object} Row object
+ * @param location - Instance location string
+ * @param count - Number of friends in instance
+ * @param key - Unique key
+ * @returns Row object
  */
-export function buildInstanceHeaderRow(location: string, count: number, key: string) {
+export function buildInstanceHeaderRow(location: string, count: number, key: string): any {
     return {
         type: 'instance-header',
         key,
@@ -73,10 +73,10 @@ export function buildInstanceHeaderRow(location: string, count: number, key: str
 /**
  * Estimate pixel height for a virtual row.
  *
- * @param {object} row - Row object with type property
- * @returns {number} Estimated height in pixels
+ * @param row - Row object with type property
+ * @returns Estimated height in pixels
  */
-export function estimateRowSize(row: object) {
+export function estimateRowSize(row: any): number {
     if (!row) {
         return 44;
     }

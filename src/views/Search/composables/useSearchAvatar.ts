@@ -50,7 +50,7 @@ export function useSearchAvatar() {
      * @param n
      */
     function moreSearchAvatar(n: number) {
-        let offset;
+        let offset: number;
         if (n === -1) {
             searchAvatarPageNum.value--;
             offset = searchAvatarPageNum.value * 10;

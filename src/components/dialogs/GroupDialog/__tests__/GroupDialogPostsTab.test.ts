@@ -32,13 +32,9 @@ vi.mock('../../../../plugins/router', () => {
     };
 });
 vi.mock('vue-router', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<any>();
     const { ref } = require('vue');
     return {
-
-
-
-
         ...actual,
         useRouter: vi.fn(() => ({
             push: vi.fn(),
@@ -133,19 +129,15 @@ const MOCK_POSTS = [
 ];
 
 /**
- * @param {object} overrides
+ * @param overrides
  */
-function mountComponent(overrides: object = {}) {
+function mountComponent(overrides: any = {}) {
     const pinia = createTestingPinia({
         stubActions: false
     });
 
     const groupStore = useGroupStore(pinia);
     groupStore.$patch({
-
-
-
-
         groupDialog: {
             id: 'grp_1',
             visible: true,

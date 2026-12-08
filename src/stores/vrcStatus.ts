@@ -34,16 +34,14 @@ export const useVrcStatusStore = defineStore('VrcStatus', () => {
     const isMajor = computed(() => lastStatusIndicator.value === 'major');
 
     /**
-     * @returns {void}
-     */
-    function openStatusPage() {
+     * @returns      */
+    function openStatusPage(): void {
         openExternalLink('https://status.vrchat.com');
     }
 
     /**
-     * @returns {Promise<void>}
-     */
-    async function getVrcStatus() {
+     * @returns      */
+    async function getVrcStatus(): Promise<void> {
         const response = await webApiService.execute({
             url: `${vrcStatusApiUrl}/status.json`,
             method: 'GET',
@@ -77,9 +75,8 @@ export const useVrcStatusStore = defineStore('VrcStatus', () => {
     }
 
     /**
-     * @returns {Promise<void>}
-     */
-    async function getVrcStatusSummary() {
+     * @returns      */
+    async function getVrcStatusSummary(): Promise<void> {
         const response = await webApiService.execute({
             url: `${vrcStatusApiUrl}/summary.json`,
             method: 'GET',
@@ -116,9 +113,8 @@ export const useVrcStatusStore = defineStore('VrcStatus', () => {
     );
 
     /**
-     * @returns {void}
-     */
-    function init() {
+     * @returns      */
+    function init(): void {
         getVrcStatus();
         workerTimers.setInterval(() => {
             const interval = vrcxStore.isBrowserFocused ? pollingInterval.value : slowPollingInterval.value;
